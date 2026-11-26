@@ -42,6 +42,11 @@ BAND_SHORT = {"ID (2-10)": "ID (op 2–10)", "edge (11-14)": "Edge (op 11–14)"
 RANGE_ORDER = ["7-10", "9-12", "11-14", "17-20"]
 RANGE_COLORS = {"7-10": "#86b6ef", "9-12": "#3987e5", "11-14": "#1c5cab", "17-20": "#0d366b"}
 BASE_COLOR = "#7a7974"
+# Our matched-pretraining runs, one categorical color per architecture (first three slots of the
+# dataviz reference palette; validated all-pairs, so they stay distinct even when lines cross).
+ARCH_COLORS = {"ar": "#2a78d6", "mdlm": "#eb6834", "mamba2": "#1baf7a"}
+ARCH_NAMES = {"ar": "AR", "mdlm": "MDLM", "mamba2": "Mamba-2"}
+PRETRAIN_GROUP = "Matched pretraining (ours)"
 INK, INK_MUTED, GRID = "#0b0b0b", "#52514e", "#e4e3df"
 BAND_TINTS = {"ID (2-10)": "#ffffff", "edge (11-14)": "#f3f2ee", "hard (15-20)": "#e9e8e3"}
 
@@ -51,7 +56,12 @@ def describe(name):
     """Group, label and RL range for a run name. Unknown names still work (shown under their prefix)."""
     m = re.search(r"op(\d+-\d+)", name)
     rl_range = m.group(1) if m else None
-    family = name.split("_")[0]  # e.g. "ar-100m", later "mdlm-100m"
+    family = name.split("_")[0]  # e.g. "ar-100m", "mdlm-100m-pt1B"
+    pt = re.fullmatch(r"([a-z0-9]+)-(\d+m)-pt(\w+)", family)  # our pretraining runs: <arch>-<size>-pt<budget>
+    if pt and name.endswith("_base"):
+        arch, size, budget = pt.groups()
+        return {"group": PRETRAIN_GROUP, "family": family, "arch": arch, "range": None, "is_base": True,
+                "label": f"{ARCH_NAMES.get(arch, arch.upper())} {size.upper()} · {budget} tokens"}
     if name in CHECKPOINTS:
         group = f"{family.upper()} · released checkpoints"
     elif "_grpo-" in name:
@@ -64,15 +74,19 @@ def describe(name):
         label = "Base (no RL)"
     else:
         label = name
-    return {"group": group, "family": family, "label": label, "range": rl_range,
+    return {"group": group, "family": family, "label": label, "range": rl_range, "arch": None,
             "is_base": name.endswith("_base")}
 
 
 def sort_key(name):
     d = describe(name)
-    group_rank = 0 if "released" in d["group"] else 1 if "GRPO" in d["group"] else 2
+    group_rank = (0 if "released" in d["group"] else 1 if "GRPO" in d["group"]
+                  else 2 if d["group"] == PRETRAIN_GROUP else 3)
+    if d["group"] == PRETRAIN_GROUP:  # one panel/table section for all architectures
+        arch_rank = list(ARCH_COLORS).index(d["arch"]) if d["arch"] in ARCH_COLORS else 99
+        return (group_rank, "", arch_rank, name)
     range_rank = -1 if d["is_base"] else RANGE_ORDER.index(d["range"]) if d["range"] in RANGE_ORDER else 99
-    return (d["family"], group_rank, range_rank, name)
+    return (group_rank, d["family"], range_rank, name)
 
 
 # ----------------------------------------------------------------------------- loading
@@ -292,6 +306,8 @@ def style(plt):
 
 def line_style(name):
     d = describe(name)
+    if d["group"] == PRETRAIN_GROUP:
+        return dict(color=ARCH_COLORS.get(d["arch"], BASE_COLOR), linestyle="-", marker="o", zorder=3)
     if d["range"] in RANGE_COLORS:
         return dict(color=RANGE_COLORS[d["range"]], linestyle="-", marker="o", zorder=3)
     return dict(color=BASE_COLOR, linestyle="--", marker="s", zorder=2)
@@ -427,8 +443,8 @@ def build(args, test_set):
     if passk:
         figures["fig_passk"] = fig_passk(plt, passk)
     for name, fig in figures.items():
-        for ext in ("pdf", "png"):
-            fig.savefig(OUT / f"{name}.{ext}")
+        for ext in ("pdf", "png"):  # no timestamps, so files only change when the results do
+            fig.savefig(OUT / f"{name}.{ext}", metadata={"CreationDate": None} if ext == "pdf" else {"Software": None})
         plt.close(fig)
         print(f"wrote {OUT.relative_to(ROOT)}/{name}.pdf/.png")
 

@@ -133,16 +133,70 @@ TEST_SET=random sbatch --job-name=passk-grpo-random --time=12:00:00 scripts/pers
 The first greedy job only needs the eval environment and the released checkpoints, so it can run **right away**, before the smoke test.
 GRPO training itself does not use either test set (it trains on `heldout/` and validates on `val/`), so nothing in step 5 changes.
 
+## Part B: matched pretraining, AR vs. masked diffusion (MDLM)
+
+Two 100M models trained from scratch by **one** script (`pretrain/train.py`) on the **same** data blocks in the
+**same** order, with the paper's pretraining hyperparameters. They differ only in attention (causal vs.
+bidirectional) and loss (next-token vs. masked-token denoising). Default budget: **1B tokens** each (the
+released AR model saw 10B). Uses the RL environment (`.venv-rl`), so steps 1–2 must be done first.
+Details: `pretrain/` (each file explains itself at the top).
+
+**B1. Download the pretraining data (login node, ~3 GB, ~10 min).** Only the needed part of each file is fetched.
+```bash
+source .venv-rl/bin/activate
+python pretrain/prepare_data.py download --budget 1B
+deactivate
+```
+
+**B2. Tokenize and pack (CPU job, no GPU, ~15–30 min).**
+```bash
+sbatch --job-name=pt-data scripts/pretrain/cpu.sbatch python pretrain/prepare_data.py build --budget 1B
+```
+✅ The log ends with `[build] ... blocks of 2048, padding ~3%`.
+
+**B3. Check (1 GPU, ~30 min).** Self-tests, then 20 real steps of each model.
+```bash
+sbatch --job-name=pt-check --time=01:00:00 scripts/person_b/rl_gpu.sbatch scripts/pretrain/check.sh 1B
+```
+✅ `All checks passed.`, both styles reach step 20 without running out of memory, and the `ETA` on the
+step-20 lines is each full run's projected time. If a run would exceed 24 h, it just resumes when resubmitted.
+❌ Out of memory: add `--micro-batch 8` to the B4 commands (results are unchanged; it only splits the batch).
+
+**B4. Full runs (1 GPU each, can be queued together).**
+```bash
+sbatch --job-name=pt-ar   scripts/person_b/rl_gpu.sbatch scripts/pretrain/run_pretrain.sh ar   1B
+sbatch --job-name=pt-mdlm scripts/person_b/rl_gpu.sbatch scripts/pretrain/run_pretrain.sh mdlm 1B
+```
+Each ends with `[train] done: saves/pretrain/<style>-100m-pt1B/final`. Hit the time limit? Submit the same line again.
+
+**B5. Evaluate (both test sets).** AR is a normal Qwen2 checkpoint, so it uses the usual scripts; MDLM uses
+`eval/evaluate_mdlm.py`, which writes the same files.
+```bash
+for TS in first100 random; do
+  TEST_SET=$TS sbatch --job-name=eval-pt-ar-$TS hpc/gpu.slurm eval/evaluate.py \
+    ar-100m-pt1B_base=saves/pretrain/ar-100m-pt1B/final
+  TEST_SET=$TS sbatch --job-name=eval-pt-mdlm-$TS --time=06:00:00 scripts/person_b/rl_gpu.sbatch \
+    python eval/evaluate_mdlm.py mdlm-100m-pt1B_base=saves/pretrain/mdlm-100m-pt1B/final
+done
+```
+Optional, once greedy works: pass@k. MDLM sampling is slower than vLLM, so use 16 samples for both:
+```bash
+sbatch --job-name=passk-pt-ar --time=12:00:00 scripts/person_b/rl_gpu.sbatch \
+  python eval/passk.py ar-100m-pt1B_base=saves/pretrain/ar-100m-pt1B/final --n 16
+sbatch --job-name=passk-pt-mdlm --time=24:00:00 scripts/person_b/rl_gpu.sbatch \
+  python eval/evaluate_mdlm.py mdlm-100m-pt1B_base=saves/pretrain/mdlm-100m-pt1B/final --n 16 --temperature 0.7
+```
+
 ## 7. Share results
 
 Commit only the small files:
 ```bash
-git add results/generations*/summary_*.json results/generations*/ar-100m_*.jsonl \
+git add results/generations*/summary_*.json results/generations*/*.jsonl \
         results/passk*/*_summary.json results/passk*/summary_passk.json
-git commit -m "GRPO runs + pass@k results"
+git commit -m "New results"
 git push
 ```
-Leave checkpoints (`saves/`, `ckpt/`) and per-sample pass@k files (`results/passk*/*.jsonl`) on the cluster.
+Leave checkpoints (`saves/`, `ckpt/`), data (`data/`) and per-sample pass@k files (`results/passk*/*.jsonl`) on the cluster.
 `.gitignore` already excludes them.
 
 ## 8. Rebuild the paper tables and figures (anyone, on a laptop)
@@ -167,3 +221,7 @@ This rewrites `results/paper/` (original test set) and `results/paper_random/` (
 | 6b | eval-released-random | 1 | 3 h | nothing (can run now) |
 | 6b | passk-released-random | 1 | 12 h | 3 |
 | 6b | eval-grpo-random, passk-grpo-random | 1 each | 3 h / 12 h | 5 |
+| B2 | pt-data (CPU only) | 0 | 3 h | B1 (login node) |
+| B3 | pt-check | 1 | 1 h | B2 |
+| B4 | pt-ar, pt-mdlm | 1 each | 24 h (resubmit to resume) | B3 |
+| B5 | eval-pt-* (4 jobs), passk-pt-* (optional) | 1 each | 3–24 h | B4 |

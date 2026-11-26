@@ -8,6 +8,8 @@ __pycache__/
 # Large downloads and training outputs (rebuilt by hpc/setup.sh and scripts/person_b/prepare_data.py)
 ckpt/
 data/composition/
+data/pretrain/
+data/pretrain_raw/
 saves/
 temp/
 logs/
