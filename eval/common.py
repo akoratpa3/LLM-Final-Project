@@ -5,15 +5,21 @@ import re
 import sys
 from pathlib import Path
 
-import torch
-
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 from utils.text_preprocess import _split_solution, compose_text  # noqa: E402
 
 CKPT_DIR = ROOT / "ckpt"
-GEN_DIR = ROOT / "results" / "generations"
-TEST_SET_PATH = ROOT / "test_set_final.jsonl"
+# Two test sets, chosen with the TEST_SET environment variable (default: the original one):
+#   TEST_SET=first100  test_set_final.jsonl   first 100 problems per op   -> results/generations/
+#   TEST_SET=random    test_set_random.jsonl  random 100 per op (seed 0)  -> results/generations_random/
+# See eval/build_random_test_set.py for why the second one exists. Results never mix between them.
+TEST_SETS = {"first100": "test_set_final.jsonl", "random": "test_set_random.jsonl"}
+TEST_SET_NAME = os.environ.get("TEST_SET", "first100")
+if TEST_SET_NAME not in TEST_SETS:
+    raise SystemExit(f"TEST_SET must be one of {sorted(TEST_SETS)}, got {TEST_SET_NAME!r}")
+TEST_SET_PATH = ROOT / TEST_SETS[TEST_SET_NAME]
+GEN_DIR = ROOT / "results" / ("generations" if TEST_SET_NAME == "first100" else f"generations_{TEST_SET_NAME}")
 
 PRETRAIN_REPO = "Interplay-LM-Reasoning/extrapolation_rl"
 PRETRAIN = "id2-10_0.2easy_0.3medium_0.5hard"
@@ -56,6 +62,8 @@ def pred_answer(text):
 
 def generate_ar(model, tok, test_set, run_name, batch_size=32, max_new_tokens=1536):
     """Greedy-decode every problem and write one JSON line per generation."""
+    import torch  # imported here so scoring helpers work without torch (e.g. eval/make_results.py)
+
     device = next(model.parameters()).device
     tok.padding_side = "left"
     if tok.pad_token is None:

@@ -9,7 +9,7 @@ import json
 from datasets import load_dataset
 from huggingface_hub import snapshot_download
 
-from common import CHECKPOINTS, CKPT_DIR, PRETRAIN_REPO, TEST_SET_PATH
+from common import CHECKPOINTS, CKPT_DIR, PRETRAIN_REPO, TEST_SET_NAME, TEST_SET_PATH
 
 OPS = range(2, 21)
 PROBLEMS_PER_OP = 100
@@ -34,6 +34,9 @@ def build_test_set():
 
 if __name__ == "__main__":
     if not TEST_SET_PATH.exists():
+        if TEST_SET_NAME != "first100":
+            raise SystemExit(f"{TEST_SET_PATH.name} is missing; it is committed to the repo (git pull), "
+                             "or rebuild it with eval/build_random_test_set.py")
         build_test_set()
     for name in sys.argv[1:] or CHECKPOINTS:
         snapshot_download(PRETRAIN_REPO, allow_patterns=[f"{CHECKPOINTS[name]}/*"],

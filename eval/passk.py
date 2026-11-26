@@ -9,7 +9,9 @@ per band (ID 2-10, edge 11-14, hard 15-20) and per op. This is the metric the pa
     python eval/passk.py mine=saves/grpo/ar-100m_grpo-op11-14/final   # any checkpoint: name=path
     python eval/passk.py --n 64 --temperature 0.7          # defaults shown
 
-Outputs, per model, in --out-dir (default results/passk/):
+With TEST_SET=random it scores test_set_random.jsonl instead (see eval/common.py).
+
+Outputs, per model, in --out-dir (default results/passk/, or results/passk_random/):
     <name>.jsonl         every sample (id, op, model, sample_idx, gen_solution_answer, correct)
     <name>_summary.json  pass@k per band and per op
 and a combined summary_passk.json for all models in the run.
@@ -21,8 +23,8 @@ import sys
 from math import comb
 from pathlib import Path
 
-from common import (BANDS, CHECKPOINTS, CKPT_DIR, ROOT, gold_answer, load_test_set, make_prompt,
-                    pred_answer)
+from common import (BANDS, CHECKPOINTS, CKPT_DIR, ROOT, TEST_SET_NAME, TEST_SET_PATH, gold_answer,
+                    load_test_set, make_prompt, pred_answer)
 
 
 def pass_at_k(n, c, k):
@@ -90,7 +92,8 @@ def main():
                     help="float16 is the authors' setting (bfloat16 hurt accuracy in our tests)")
     ap.add_argument("--limit-per-op", type=int, default=0, help="only the first N problems per op (0 = all)")
     ap.add_argument("--seed", type=int, default=0)
-    ap.add_argument("--out-dir", default="results/passk")
+    ap.add_argument("--out-dir", default="results/passk" if TEST_SET_NAME == "first100" else f"results/passk_{TEST_SET_NAME}",
+                    help="default: results/passk, or results/passk_random with TEST_SET=random")
     ap.add_argument("--_single", action="store_true", help=argparse.SUPPRESS)
     args, _ = ap.parse_known_args()
     out_dir = ROOT / args.out_dir
@@ -141,7 +144,7 @@ def main():
                                         "gen_solution_answer": text, "correct": ok}) + "\n")
                 counts.append(c)
         summary = summarize(test_set, counts, args.n)
-        summary.update({"model": name, "path": str(path), "temperature": args.temperature,
+        summary.update({"model": name, "path": str(path), "test_set": TEST_SET_PATH.name, "temperature": args.temperature,
                         "top_p": args.top_p, "max_tokens": args.max_tokens, "dtype": args.dtype})
         (out_dir / f"{name}_summary.json").write_text(json.dumps(summary, indent=2))
         for band, vals in summary["bands"].items():

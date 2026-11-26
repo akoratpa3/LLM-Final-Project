@@ -99,18 +99,60 @@ sbatch --job-name=passk-grpo --time=12:00:00 scripts/person_b/rl_gpu.sbatch \
 ✅ Sanity check: our op11-14 run should land near the released one on the edge band
 (released: **75.5%** greedy on op 11–14, up from 25% for the base model).
 
+## 6b. Same evals on the second test set (random sample)
+
+`test_set_final.jsonl` (the original) is the **first** 100 problems per op. That slice is unrepresentative:
+at op 15 and 17, 97–99% of answers are 1–4, and at most other hard ops almost none are, so the
+"hard" band partly measures answer type. `test_set_random.jsonl` is a seeded **random** 100 per op
+(built by `eval/build_random_test_set.py`, already committed). The original set is unchanged; we report both.
+
+Prefixing a command with `TEST_SET=random` scores the random set and writes to `*_random/` folders
+(`results/generations_random/`, `results/passk_random/`), so results never mix. Slurm passes the variable through.
+
+```bash
+# greedy, released checkpoints (re-uses step 4's downloads)
+TEST_SET=random sbatch --job-name=eval-released-random hpc/gpu.slurm eval/evaluate.py
+
+# greedy, our GRPO models (same arguments as step 6)
+TEST_SET=random sbatch --job-name=eval-grpo-random hpc/gpu.slurm eval/evaluate.py \
+  ar-100m_grpo-op7-10=saves/grpo/ar-100m_grpo-op7-10/final \
+  ar-100m_grpo-op9-12=saves/grpo/ar-100m_grpo-op9-12/final \
+  ar-100m_grpo-op11-14=saves/grpo/ar-100m_grpo-op11-14/final \
+  ar-100m_grpo-op17-20=saves/grpo/ar-100m_grpo-op17-20/final
+
+# pass@k, released checkpoints and our GRPO models
+TEST_SET=random sbatch --job-name=passk-released-random --time=12:00:00 scripts/person_b/rl_gpu.sbatch \
+  python eval/passk.py ar-100m_base ar-100m_rl-op7-10 ar-100m_rl-op9-12 ar-100m_rl-op11-14 ar-100m_rl-op17-20
+TEST_SET=random sbatch --job-name=passk-grpo-random --time=12:00:00 scripts/person_b/rl_gpu.sbatch \
+  python eval/passk.py ar-100m_grpo-op7-10=saves/grpo/ar-100m_grpo-op7-10/final \
+  ar-100m_grpo-op9-12=saves/grpo/ar-100m_grpo-op9-12/final \
+  ar-100m_grpo-op11-14=saves/grpo/ar-100m_grpo-op11-14/final \
+  ar-100m_grpo-op17-20=saves/grpo/ar-100m_grpo-op17-20/final \
+  --out-dir results/passk_grpo_random
+```
+The first greedy job only needs the eval environment and the released checkpoints, so it can run **right away**, before the smoke test.
+GRPO training itself does not use either test set (it trains on `heldout/` and validates on `val/`), so nothing in step 5 changes.
+
 ## 7. Share results
 
 Commit only the small files:
 ```bash
-git add results/generations/summary_*.json results/generations/ar-100m_grpo-*.jsonl \
-        results/passk/*_summary.json results/passk_grpo/*_summary.json \
-        results/passk/summary_passk.json results/passk_grpo/summary_passk.json
+git add results/generations*/summary_*.json results/generations*/ar-100m_*.jsonl \
+        results/passk*/*_summary.json results/passk*/summary_passk.json
 git commit -m "GRPO runs + pass@k results"
 git push
 ```
 Leave checkpoints (`saves/`, `ckpt/`) and per-sample pass@k files (`results/passk*/*.jsonl`) on the cluster.
 `.gitignore` already excludes them.
+
+## 8. Rebuild the paper tables and figures (anyone, on a laptop)
+
+After pulling new results:
+```bash
+python eval/make_results.py        # needs only Python + matplotlib; no GPU
+```
+This rewrites `results/paper/` (original test set) and `results/paper_random/` (random test set): `main_table.md/.tex`, `passk_table.md/.tex`, `results_long.csv`,
+`fig_accuracy_by_op.pdf/png` and `fig_passk.pdf/png`. New models are picked up automatically.
 
 ---
 
@@ -122,3 +164,6 @@ Leave checkpoints (`saves/`, `ckpt/`) and per-sample pass@k files (`results/pass
 | 4 | passk-released | 1 | 12 h | 3 |
 | 5 | rl-op7-10, rl-op9-12, rl-op11-14, rl-op17-20 | 1 each | 24 h (resubmit to resume) | 3 |
 | 6 | eval-grpo, passk-grpo | 1 each | 3 h / 12 h | 5 |
+| 6b | eval-released-random | 1 | 3 h | nothing (can run now) |
+| 6b | passk-released-random | 1 | 12 h | 3 |
+| 6b | eval-grpo-random, passk-grpo-random | 1 each | 3 h / 12 h | 5 |
