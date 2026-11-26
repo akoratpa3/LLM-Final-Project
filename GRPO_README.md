@@ -1,42 +1,34 @@
-# Person B: RL setup scripts
+# Person B: RL (GRPO) setup scripts
 
-## Quick path on a Slurm cluster
+**To run everything, follow [RUN_ALL.md](RUN_ALL.md).** This file explains the pieces.
 
-1. Clone the team repo and build a **separate** Python 3.12 environment with the exact versions in `requirements_rl.txt` (instructions at the top of that file). Do not reuse an environment with newer PyTorch or transformers.
-2. From the repo root: `sbatch scripts/person_b/smoke_test.sbatch` (edit the `EDIT` lines first: GPU name, partition/account, environment path).
-3. Send back `logs/smoke_test-<jobid>.out`.
+All scripts live in `scripts/person_b/` and use their own environment, `.venv-rl`, kept separate
+from the eval environment `.venv` because the RL stack needs older, pinned versions.
 
-The job runs the environment check, downloads the data and base checkpoint, then runs 10 GRPO steps on 1 A100.
+| File | Where it runs | What it does |
+|---|---|---|
+| `setup_env.sh` | login node | Builds `.venv-rl`: torch 2.7.1, vLLM 0.10.1.1, verl, flash-attn, transformers 4.55.0 |
+| `check_env.py` | anywhere | Prints OK/FAIL for versions, imports, GPU, data and checkpoint |
+| `prepare_data.py` | login node | Downloads RL data (`data/composition/heldout`, `val`) and the base checkpoint (`ckpt/`) |
+| `smoke_test.sh` | GPU job | 10 small GRPO steps on op 11-14, merge, short sampling check |
+| `run_rl.sh <range>` | GPU job | Full GRPO run (paper hyperparameters, ~195 steps), then merge to `saves/grpo/ar-100m_grpo-<range>/final` |
+| `rl_gpu.sbatch` | `sbatch` | One A100 job that runs any of the above in `.venv-rl` |
+| `configs/op*.yaml` | | The paper's four RL configs with the fixes below |
+| `lib.sh` | | Shared environment variables, GRPO launcher and checkpoint merge |
 
-## Run order (manual, with conda)
+## What success looks like (smoke test)
 
-1. **Clone the team repo and set up the environment** (once). Check the CUDA version with `nvidia-smi` first; use a scratch/data disk, not a small home directory.
-   ```bash
-   git clone https://github.com/akoratpa3/LLM-Final-Project.git
-   cd LLM-Final-Project
-   CUDA_TAG=cu128 bash scripts/person_b/setup_env.sh
-   conda activate physics_rl
-   ```
-   All later commands run from this repo folder.
-2. **Check it works.** Every line should say `OK`.
-   ```bash
-   python scripts/person_b/check_env.py
-   ```
-3. **Download the RL data and base checkpoint.**
-   ```bash
-   python scripts/person_b/prepare_data.py
-   ```
-4. **Preview, then run the smoke test** (10 GRPO steps on op 11-14).
-   ```bash
-   NUM_GPUS=1 bash scripts/person_b/smoke_test.sh --dry-run
-   NUM_GPUS=1 bash scripts/person_b/smoke_test.sh
-   ```
-
-## What success looks like
-
+- `check_env.py` ends with `All checks passed.`
 - Training runs all 10 steps without crashing.
 - The reward (`critic/score/mean` in the log) starts near the base model's edge accuracy (about 0.25) and trends upward.
 - Response length stays stable.
+
+## Fixes compared with the original files
+
+- `requirements_rl.txt` installed `verl[vllm]`, whose extra pins `vllm<=0.9.1` and conflicts with `vllm==0.10.1.1`. verl is now installed without that extra.
+- verl's training workers hard-code `flash_attention_2`, so `setup_env.sh` installs flash-attn.
+- The paper's `op17-20_uniform.yaml` has a full-width colon (`：`) that makes the YAML fail to load. Fixed in `configs/op17-20.yaml`.
+- The paper's configs point at a different base model and log to wandb; ours use the released base checkpoint and console logging on 1 GPU.
 
 ## Requirements learned the hard way
 
@@ -47,8 +39,9 @@ The job runs the environment check, downloads the data and base checkpoint, then
 
 | Error mentions | Likely fix |
 |---|---|
-| `flash_attn` | `pip install flash-attn --no-build-isolation`, or add `actor_rollout_ref.model.use_remove_padding=False` to `VERL_EXTRA_ARGS` |
-| CUDA / driver mismatch | Rerun `setup_env.sh` with the `CUDA_TAG` matching `nvidia-smi` |
-| Out of memory | Lower `actor_rollout_ref.rollout.gpu_memory_utilization` (e.g. 0.4) or `ppo_micro_batch_size_per_gpu` to 4 |
-| batch size not divisible | Keep `NUM_GPUS` at 1, 2, 3, 4, 6 or 8 |
-| `wandb` login | The script already uses console logging only; check nothing else sets `trainer.logger` |
+| `flash_attn` during setup | Install a prebuilt wheel: `FLASH_ATTN_WHEEL=<url> bash scripts/person_b/setup_env.sh` (pick the `cu12torch2.7...cp312` wheel from the flash-attention GitHub releases) |
+| CUDA / driver mismatch | Rerun `setup_env.sh` with `CUDA_TAG=cu126` |
+| Out of memory | Add `actor_rollout_ref.rollout.gpu_memory_utilization=0.4` or `actor_rollout_ref.actor.ppo_micro_batch_size_per_gpu=8` after the range in `run_rl.sh` |
+| Ray fails to start / socket path too long | `RAY_TMPDIR` is set in `lib.sh`; make sure `$SLURM_TMPDIR` exists on the node |
+| `Unable to find ... offline` | Something was not downloaded on the login node; rerun `prepare_data.py` |
+| Job hit the time limit | Submit the same `sbatch` command again; training resumes from the last checkpoint (every 20 steps) |

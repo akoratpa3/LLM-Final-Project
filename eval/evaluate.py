@@ -1,10 +1,12 @@
 """GPU step: greedy-decode the test set with each checkpoint and report accuracy per band.
 
     python eval/evaluate.py [run_name ...]
+    python eval/evaluate.py my_run=saves/grpo/ar-100m_grpo-op11-14/final   # any checkpoint: name=path
 """
 import gc
 import json
 import sys
+from pathlib import Path
 
 import torch
 from transformers import AutoModelForCausalLM, AutoTokenizer
@@ -15,8 +17,9 @@ if __name__ == "__main__":
     test_set = load_test_set()
     print(f"Test set: {len(test_set)} problems")
     summary = {}
-    for name in sys.argv[1:] or CHECKPOINTS:
-        path = CKPT_DIR / CHECKPOINTS[name]
+    for spec in sys.argv[1:] or CHECKPOINTS:
+        name, _, custom = spec.partition("=")
+        path = Path(custom) if custom else CKPT_DIR / CHECKPOINTS[name]
         print(f"\n===== {name} =====", flush=True)
         tok = AutoTokenizer.from_pretrained(path)
         # float32: bfloat16 lowered accuracy in early tests.
@@ -27,5 +30,6 @@ if __name__ == "__main__":
         del model
         gc.collect()
         torch.cuda.empty_cache()
-    with open(GEN_DIR / f"summary_{'_'.join(sys.argv[1:]) or 'all'}.json", "w") as f:
+    tag = "_".join(s.partition("=")[0] for s in sys.argv[1:]) or "all"
+    with open(GEN_DIR / f"summary_{tag}.json", "w") as f:
         json.dump(summary, f, indent=2)

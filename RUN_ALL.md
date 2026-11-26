@@ -1,0 +1,124 @@
+# RUN_ALL: every job, in order
+
+Everything runs from the repo root on the cluster. There are two environments:
+
+| Environment | Built by | Used for |
+|---|---|---|
+| `.venv` | `hpc/setup.sh` (already done) | Greedy pass@1 eval (`eval/evaluate.py`), via `hpc/gpu.slurm` |
+| `.venv-rl` | `scripts/person_b/setup_env.sh` (new) | GRPO training, checkpoint merging, pass@k eval, via `scripts/person_b/rl_gpu.sbatch` |
+
+Compute nodes are offline, so steps 1–2 run on the **login node** and download everything first.
+The repo plus downloads and checkpoints need about **60 GB**, so keep it on project or scratch storage, not in home.
+
+---
+
+## 0. Get this branch
+
+```bash
+git fetch --all
+git switch GRPO_AND_HPC_MERGED_POOJA
+mkdir -p logs
+```
+
+## 1. Build the RL environment (login node, once, ~15 min)
+
+```bash
+bash scripts/person_b/setup_env.sh
+```
+✅ It ends with `All checks passed.` (GPU checks are skipped on the login node).
+❌ If flash-attn fails, see the troubleshooting table in [GRPO_README.md](GRPO_README.md).
+
+## 2. Download RL data and the base checkpoint (login node, once, ~1.5 GB)
+
+```bash
+source .venv-rl/bin/activate
+python scripts/person_b/prepare_data.py
+python scripts/person_b/check_env.py --no-gpu     # every line OK
+deactivate
+```
+
+## 3. Smoke test (1 GPU, ~15–30 min)
+
+```bash
+sbatch --job-name=smoke --time=01:00:00 scripts/person_b/rl_gpu.sbatch scripts/person_b/smoke_test.sh
+tail -f logs/smoke_<jobid>.out
+```
+✅ Success:
+- `All checks passed.` (now including the GPU)
+- 10 training steps finish; `critic/score/mean` starts near **0.25** and drifts up
+- `[merge] done`, then a short pass@k table, then `Smoke test passed.`
+
+Note the time per step printed in the log (`timing_s/step`). A full run is ~195 steps of
+roughly 8× that size, which tells you whether 24 h is enough per run.
+
+**Don't start step 4 until the smoke test passes.** If it fails, send the `.out` and `.err` logs to the team.
+
+## 4. Pass@k for the paper's released checkpoints (1 GPU, can run alongside step 5)
+
+This adds pass@k (64 samples per problem) for the 5 checkpoints already scored with greedy decoding.
+
+```bash
+sbatch --job-name=passk-released --time=12:00:00 scripts/person_b/rl_gpu.sbatch \
+  python eval/passk.py ar-100m_base ar-100m_rl-op7-10 ar-100m_rl-op9-12 ar-100m_rl-op11-14 ar-100m_rl-op17-20
+```
+Output: `results/passk/<name>_summary.json` and `results/passk/summary_passk.json`.
+
+## 5. Our own GRPO runs, all four ranges (1 GPU each, can all be queued at once)
+
+```bash
+for r in op7-10 op9-12 op11-14 op17-20; do
+  sbatch --job-name=rl-$r scripts/person_b/rl_gpu.sbatch scripts/person_b/run_rl.sh $r
+done
+squeue -u $USER
+```
+- Each job trains, then merges the model to `saves/grpo/ar-100m_grpo-<range>/final`.
+- **If a job hits its 24 h limit**, submit the same `sbatch` line again. It resumes from the last checkpoint (saved every 20 steps).
+- A finished job ends with `[merge] done` and `== Finished.`
+
+## 6. Evaluate our GRPO models (after step 5 finishes)
+
+Greedy pass@1, the same way as the released checkpoints (eval environment):
+```bash
+sbatch --job-name=eval-grpo hpc/gpu.slurm eval/evaluate.py \
+  ar-100m_grpo-op7-10=saves/grpo/ar-100m_grpo-op7-10/final \
+  ar-100m_grpo-op9-12=saves/grpo/ar-100m_grpo-op9-12/final \
+  ar-100m_grpo-op11-14=saves/grpo/ar-100m_grpo-op11-14/final \
+  ar-100m_grpo-op17-20=saves/grpo/ar-100m_grpo-op17-20/final
+```
+
+pass@k (RL environment). With no names, it picks up every finished `saves/grpo/*/final`:
+```bash
+sbatch --job-name=passk-grpo --time=12:00:00 scripts/person_b/rl_gpu.sbatch \
+  python eval/passk.py ar-100m_grpo-op7-10=saves/grpo/ar-100m_grpo-op7-10/final \
+  ar-100m_grpo-op9-12=saves/grpo/ar-100m_grpo-op9-12/final \
+  ar-100m_grpo-op11-14=saves/grpo/ar-100m_grpo-op11-14/final \
+  ar-100m_grpo-op17-20=saves/grpo/ar-100m_grpo-op17-20/final \
+  --out-dir results/passk_grpo
+```
+
+✅ Sanity check: our op11-14 run should land near the released one on the edge band
+(released: **75.5%** greedy on op 11–14, up from 25% for the base model).
+
+## 7. Share results
+
+Commit only the small files:
+```bash
+git add results/generations/summary_*.json results/generations/ar-100m_grpo-*.jsonl \
+        results/passk/*_summary.json results/passk_grpo/*_summary.json \
+        results/passk/summary_passk.json results/passk_grpo/summary_passk.json
+git commit -m "GRPO runs + pass@k results"
+git push
+```
+Leave checkpoints (`saves/`, `ckpt/`) and per-sample pass@k files (`results/passk*/*.jsonl`) on the cluster.
+`.gitignore` already excludes them.
+
+---
+
+## Job summary
+
+| Step | Job | GPUs | Time limit | Depends on |
+|---|---|---|---|---|
+| 3 | smoke | 1 | 1 h | 1, 2 |
+| 4 | passk-released | 1 | 12 h | 3 |
+| 5 | rl-op7-10, rl-op9-12, rl-op11-14, rl-op17-20 | 1 each | 24 h (resubmit to resume) | 3 |
+| 6 | eval-grpo, passk-grpo | 1 each | 3 h / 12 h | 5 |
