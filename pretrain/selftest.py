@@ -9,6 +9,8 @@
 4. Left padding + position ids do not change MDLM outputs (the sampler batches prompts this way).
 5. The MDLM sampler reproduces an oracle model's output exactly, for several steps-per-block settings,
    with problems finishing in different blocks.
+6. The recorded decoding order is right: an oracle most confident about EARLIER positions commits left to
+   right; one most confident about LATER positions commits right to left inside each block.
 """
 import sys
 import tempfile
@@ -64,10 +66,11 @@ class Oracle(torch.nn.Module):
 
     V, TARGET = 50, [10 + (p * 7) % 30 for p in range(300)]
 
-    def __init__(self, stop_by_pads):
+    def __init__(self, stop_by_pads, later_first=False):
         super().__init__()
         self.w = torch.nn.Parameter(torch.zeros(1))
         self.stop = stop_by_pads
+        self.sign = 1.0 if later_first else -1.0
 
     def forward(self, x, key_mask=None, position_ids=None):
         b, l = x.shape
@@ -76,7 +79,7 @@ class Oracle(torch.nn.Module):
             stop = self.stop[int((~key_mask[i]).sum())]
             for j in range(l):
                 p = int(position_ids[i, j])
-                logits[i, j, 9 if p == stop else self.TARGET[p]] = 5.0 - 0.01 * p
+                logits[i, j, 9 if p == stop else self.TARGET[p]] = 5.0 + self.sign * 0.01 * p
         return logits
 
 
@@ -88,6 +91,20 @@ def sampler_checks():
         out = generate(oracle, prompts, mask_id=49, gen_length=128, block_length=16, steps_per_block=spb)
         ok = all(o == t[len(p): s] + [9] for p, s, o in zip(prompts, stops, out))
         check(ok, f"MDLM sampler matches oracle (steps/block {spb})", f"lengths {[len(o) for o in out]}")
+    for later_first in (False, True):
+        o = Oracle({12 - len(p): s for p, s in zip(prompts, stops)}, later_first=later_first)
+        out, orders = generate(o, prompts, mask_id=49, gen_length=128, block_length=16, steps_per_block=16,
+                               return_order=True)
+        same = all(x == t[len(p): s] + [9] for p, s, x in zip(prompts, stops, out))
+        ok = same and all(len(od) == len(x) for od, x in zip(orders, out))
+        for od in orders:
+            for b in range(0, len(od), 16):
+                blk = od[b: b + 16]
+                full = len(blk) == 16
+                ok &= (blk == sorted(blk, reverse=later_first)) if full else True  # inside a block
+                if b:
+                    ok &= min(blk) > max(od[b - 16: b])  # blocks themselves go left to right
+        check(ok, f"decoding order recorded ({'later' if later_first else 'earlier'} positions first)")
     never = Oracle({12 - len(p): 10**9 for p in prompts})
     out = generate(never, prompts, mask_id=49, gen_length=64, block_length=16, steps_per_block=8)
     check(all(len(o) == 64 for o in out), "MDLM sampler stops at gen_length without </answer>")

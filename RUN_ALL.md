@@ -244,11 +244,36 @@ done
 ```
 These names are what `eval/make_results.py` uses to group and label the models, so keep them exactly.
 
+## Part D: reasoning style (after B5 / C5; no GPU except D1)
+
+Answers the proposal's question "How can you quantify reasoning styles?" (`eval/reasoning_style.py`):
+process correctness (every reasoning step checked with the paper's dependency-graph scorer, not just the answer),
+where and how each model first goes wrong, and, for MDLM, the order in which it writes its solution.
+
+**D1. Decoding-order study for MDLM (1 GPU each).** Decodes in ONE block so the model chooses its own order
+(the normal evals use 32-token blocks, which force left to right between blocks). 20 problems per op.
+```bash
+for M in mdlm-100m-pt1B_base=saves/pretrain/mdlm-100m-pt1B/final \
+         mdlm-100m-pt1B_mid-op11-14=saves/pretrain/mdlm-100m-pt1B-mid11-14/final \
+         mdlm-100m-pt1B_grpo-small-op11-14=saves/grpo/mdlm-100m-pt1B_grpo-small-op11-14/final; do
+  sbatch --job-name=order-${M%%=*} --time=12:00:00 scripts/person_b/rl_gpu.sbatch python eval/evaluate_mdlm.py "$M" \
+    --block-length 1536 --steps-per-block 1536 --limit-per-op 20 --batch-size 32 --out-dir results/decoding_order
+done
+```
+
+**D2. Analyse (anyone; laptop is fine for committed files).**
+```bash
+python eval/reasoning_style.py
+```
+Writes `results/paper*/reasoning_table.md/.tex`, `decoding_order_table.md`, `reasoning_long.csv`,
+`fig_process_by_op` and `fig_decoding_order`. On the cluster it also scores the pass@k sample files
+(which stay there) and adds process pass@k.
+
 ## 7. Share results
 
 Commit only the small files:
 ```bash
-git add results/generations*/summary_*.json results/generations*/*.jsonl \
+git add results/generations*/summary_*.json results/generations*/*.jsonl results/decoding_order*/*.jsonl \
         results/passk*/*_summary.json results/passk*/summary_passk.json
 git commit -m "New results"
 git push
@@ -287,3 +312,4 @@ This rewrites `results/paper/` (original test set) and `results/paper_random/` (
 | C3 | rl-ptar (paper size), rl-ptar-small | 1 each | 24 h (resubmit to resume) | B4, step 2 |
 | C4 | rl-mdlm-check, then rl-mdlm | 1 | 1 h / 24 h (resubmit to resume) | B4, step 2 |
 | C5 | eval-post-* (4 jobs) | 1 each | 3–12 h | C2–C4 |
+| D1 | order-* (3 jobs) | 1 each | 12 h | B4, C2, C4 |

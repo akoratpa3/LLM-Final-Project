@@ -9,6 +9,13 @@ Same test set, prompt, answer scoring and output files as eval/evaluate.py (gree
 
 Decoding (see pretrain/mdlm_sample.py): blocks of --block-length tokens, --steps-per-block denoising
 steps each (default 1 token per step). Greedy = temperature 0.
+
+Every generation line also stores "commit_step": the denoising step at which each generated token was
+committed (the decoding order), analysed by eval/reasoning_style.py.
+
+Decoding-order study (the model picks the order freely inside ONE block; slower, so a subset):
+    python eval/evaluate_mdlm.py NAME=PATH --block-length 1536 --steps-per-block 1536 \
+        --limit-per-op 20 --out-dir results/decoding_order
 """
 import argparse
 import json
@@ -40,16 +47,24 @@ def main():
     ap.add_argument("--limit-per-op", type=int, default=0)
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--device", default="cuda" if torch.cuda.is_available() else "cpu")
+    ap.add_argument("--out-dir", help="write here instead of the usual results folder (e.g. results/decoding_order)")
     args = ap.parse_args()
     if args.n > 1 and args.temperature == 0:
         sys.exit("--n > 1 needs --temperature > 0 (greedy samples would all be identical)")
 
     test_set = load_test_set()
+    test_index = list(range(len(test_set)))  # position in the full test set, saved with every generation
     if args.limit_per_op:
-        seen = {}
-        test_set = [e for e in test_set if seen.update({e["op"]: seen.get(e["op"], 0) + 1}) or seen[e["op"]] <= args.limit_per_op]
+        seen, keep = {}, []
+        for i, e in enumerate(test_set):
+            seen[e["op"]] = seen.get(e["op"], 0) + 1
+            if seen[e["op"]] <= args.limit_per_op:
+                keep.append(i)
+        test_set, test_index = [test_set[i] for i in keep], keep
     out_dir = GEN_DIR if args.n == 1 else ROOT / "results" / ("passk" if TEST_SET_NAME == "first100" else f"passk_{TEST_SET_NAME}")
-    if args.limit_per_op:  # partial runs never land next to real results
+    if args.out_dir:
+        out_dir = Path(args.out_dir) if Path(args.out_dir).is_absolute() else ROOT / args.out_dir
+    elif args.limit_per_op:  # partial runs never land next to real results
         out_dir = ROOT / "results" / "smoke_test"
     out_dir.mkdir(parents=True, exist_ok=True)
 
@@ -66,16 +81,17 @@ def main():
         prompts = [tok(make_prompt(e), add_special_tokens=False)["input_ids"] for e in test_set]
         order = sorted(range(len(test_set)), key=lambda i: len(prompts[i]))  # similar lengths batch together
         jobs = [(i, s) for i in order for s in range(args.n)]
-        texts = {}
+        texts, commits = {}, {}
         print(f"\n===== {name} ({path}) : {len(test_set)} problems x {args.n} on {TEST_SET_PATH.name}", flush=True)
         t0 = time.time()
         for b in range(0, len(jobs), args.batch_size):
             chunk = jobs[b: b + args.batch_size]
-            outs = generate(model, [prompts[i] for i, _ in chunk], mask_id, gen_length=args.gen_length,
-                            block_length=args.block_length, steps_per_block=args.steps_per_block,
-                            temperature=args.temperature, seed=args.seed + b)
-            for (i, s), ids in zip(chunk, outs):
+            outs, orders = generate(model, [prompts[i] for i, _ in chunk], mask_id, gen_length=args.gen_length,
+                                    block_length=args.block_length, steps_per_block=args.steps_per_block,
+                                    temperature=args.temperature, seed=args.seed + b, return_order=True)
+            for (i, s), ids, order in zip(chunk, outs, orders):
                 texts[(i, s)] = "<solution>" + tok.decode(ids, skip_special_tokens=False)
+                commits[(i, s)] = {"gen_token_ids": ids, "commit_step": [c - min(order) for c in order]}
             print(f"{min(b + args.batch_size, len(jobs))}/{len(jobs)} ({time.time() - t0:.0f}s)", flush=True)
 
         if args.n == 1:
@@ -83,7 +99,10 @@ def main():
             with open(gen_path, "w") as f:  # test-set order, one line per problem (like evaluate.py)
                 for i, e in enumerate(test_set):
                     f.write(json.dumps({"id": e["id"], "op": e["op"], "model": name, "sample_idx": 0,
-                                        "gen_solution_answer": texts[(i, 0)]}) + "\n")
+                                        "test_index": test_index[i], "test_set": TEST_SET_PATH.name,
+                                        "gen_solution_answer": texts[(i, 0)], **commits[(i, 0)],
+                                        "decoding": {"block_length": args.block_length,
+                                                     "steps_per_block": args.steps_per_block}}) + "\n")
             summary = {name: score(test_set, gen_path)}
             for band, s in summary[name].items():
                 print(f"{band}: {s['correct']}/{s['total']} = {s['accuracy']:.0%}")
@@ -98,7 +117,9 @@ def main():
                         ok = pred_answer(texts[(i, s)]) == gold_answer(e["solution"])
                         c += ok
                         f.write(json.dumps({"id": e["id"], "op": e["op"], "model": name, "sample_idx": s,
-                                            "gen_solution_answer": texts[(i, s)], "correct": ok}) + "\n")
+                                            "test_index": test_index[i], "test_set": TEST_SET_PATH.name,
+                                            "gen_solution_answer": texts[(i, s)], "correct": ok,
+                                            **commits[(i, s)]}) + "\n")
                     counts.append(c)
             summary = summarize(test_set, counts, args.n)
             summary.update({"model": name, "path": str(path), "test_set": TEST_SET_PATH.name,

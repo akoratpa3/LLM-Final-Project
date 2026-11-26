@@ -1,0 +1,991 @@
+model,group,scope,band_or_op,metric,value,n
+ar-100m_base,AR-100M · released checkpoints,band,ID (2-10),answer,0.9744444444444444,900
+ar-100m_base,AR-100M · released checkpoints,band,ID (2-10),process_perfect,0.8944444444444445,900
+ar-100m_base,AR-100M · released checkpoints,band,ID (2-10),right_answer_flawed,0.08,900
+ar-100m_base,AR-100M · released checkpoints,band,ID (2-10),progress,0.9666834215167549,900
+ar-100m_base,AR-100M · released checkpoints,band,ID (2-10),first_error:invented step,0.01,900
+ar-100m_base,AR-100M · released checkpoints,band,ID (2-10),first_error:wrong value,0.017777777777777778,900
+ar-100m_base,AR-100M · released checkpoints,band,ID (2-10),first_error:wrong dependencies,0.07777777777777778,900
+ar-100m_base,AR-100M · released checkpoints,band,ID (2-10),first_error:stopped early,0.0,900
+ar-100m_base,AR-100M · released checkpoints,band,ID (2-10),first_error:no steps,0.0,900
+ar-100m_base,AR-100M · released checkpoints,op,2,answer,1.0,100
+ar-100m_base,AR-100M · released checkpoints,op,2,process_perfect,1.0,100
+ar-100m_base,AR-100M · released checkpoints,op,2,right_answer_flawed,0.0,100
+ar-100m_base,AR-100M · released checkpoints,op,2,progress,1.0,100
+ar-100m_base,AR-100M · released checkpoints,op,2,first_error:invented step,0.0,100
+ar-100m_base,AR-100M · released checkpoints,op,2,first_error:wrong value,0.0,100
+ar-100m_base,AR-100M · released checkpoints,op,2,first_error:wrong dependencies,0.0,100
+ar-100m_base,AR-100M · released checkpoints,op,2,first_error:stopped early,0.0,100
+ar-100m_base,AR-100M · released checkpoints,op,2,first_error:no steps,0.0,100
+ar-100m_base,AR-100M · released checkpoints,op,3,answer,1.0,100
+ar-100m_base,AR-100M · released checkpoints,op,3,process_perfect,1.0,100
+ar-100m_base,AR-100M · released checkpoints,op,3,right_answer_flawed,0.0,100
+ar-100m_base,AR-100M · released checkpoints,op,3,progress,1.0,100
+ar-100m_base,AR-100M · released checkpoints,op,3,first_error:invented step,0.0,100
+ar-100m_base,AR-100M · released checkpoints,op,3,first_error:wrong value,0.0,100
+ar-100m_base,AR-100M · released checkpoints,op,3,first_error:wrong dependencies,0.0,100
+ar-100m_base,AR-100M · released checkpoints,op,3,first_error:stopped early,0.0,100
+ar-100m_base,AR-100M · released checkpoints,op,3,first_error:no steps,0.0,100
+ar-100m_base,AR-100M · released checkpoints,op,4,answer,1.0,100
+ar-100m_base,AR-100M · released checkpoints,op,4,process_perfect,0.97,100
+ar-100m_base,AR-100M · released checkpoints,op,4,right_answer_flawed,0.03,100
+ar-100m_base,AR-100M · released checkpoints,op,4,progress,0.9925,100
+ar-100m_base,AR-100M · released checkpoints,op,4,first_error:invented step,0.0,100
+ar-100m_base,AR-100M · released checkpoints,op,4,first_error:wrong value,0.0,100
+ar-100m_base,AR-100M · released checkpoints,op,4,first_error:wrong dependencies,0.03,100
+ar-100m_base,AR-100M · released checkpoints,op,4,first_error:stopped early,0.0,100
+ar-100m_base,AR-100M · released checkpoints,op,4,first_error:no steps,0.0,100
+ar-100m_base,AR-100M · released checkpoints,op,5,answer,1.0,100
+ar-100m_base,AR-100M · released checkpoints,op,5,process_perfect,0.99,100
+ar-100m_base,AR-100M · released checkpoints,op,5,right_answer_flawed,0.01,100
+ar-100m_base,AR-100M · released checkpoints,op,5,progress,0.9975,100
+ar-100m_base,AR-100M · released checkpoints,op,5,first_error:invented step,0.0,100
+ar-100m_base,AR-100M · released checkpoints,op,5,first_error:wrong value,0.0,100
+ar-100m_base,AR-100M · released checkpoints,op,5,first_error:wrong dependencies,0.01,100
+ar-100m_base,AR-100M · released checkpoints,op,5,first_error:stopped early,0.0,100
+ar-100m_base,AR-100M · released checkpoints,op,5,first_error:no steps,0.0,100
+ar-100m_base,AR-100M · released checkpoints,op,6,answer,0.98,100
+ar-100m_base,AR-100M · released checkpoints,op,6,process_perfect,0.95,100
+ar-100m_base,AR-100M · released checkpoints,op,6,right_answer_flawed,0.03,100
+ar-100m_base,AR-100M · released checkpoints,op,6,progress,0.9786666666666666,100
+ar-100m_base,AR-100M · released checkpoints,op,6,first_error:invented step,0.03,100
+ar-100m_base,AR-100M · released checkpoints,op,6,first_error:wrong value,0.0,100
+ar-100m_base,AR-100M · released checkpoints,op,6,first_error:wrong dependencies,0.02,100
+ar-100m_base,AR-100M · released checkpoints,op,6,first_error:stopped early,0.0,100
+ar-100m_base,AR-100M · released checkpoints,op,6,first_error:no steps,0.0,100
+ar-100m_base,AR-100M · released checkpoints,op,7,answer,0.95,100
+ar-100m_base,AR-100M · released checkpoints,op,7,process_perfect,0.93,100
+ar-100m_base,AR-100M · released checkpoints,op,7,right_answer_flawed,0.02,100
+ar-100m_base,AR-100M · released checkpoints,op,7,progress,0.9465,100
+ar-100m_base,AR-100M · released checkpoints,op,7,first_error:invented step,0.04,100
+ar-100m_base,AR-100M · released checkpoints,op,7,first_error:wrong value,0.02,100
+ar-100m_base,AR-100M · released checkpoints,op,7,first_error:wrong dependencies,0.01,100
+ar-100m_base,AR-100M · released checkpoints,op,7,first_error:stopped early,0.0,100
+ar-100m_base,AR-100M · released checkpoints,op,7,first_error:no steps,0.0,100
+ar-100m_base,AR-100M · released checkpoints,op,8,answer,0.96,100
+ar-100m_base,AR-100M · released checkpoints,op,8,process_perfect,0.78,100
+ar-100m_base,AR-100M · released checkpoints,op,8,right_answer_flawed,0.18,100
+ar-100m_base,AR-100M · released checkpoints,op,8,progress,0.9342380952380952,100
+ar-100m_base,AR-100M · released checkpoints,op,8,first_error:invented step,0.01,100
+ar-100m_base,AR-100M · released checkpoints,op,8,first_error:wrong value,0.03,100
+ar-100m_base,AR-100M · released checkpoints,op,8,first_error:wrong dependencies,0.18,100
+ar-100m_base,AR-100M · released checkpoints,op,8,first_error:stopped early,0.0,100
+ar-100m_base,AR-100M · released checkpoints,op,8,first_error:no steps,0.0,100
+ar-100m_base,AR-100M · released checkpoints,op,9,answer,0.96,100
+ar-100m_base,AR-100M · released checkpoints,op,9,process_perfect,0.53,100
+ar-100m_base,AR-100M · released checkpoints,op,9,right_answer_flawed,0.43,100
+ar-100m_base,AR-100M · released checkpoints,op,9,progress,0.8921428571428572,100
+ar-100m_base,AR-100M · released checkpoints,op,9,first_error:invented step,0.0,100
+ar-100m_base,AR-100M · released checkpoints,op,9,first_error:wrong value,0.04,100
+ar-100m_base,AR-100M · released checkpoints,op,9,first_error:wrong dependencies,0.43,100
+ar-100m_base,AR-100M · released checkpoints,op,9,first_error:stopped early,0.0,100
+ar-100m_base,AR-100M · released checkpoints,op,9,first_error:no steps,0.0,100
+ar-100m_base,AR-100M · released checkpoints,op,10,answer,0.92,100
+ar-100m_base,AR-100M · released checkpoints,op,10,process_perfect,0.9,100
+ar-100m_base,AR-100M · released checkpoints,op,10,right_answer_flawed,0.02,100
+ar-100m_base,AR-100M · released checkpoints,op,10,progress,0.9586031746031746,100
+ar-100m_base,AR-100M · released checkpoints,op,10,first_error:invented step,0.01,100
+ar-100m_base,AR-100M · released checkpoints,op,10,first_error:wrong value,0.07,100
+ar-100m_base,AR-100M · released checkpoints,op,10,first_error:wrong dependencies,0.02,100
+ar-100m_base,AR-100M · released checkpoints,op,10,first_error:stopped early,0.0,100
+ar-100m_base,AR-100M · released checkpoints,op,10,first_error:no steps,0.0,100
+ar-100m_base,AR-100M · released checkpoints,band,edge (11-14),answer,0.25,400
+ar-100m_base,AR-100M · released checkpoints,band,edge (11-14),process_perfect,0.1825,400
+ar-100m_base,AR-100M · released checkpoints,band,edge (11-14),right_answer_flawed,0.0675,400
+ar-100m_base,AR-100M · released checkpoints,band,edge (11-14),progress,0.708214917027417,400
+ar-100m_base,AR-100M · released checkpoints,band,edge (11-14),first_error:invented step,0.02,400
+ar-100m_base,AR-100M · released checkpoints,band,edge (11-14),first_error:wrong value,0.6025,400
+ar-100m_base,AR-100M · released checkpoints,band,edge (11-14),first_error:wrong dependencies,0.07,400
+ar-100m_base,AR-100M · released checkpoints,band,edge (11-14),first_error:stopped early,0.125,400
+ar-100m_base,AR-100M · released checkpoints,band,edge (11-14),first_error:no steps,0.0,400
+ar-100m_base,AR-100M · released checkpoints,op,11,answer,0.73,100
+ar-100m_base,AR-100M · released checkpoints,op,11,process_perfect,0.6,100
+ar-100m_base,AR-100M · released checkpoints,op,11,right_answer_flawed,0.13,100
+ar-100m_base,AR-100M · released checkpoints,op,11,progress,0.888015873015873,100
+ar-100m_base,AR-100M · released checkpoints,op,11,first_error:invented step,0.02,100
+ar-100m_base,AR-100M · released checkpoints,op,11,first_error:wrong value,0.25,100
+ar-100m_base,AR-100M · released checkpoints,op,11,first_error:wrong dependencies,0.07,100
+ar-100m_base,AR-100M · released checkpoints,op,11,first_error:stopped early,0.06,100
+ar-100m_base,AR-100M · released checkpoints,op,11,first_error:no steps,0.0,100
+ar-100m_base,AR-100M · released checkpoints,op,12,answer,0.18,100
+ar-100m_base,AR-100M · released checkpoints,op,12,process_perfect,0.13,100
+ar-100m_base,AR-100M · released checkpoints,op,12,right_answer_flawed,0.05,100
+ar-100m_base,AR-100M · released checkpoints,op,12,progress,0.7160595238095238,100
+ar-100m_base,AR-100M · released checkpoints,op,12,first_error:invented step,0.01,100
+ar-100m_base,AR-100M · released checkpoints,op,12,first_error:wrong value,0.69,100
+ar-100m_base,AR-100M · released checkpoints,op,12,first_error:wrong dependencies,0.05,100
+ar-100m_base,AR-100M · released checkpoints,op,12,first_error:stopped early,0.12,100
+ar-100m_base,AR-100M · released checkpoints,op,12,first_error:no steps,0.0,100
+ar-100m_base,AR-100M · released checkpoints,op,13,answer,0.06,100
+ar-100m_base,AR-100M · released checkpoints,op,13,process_perfect,0.0,100
+ar-100m_base,AR-100M · released checkpoints,op,13,right_answer_flawed,0.06,100
+ar-100m_base,AR-100M · released checkpoints,op,13,progress,0.6451865079365079,100
+ar-100m_base,AR-100M · released checkpoints,op,13,first_error:invented step,0.0,100
+ar-100m_base,AR-100M · released checkpoints,op,13,first_error:wrong value,0.81,100
+ar-100m_base,AR-100M · released checkpoints,op,13,first_error:wrong dependencies,0.06,100
+ar-100m_base,AR-100M · released checkpoints,op,13,first_error:stopped early,0.13,100
+ar-100m_base,AR-100M · released checkpoints,op,13,first_error:no steps,0.0,100
+ar-100m_base,AR-100M · released checkpoints,op,14,answer,0.03,100
+ar-100m_base,AR-100M · released checkpoints,op,14,process_perfect,0.0,100
+ar-100m_base,AR-100M · released checkpoints,op,14,right_answer_flawed,0.03,100
+ar-100m_base,AR-100M · released checkpoints,op,14,progress,0.5835977633477634,100
+ar-100m_base,AR-100M · released checkpoints,op,14,first_error:invented step,0.05,100
+ar-100m_base,AR-100M · released checkpoints,op,14,first_error:wrong value,0.66,100
+ar-100m_base,AR-100M · released checkpoints,op,14,first_error:wrong dependencies,0.1,100
+ar-100m_base,AR-100M · released checkpoints,op,14,first_error:stopped early,0.19,100
+ar-100m_base,AR-100M · released checkpoints,op,14,first_error:no steps,0.0,100
+ar-100m_base,AR-100M · released checkpoints,band,hard (15-20),answer,0.10666666666666667,600
+ar-100m_base,AR-100M · released checkpoints,band,hard (15-20),process_perfect,0.0,600
+ar-100m_base,AR-100M · released checkpoints,band,hard (15-20),right_answer_flawed,0.10666666666666667,600
+ar-100m_base,AR-100M · released checkpoints,band,hard (15-20),progress,0.3873627946127946,600
+ar-100m_base,AR-100M · released checkpoints,band,hard (15-20),first_error:invented step,0.016666666666666666,600
+ar-100m_base,AR-100M · released checkpoints,band,hard (15-20),first_error:wrong value,0.8633333333333333,600
+ar-100m_base,AR-100M · released checkpoints,band,hard (15-20),first_error:wrong dependencies,0.05333333333333334,600
+ar-100m_base,AR-100M · released checkpoints,band,hard (15-20),first_error:stopped early,0.06666666666666667,600
+ar-100m_base,AR-100M · released checkpoints,band,hard (15-20),first_error:no steps,0.0,600
+ar-100m_base,AR-100M · released checkpoints,op,15,answer,0.34,100
+ar-100m_base,AR-100M · released checkpoints,op,15,process_perfect,0.0,100
+ar-100m_base,AR-100M · released checkpoints,op,15,right_answer_flawed,0.34,100
+ar-100m_base,AR-100M · released checkpoints,op,15,progress,0.30531132756132756,100
+ar-100m_base,AR-100M · released checkpoints,op,15,first_error:invented step,0.01,100
+ar-100m_base,AR-100M · released checkpoints,op,15,first_error:wrong value,0.84,100
+ar-100m_base,AR-100M · released checkpoints,op,15,first_error:wrong dependencies,0.15,100
+ar-100m_base,AR-100M · released checkpoints,op,15,first_error:stopped early,0.0,100
+ar-100m_base,AR-100M · released checkpoints,op,15,first_error:no steps,0.0,100
+ar-100m_base,AR-100M · released checkpoints,op,16,answer,0.0,100
+ar-100m_base,AR-100M · released checkpoints,op,16,process_perfect,0.0,100
+ar-100m_base,AR-100M · released checkpoints,op,16,right_answer_flawed,0.0,100
+ar-100m_base,AR-100M · released checkpoints,op,16,progress,0.5109823232323233,100
+ar-100m_base,AR-100M · released checkpoints,op,16,first_error:invented step,0.03,100
+ar-100m_base,AR-100M · released checkpoints,op,16,first_error:wrong value,0.83,100
+ar-100m_base,AR-100M · released checkpoints,op,16,first_error:wrong dependencies,0.04,100
+ar-100m_base,AR-100M · released checkpoints,op,16,first_error:stopped early,0.1,100
+ar-100m_base,AR-100M · released checkpoints,op,16,first_error:no steps,0.0,100
+ar-100m_base,AR-100M · released checkpoints,op,17,answer,0.29,100
+ar-100m_base,AR-100M · released checkpoints,op,17,process_perfect,0.0,100
+ar-100m_base,AR-100M · released checkpoints,op,17,right_answer_flawed,0.29,100
+ar-100m_base,AR-100M · released checkpoints,op,17,progress,0.23254256854256855,100
+ar-100m_base,AR-100M · released checkpoints,op,17,first_error:invented step,0.02,100
+ar-100m_base,AR-100M · released checkpoints,op,17,first_error:wrong value,0.95,100
+ar-100m_base,AR-100M · released checkpoints,op,17,first_error:wrong dependencies,0.03,100
+ar-100m_base,AR-100M · released checkpoints,op,17,first_error:stopped early,0.0,100
+ar-100m_base,AR-100M · released checkpoints,op,17,first_error:no steps,0.0,100
+ar-100m_base,AR-100M · released checkpoints,op,18,answer,0.01,100
+ar-100m_base,AR-100M · released checkpoints,op,18,process_perfect,0.0,100
+ar-100m_base,AR-100M · released checkpoints,op,18,right_answer_flawed,0.01,100
+ar-100m_base,AR-100M · released checkpoints,op,18,progress,0.4510032467532467,100
+ar-100m_base,AR-100M · released checkpoints,op,18,first_error:invented step,0.01,100
+ar-100m_base,AR-100M · released checkpoints,op,18,first_error:wrong value,0.81,100
+ar-100m_base,AR-100M · released checkpoints,op,18,first_error:wrong dependencies,0.05,100
+ar-100m_base,AR-100M · released checkpoints,op,18,first_error:stopped early,0.13,100
+ar-100m_base,AR-100M · released checkpoints,op,18,first_error:no steps,0.0,100
+ar-100m_base,AR-100M · released checkpoints,op,19,answer,0.0,100
+ar-100m_base,AR-100M · released checkpoints,op,19,process_perfect,0.0,100
+ar-100m_base,AR-100M · released checkpoints,op,19,right_answer_flawed,0.0,100
+ar-100m_base,AR-100M · released checkpoints,op,19,progress,0.4353094683094683,100
+ar-100m_base,AR-100M · released checkpoints,op,19,first_error:invented step,0.02,100
+ar-100m_base,AR-100M · released checkpoints,op,19,first_error:wrong value,0.86,100
+ar-100m_base,AR-100M · released checkpoints,op,19,first_error:wrong dependencies,0.02,100
+ar-100m_base,AR-100M · released checkpoints,op,19,first_error:stopped early,0.1,100
+ar-100m_base,AR-100M · released checkpoints,op,19,first_error:no steps,0.0,100
+ar-100m_base,AR-100M · released checkpoints,op,20,answer,0.0,100
+ar-100m_base,AR-100M · released checkpoints,op,20,process_perfect,0.0,100
+ar-100m_base,AR-100M · released checkpoints,op,20,right_answer_flawed,0.0,100
+ar-100m_base,AR-100M · released checkpoints,op,20,progress,0.38902783327783325,100
+ar-100m_base,AR-100M · released checkpoints,op,20,first_error:invented step,0.01,100
+ar-100m_base,AR-100M · released checkpoints,op,20,first_error:wrong value,0.89,100
+ar-100m_base,AR-100M · released checkpoints,op,20,first_error:wrong dependencies,0.03,100
+ar-100m_base,AR-100M · released checkpoints,op,20,first_error:stopped early,0.07,100
+ar-100m_base,AR-100M · released checkpoints,op,20,first_error:no steps,0.0,100
+ar-100m_rl-op11-14,AR-100M · released checkpoints,band,ID (2-10),answer,0.9722222222222222,900
+ar-100m_rl-op11-14,AR-100M · released checkpoints,band,ID (2-10),process_perfect,0.8811111111111111,900
+ar-100m_rl-op11-14,AR-100M · released checkpoints,band,ID (2-10),right_answer_flawed,0.09111111111111111,900
+ar-100m_rl-op11-14,AR-100M · released checkpoints,band,ID (2-10),progress,0.9578439153439154,900
+ar-100m_rl-op11-14,AR-100M · released checkpoints,band,ID (2-10),first_error:invented step,0.02666666666666667,900
+ar-100m_rl-op11-14,AR-100M · released checkpoints,band,ID (2-10),first_error:wrong value,0.013333333333333334,900
+ar-100m_rl-op11-14,AR-100M · released checkpoints,band,ID (2-10),first_error:wrong dependencies,0.08333333333333333,900
+ar-100m_rl-op11-14,AR-100M · released checkpoints,band,ID (2-10),first_error:stopped early,0.0,900
+ar-100m_rl-op11-14,AR-100M · released checkpoints,band,ID (2-10),first_error:no steps,0.0,900
+ar-100m_rl-op11-14,AR-100M · released checkpoints,op,2,answer,0.99,100
+ar-100m_rl-op11-14,AR-100M · released checkpoints,op,2,process_perfect,0.98,100
+ar-100m_rl-op11-14,AR-100M · released checkpoints,op,2,right_answer_flawed,0.01,100
+ar-100m_rl-op11-14,AR-100M · released checkpoints,op,2,progress,0.95,100
+ar-100m_rl-op11-14,AR-100M · released checkpoints,op,2,first_error:invented step,0.05,100
+ar-100m_rl-op11-14,AR-100M · released checkpoints,op,2,first_error:wrong value,0.0,100
+ar-100m_rl-op11-14,AR-100M · released checkpoints,op,2,first_error:wrong dependencies,0.0,100
+ar-100m_rl-op11-14,AR-100M · released checkpoints,op,2,first_error:stopped early,0.0,100
+ar-100m_rl-op11-14,AR-100M · released checkpoints,op,2,first_error:no steps,0.0,100
+ar-100m_rl-op11-14,AR-100M · released checkpoints,op,3,answer,0.98,100
+ar-100m_rl-op11-14,AR-100M · released checkpoints,op,3,process_perfect,0.97,100
+ar-100m_rl-op11-14,AR-100M · released checkpoints,op,3,right_answer_flawed,0.01,100
+ar-100m_rl-op11-14,AR-100M · released checkpoints,op,3,progress,0.9833333333333333,100
+ar-100m_rl-op11-14,AR-100M · released checkpoints,op,3,first_error:invented step,0.03,100
+ar-100m_rl-op11-14,AR-100M · released checkpoints,op,3,first_error:wrong value,0.0,100
+ar-100m_rl-op11-14,AR-100M · released checkpoints,op,3,first_error:wrong dependencies,0.0,100
+ar-100m_rl-op11-14,AR-100M · released checkpoints,op,3,first_error:stopped early,0.0,100
+ar-100m_rl-op11-14,AR-100M · released checkpoints,op,3,first_error:no steps,0.0,100
+ar-100m_rl-op11-14,AR-100M · released checkpoints,op,4,answer,0.97,100
+ar-100m_rl-op11-14,AR-100M · released checkpoints,op,4,process_perfect,0.93,100
+ar-100m_rl-op11-14,AR-100M · released checkpoints,op,4,right_answer_flawed,0.04,100
+ar-100m_rl-op11-14,AR-100M · released checkpoints,op,4,progress,0.9625,100
+ar-100m_rl-op11-14,AR-100M · released checkpoints,op,4,first_error:invented step,0.02,100
+ar-100m_rl-op11-14,AR-100M · released checkpoints,op,4,first_error:wrong value,0.02,100
+ar-100m_rl-op11-14,AR-100M · released checkpoints,op,4,first_error:wrong dependencies,0.03,100
+ar-100m_rl-op11-14,AR-100M · released checkpoints,op,4,first_error:stopped early,0.0,100
+ar-100m_rl-op11-14,AR-100M · released checkpoints,op,4,first_error:no steps,0.0,100
+ar-100m_rl-op11-14,AR-100M · released checkpoints,op,5,answer,0.99,100
+ar-100m_rl-op11-14,AR-100M · released checkpoints,op,5,process_perfect,0.99,100
+ar-100m_rl-op11-14,AR-100M · released checkpoints,op,5,right_answer_flawed,0.0,100
+ar-100m_rl-op11-14,AR-100M · released checkpoints,op,5,progress,0.99,100
+ar-100m_rl-op11-14,AR-100M · released checkpoints,op,5,first_error:invented step,0.0,100
+ar-100m_rl-op11-14,AR-100M · released checkpoints,op,5,first_error:wrong value,0.01,100
+ar-100m_rl-op11-14,AR-100M · released checkpoints,op,5,first_error:wrong dependencies,0.0,100
+ar-100m_rl-op11-14,AR-100M · released checkpoints,op,5,first_error:stopped early,0.0,100
+ar-100m_rl-op11-14,AR-100M · released checkpoints,op,5,first_error:no steps,0.0,100
+ar-100m_rl-op11-14,AR-100M · released checkpoints,op,6,answer,0.98,100
+ar-100m_rl-op11-14,AR-100M · released checkpoints,op,6,process_perfect,0.95,100
+ar-100m_rl-op11-14,AR-100M · released checkpoints,op,6,right_answer_flawed,0.03,100
+ar-100m_rl-op11-14,AR-100M · released checkpoints,op,6,progress,0.9873333333333334,100
+ar-100m_rl-op11-14,AR-100M · released checkpoints,op,6,first_error:invented step,0.03,100
+ar-100m_rl-op11-14,AR-100M · released checkpoints,op,6,first_error:wrong value,0.0,100
+ar-100m_rl-op11-14,AR-100M · released checkpoints,op,6,first_error:wrong dependencies,0.02,100
+ar-100m_rl-op11-14,AR-100M · released checkpoints,op,6,first_error:stopped early,0.0,100
+ar-100m_rl-op11-14,AR-100M · released checkpoints,op,6,first_error:no steps,0.0,100
+ar-100m_rl-op11-14,AR-100M · released checkpoints,op,7,answer,0.93,100
+ar-100m_rl-op11-14,AR-100M · released checkpoints,op,7,process_perfect,0.85,100
+ar-100m_rl-op11-14,AR-100M · released checkpoints,op,7,right_answer_flawed,0.08,100
+ar-100m_rl-op11-14,AR-100M · released checkpoints,op,7,progress,0.929,100
+ar-100m_rl-op11-14,AR-100M · released checkpoints,op,7,first_error:invented step,0.06,100
+ar-100m_rl-op11-14,AR-100M · released checkpoints,op,7,first_error:wrong value,0.03,100
+ar-100m_rl-op11-14,AR-100M · released checkpoints,op,7,first_error:wrong dependencies,0.07,100
+ar-100m_rl-op11-14,AR-100M · released checkpoints,op,7,first_error:stopped early,0.0,100
+ar-100m_rl-op11-14,AR-100M · released checkpoints,op,7,first_error:no steps,0.0,100
+ar-100m_rl-op11-14,AR-100M · released checkpoints,op,8,answer,0.97,100
+ar-100m_rl-op11-14,AR-100M · released checkpoints,op,8,process_perfect,0.76,100
+ar-100m_rl-op11-14,AR-100M · released checkpoints,op,8,right_answer_flawed,0.21,100
+ar-100m_rl-op11-14,AR-100M · released checkpoints,op,8,progress,0.9412380952380953,100
+ar-100m_rl-op11-14,AR-100M · released checkpoints,op,8,first_error:invented step,0.03,100
+ar-100m_rl-op11-14,AR-100M · released checkpoints,op,8,first_error:wrong value,0.01,100
+ar-100m_rl-op11-14,AR-100M · released checkpoints,op,8,first_error:wrong dependencies,0.2,100
+ar-100m_rl-op11-14,AR-100M · released checkpoints,op,8,first_error:stopped early,0.0,100
+ar-100m_rl-op11-14,AR-100M · released checkpoints,op,8,first_error:no steps,0.0,100
+ar-100m_rl-op11-14,AR-100M · released checkpoints,op,9,answer,0.97,100
+ar-100m_rl-op11-14,AR-100M · released checkpoints,op,9,process_perfect,0.55,100
+ar-100m_rl-op11-14,AR-100M · released checkpoints,op,9,right_answer_flawed,0.42,100
+ar-100m_rl-op11-14,AR-100M · released checkpoints,op,9,progress,0.8904761904761905,100
+ar-100m_rl-op11-14,AR-100M · released checkpoints,op,9,first_error:invented step,0.02,100
+ar-100m_rl-op11-14,AR-100M · released checkpoints,op,9,first_error:wrong value,0.02,100
+ar-100m_rl-op11-14,AR-100M · released checkpoints,op,9,first_error:wrong dependencies,0.41,100
+ar-100m_rl-op11-14,AR-100M · released checkpoints,op,9,first_error:stopped early,0.0,100
+ar-100m_rl-op11-14,AR-100M · released checkpoints,op,9,first_error:no steps,0.0,100
+ar-100m_rl-op11-14,AR-100M · released checkpoints,op,10,answer,0.97,100
+ar-100m_rl-op11-14,AR-100M · released checkpoints,op,10,process_perfect,0.95,100
+ar-100m_rl-op11-14,AR-100M · released checkpoints,op,10,right_answer_flawed,0.02,100
+ar-100m_rl-op11-14,AR-100M · released checkpoints,op,10,progress,0.9867142857142858,100
+ar-100m_rl-op11-14,AR-100M · released checkpoints,op,10,first_error:invented step,0.0,100
+ar-100m_rl-op11-14,AR-100M · released checkpoints,op,10,first_error:wrong value,0.03,100
+ar-100m_rl-op11-14,AR-100M · released checkpoints,op,10,first_error:wrong dependencies,0.02,100
+ar-100m_rl-op11-14,AR-100M · released checkpoints,op,10,first_error:stopped early,0.0,100
+ar-100m_rl-op11-14,AR-100M · released checkpoints,op,10,first_error:no steps,0.0,100
+ar-100m_rl-op11-14,AR-100M · released checkpoints,band,edge (11-14),answer,0.755,400
+ar-100m_rl-op11-14,AR-100M · released checkpoints,band,edge (11-14),process_perfect,0.695,400
+ar-100m_rl-op11-14,AR-100M · released checkpoints,band,edge (11-14),right_answer_flawed,0.06,400
+ar-100m_rl-op11-14,AR-100M · released checkpoints,band,edge (11-14),progress,0.8999165764790764,400
+ar-100m_rl-op11-14,AR-100M · released checkpoints,band,edge (11-14),first_error:invented step,0.0275,400
+ar-100m_rl-op11-14,AR-100M · released checkpoints,band,edge (11-14),first_error:wrong value,0.215,400
+ar-100m_rl-op11-14,AR-100M · released checkpoints,band,edge (11-14),first_error:wrong dependencies,0.0625,400
+ar-100m_rl-op11-14,AR-100M · released checkpoints,band,edge (11-14),first_error:stopped early,0.0,400
+ar-100m_rl-op11-14,AR-100M · released checkpoints,band,edge (11-14),first_error:no steps,0.0,400
+ar-100m_rl-op11-14,AR-100M · released checkpoints,op,11,answer,0.88,100
+ar-100m_rl-op11-14,AR-100M · released checkpoints,op,11,process_perfect,0.84,100
+ar-100m_rl-op11-14,AR-100M · released checkpoints,op,11,right_answer_flawed,0.04,100
+ar-100m_rl-op11-14,AR-100M · released checkpoints,op,11,progress,0.9474206349206349,100
+ar-100m_rl-op11-14,AR-100M · released checkpoints,op,11,first_error:invented step,0.04,100
+ar-100m_rl-op11-14,AR-100M · released checkpoints,op,11,first_error:wrong value,0.09,100
+ar-100m_rl-op11-14,AR-100M · released checkpoints,op,11,first_error:wrong dependencies,0.03,100
+ar-100m_rl-op11-14,AR-100M · released checkpoints,op,11,first_error:stopped early,0.0,100
+ar-100m_rl-op11-14,AR-100M · released checkpoints,op,11,first_error:no steps,0.0,100
+ar-100m_rl-op11-14,AR-100M · released checkpoints,op,12,answer,0.87,100
+ar-100m_rl-op11-14,AR-100M · released checkpoints,op,12,process_perfect,0.84,100
+ar-100m_rl-op11-14,AR-100M · released checkpoints,op,12,right_answer_flawed,0.03,100
+ar-100m_rl-op11-14,AR-100M · released checkpoints,op,12,progress,0.9409761904761905,100
+ar-100m_rl-op11-14,AR-100M · released checkpoints,op,12,first_error:invented step,0.02,100
+ar-100m_rl-op11-14,AR-100M · released checkpoints,op,12,first_error:wrong value,0.11,100
+ar-100m_rl-op11-14,AR-100M · released checkpoints,op,12,first_error:wrong dependencies,0.03,100
+ar-100m_rl-op11-14,AR-100M · released checkpoints,op,12,first_error:stopped early,0.0,100
+ar-100m_rl-op11-14,AR-100M · released checkpoints,op,12,first_error:no steps,0.0,100
+ar-100m_rl-op11-14,AR-100M · released checkpoints,op,13,answer,0.67,100
+ar-100m_rl-op11-14,AR-100M · released checkpoints,op,13,process_perfect,0.63,100
+ar-100m_rl-op11-14,AR-100M · released checkpoints,op,13,right_answer_flawed,0.04,100
+ar-100m_rl-op11-14,AR-100M · released checkpoints,op,13,progress,0.8875079365079366,100
+ar-100m_rl-op11-14,AR-100M · released checkpoints,op,13,first_error:invented step,0.01,100
+ar-100m_rl-op11-14,AR-100M · released checkpoints,op,13,first_error:wrong value,0.3,100
+ar-100m_rl-op11-14,AR-100M · released checkpoints,op,13,first_error:wrong dependencies,0.06,100
+ar-100m_rl-op11-14,AR-100M · released checkpoints,op,13,first_error:stopped early,0.0,100
+ar-100m_rl-op11-14,AR-100M · released checkpoints,op,13,first_error:no steps,0.0,100
+ar-100m_rl-op11-14,AR-100M · released checkpoints,op,14,answer,0.6,100
+ar-100m_rl-op11-14,AR-100M · released checkpoints,op,14,process_perfect,0.47,100
+ar-100m_rl-op11-14,AR-100M · released checkpoints,op,14,right_answer_flawed,0.13,100
+ar-100m_rl-op11-14,AR-100M · released checkpoints,op,14,progress,0.823761544011544,100
+ar-100m_rl-op11-14,AR-100M · released checkpoints,op,14,first_error:invented step,0.04,100
+ar-100m_rl-op11-14,AR-100M · released checkpoints,op,14,first_error:wrong value,0.36,100
+ar-100m_rl-op11-14,AR-100M · released checkpoints,op,14,first_error:wrong dependencies,0.13,100
+ar-100m_rl-op11-14,AR-100M · released checkpoints,op,14,first_error:stopped early,0.0,100
+ar-100m_rl-op11-14,AR-100M · released checkpoints,op,14,first_error:no steps,0.0,100
+ar-100m_rl-op11-14,AR-100M · released checkpoints,band,hard (15-20),answer,0.22,600
+ar-100m_rl-op11-14,AR-100M · released checkpoints,band,hard (15-20),process_perfect,0.018333333333333333,600
+ar-100m_rl-op11-14,AR-100M · released checkpoints,band,hard (15-20),right_answer_flawed,0.20166666666666666,600
+ar-100m_rl-op11-14,AR-100M · released checkpoints,band,hard (15-20),progress,0.5413133856883857,600
+ar-100m_rl-op11-14,AR-100M · released checkpoints,band,hard (15-20),first_error:invented step,0.008333333333333333,600
+ar-100m_rl-op11-14,AR-100M · released checkpoints,band,hard (15-20),first_error:wrong value,0.765,600
+ar-100m_rl-op11-14,AR-100M · released checkpoints,band,hard (15-20),first_error:wrong dependencies,0.18,600
+ar-100m_rl-op11-14,AR-100M · released checkpoints,band,hard (15-20),first_error:stopped early,0.028333333333333332,600
+ar-100m_rl-op11-14,AR-100M · released checkpoints,band,hard (15-20),first_error:no steps,0.0,600
+ar-100m_rl-op11-14,AR-100M · released checkpoints,op,15,answer,0.7,100
+ar-100m_rl-op11-14,AR-100M · released checkpoints,op,15,process_perfect,0.0,100
+ar-100m_rl-op11-14,AR-100M · released checkpoints,op,15,right_answer_flawed,0.7,100
+ar-100m_rl-op11-14,AR-100M · released checkpoints,op,15,progress,0.5673517316017316,100
+ar-100m_rl-op11-14,AR-100M · released checkpoints,op,15,first_error:invented step,0.02,100
+ar-100m_rl-op11-14,AR-100M · released checkpoints,op,15,first_error:wrong value,0.48,100
+ar-100m_rl-op11-14,AR-100M · released checkpoints,op,15,first_error:wrong dependencies,0.5,100
+ar-100m_rl-op11-14,AR-100M · released checkpoints,op,15,first_error:stopped early,0.0,100
+ar-100m_rl-op11-14,AR-100M · released checkpoints,op,15,first_error:no steps,0.0,100
+ar-100m_rl-op11-14,AR-100M · released checkpoints,op,16,answer,0.19,100
+ar-100m_rl-op11-14,AR-100M · released checkpoints,op,16,process_perfect,0.1,100
+ar-100m_rl-op11-14,AR-100M · released checkpoints,op,16,right_answer_flawed,0.09,100
+ar-100m_rl-op11-14,AR-100M · released checkpoints,op,16,progress,0.6826883116883117,100
+ar-100m_rl-op11-14,AR-100M · released checkpoints,op,16,first_error:invented step,0.0,100
+ar-100m_rl-op11-14,AR-100M · released checkpoints,op,16,first_error:wrong value,0.77,100
+ar-100m_rl-op11-14,AR-100M · released checkpoints,op,16,first_error:wrong dependencies,0.12,100
+ar-100m_rl-op11-14,AR-100M · released checkpoints,op,16,first_error:stopped early,0.01,100
+ar-100m_rl-op11-14,AR-100M · released checkpoints,op,16,first_error:no steps,0.0,100
+ar-100m_rl-op11-14,AR-100M · released checkpoints,op,17,answer,0.32,100
+ar-100m_rl-op11-14,AR-100M · released checkpoints,op,17,process_perfect,0.0,100
+ar-100m_rl-op11-14,AR-100M · released checkpoints,op,17,right_answer_flawed,0.32,100
+ar-100m_rl-op11-14,AR-100M · released checkpoints,op,17,progress,0.31669227994227994,100
+ar-100m_rl-op11-14,AR-100M · released checkpoints,op,17,first_error:invented step,0.0,100
+ar-100m_rl-op11-14,AR-100M · released checkpoints,op,17,first_error:wrong value,0.85,100
+ar-100m_rl-op11-14,AR-100M · released checkpoints,op,17,first_error:wrong dependencies,0.14,100
+ar-100m_rl-op11-14,AR-100M · released checkpoints,op,17,first_error:stopped early,0.01,100
+ar-100m_rl-op11-14,AR-100M · released checkpoints,op,17,first_error:no steps,0.0,100
+ar-100m_rl-op11-14,AR-100M · released checkpoints,op,18,answer,0.08,100
+ar-100m_rl-op11-14,AR-100M · released checkpoints,op,18,process_perfect,0.01,100
+ar-100m_rl-op11-14,AR-100M · released checkpoints,op,18,right_answer_flawed,0.07,100
+ar-100m_rl-op11-14,AR-100M · released checkpoints,op,18,progress,0.6015761183261183,100
+ar-100m_rl-op11-14,AR-100M · released checkpoints,op,18,first_error:invented step,0.01,100
+ar-100m_rl-op11-14,AR-100M · released checkpoints,op,18,first_error:wrong value,0.77,100
+ar-100m_rl-op11-14,AR-100M · released checkpoints,op,18,first_error:wrong dependencies,0.14,100
+ar-100m_rl-op11-14,AR-100M · released checkpoints,op,18,first_error:stopped early,0.07,100
+ar-100m_rl-op11-14,AR-100M · released checkpoints,op,18,first_error:no steps,0.0,100
+ar-100m_rl-op11-14,AR-100M · released checkpoints,op,19,answer,0.01,100
+ar-100m_rl-op11-14,AR-100M · released checkpoints,op,19,process_perfect,0.0,100
+ar-100m_rl-op11-14,AR-100M · released checkpoints,op,19,right_answer_flawed,0.01,100
+ar-100m_rl-op11-14,AR-100M · released checkpoints,op,19,progress,0.5719359529359529,100
+ar-100m_rl-op11-14,AR-100M · released checkpoints,op,19,first_error:invented step,0.01,100
+ar-100m_rl-op11-14,AR-100M · released checkpoints,op,19,first_error:wrong value,0.85,100
+ar-100m_rl-op11-14,AR-100M · released checkpoints,op,19,first_error:wrong dependencies,0.08,100
+ar-100m_rl-op11-14,AR-100M · released checkpoints,op,19,first_error:stopped early,0.06,100
+ar-100m_rl-op11-14,AR-100M · released checkpoints,op,19,first_error:no steps,0.0,100
+ar-100m_rl-op11-14,AR-100M · released checkpoints,op,20,answer,0.02,100
+ar-100m_rl-op11-14,AR-100M · released checkpoints,op,20,process_perfect,0.0,100
+ar-100m_rl-op11-14,AR-100M · released checkpoints,op,20,right_answer_flawed,0.02,100
+ar-100m_rl-op11-14,AR-100M · released checkpoints,op,20,progress,0.5076359196359196,100
+ar-100m_rl-op11-14,AR-100M · released checkpoints,op,20,first_error:invented step,0.01,100
+ar-100m_rl-op11-14,AR-100M · released checkpoints,op,20,first_error:wrong value,0.87,100
+ar-100m_rl-op11-14,AR-100M · released checkpoints,op,20,first_error:wrong dependencies,0.1,100
+ar-100m_rl-op11-14,AR-100M · released checkpoints,op,20,first_error:stopped early,0.02,100
+ar-100m_rl-op11-14,AR-100M · released checkpoints,op,20,first_error:no steps,0.0,100
+ar-100m_rl-op17-20,AR-100M · released checkpoints,band,ID (2-10),answer,0.7477777777777778,900
+ar-100m_rl-op17-20,AR-100M · released checkpoints,band,ID (2-10),process_perfect,0.7033333333333334,900
+ar-100m_rl-op17-20,AR-100M · released checkpoints,band,ID (2-10),right_answer_flawed,0.044444444444444446,900
+ar-100m_rl-op17-20,AR-100M · released checkpoints,band,ID (2-10),progress,0.7734347442680777,900
+ar-100m_rl-op17-20,AR-100M · released checkpoints,band,ID (2-10),first_error:invented step,0.011111111111111112,900
+ar-100m_rl-op17-20,AR-100M · released checkpoints,band,ID (2-10),first_error:wrong value,0.24333333333333335,900
+ar-100m_rl-op17-20,AR-100M · released checkpoints,band,ID (2-10),first_error:wrong dependencies,0.042222222222222223,900
+ar-100m_rl-op17-20,AR-100M · released checkpoints,band,ID (2-10),first_error:stopped early,0.0,900
+ar-100m_rl-op17-20,AR-100M · released checkpoints,band,ID (2-10),first_error:no steps,0.0,900
+ar-100m_rl-op17-20,AR-100M · released checkpoints,op,2,answer,1.0,100
+ar-100m_rl-op17-20,AR-100M · released checkpoints,op,2,process_perfect,1.0,100
+ar-100m_rl-op17-20,AR-100M · released checkpoints,op,2,right_answer_flawed,0.0,100
+ar-100m_rl-op17-20,AR-100M · released checkpoints,op,2,progress,1.0,100
+ar-100m_rl-op17-20,AR-100M · released checkpoints,op,2,first_error:invented step,0.0,100
+ar-100m_rl-op17-20,AR-100M · released checkpoints,op,2,first_error:wrong value,0.0,100
+ar-100m_rl-op17-20,AR-100M · released checkpoints,op,2,first_error:wrong dependencies,0.0,100
+ar-100m_rl-op17-20,AR-100M · released checkpoints,op,2,first_error:stopped early,0.0,100
+ar-100m_rl-op17-20,AR-100M · released checkpoints,op,2,first_error:no steps,0.0,100
+ar-100m_rl-op17-20,AR-100M · released checkpoints,op,3,answer,0.79,100
+ar-100m_rl-op17-20,AR-100M · released checkpoints,op,3,process_perfect,0.79,100
+ar-100m_rl-op17-20,AR-100M · released checkpoints,op,3,right_answer_flawed,0.0,100
+ar-100m_rl-op17-20,AR-100M · released checkpoints,op,3,progress,0.79,100
+ar-100m_rl-op17-20,AR-100M · released checkpoints,op,3,first_error:invented step,0.0,100
+ar-100m_rl-op17-20,AR-100M · released checkpoints,op,3,first_error:wrong value,0.21,100
+ar-100m_rl-op17-20,AR-100M · released checkpoints,op,3,first_error:wrong dependencies,0.0,100
+ar-100m_rl-op17-20,AR-100M · released checkpoints,op,3,first_error:stopped early,0.0,100
+ar-100m_rl-op17-20,AR-100M · released checkpoints,op,3,first_error:no steps,0.0,100
+ar-100m_rl-op17-20,AR-100M · released checkpoints,op,4,answer,0.66,100
+ar-100m_rl-op17-20,AR-100M · released checkpoints,op,4,process_perfect,0.64,100
+ar-100m_rl-op17-20,AR-100M · released checkpoints,op,4,right_answer_flawed,0.02,100
+ar-100m_rl-op17-20,AR-100M · released checkpoints,op,4,progress,0.6783333333333332,100
+ar-100m_rl-op17-20,AR-100M · released checkpoints,op,4,first_error:invented step,0.0,100
+ar-100m_rl-op17-20,AR-100M · released checkpoints,op,4,first_error:wrong value,0.34,100
+ar-100m_rl-op17-20,AR-100M · released checkpoints,op,4,first_error:wrong dependencies,0.02,100
+ar-100m_rl-op17-20,AR-100M · released checkpoints,op,4,first_error:stopped early,0.0,100
+ar-100m_rl-op17-20,AR-100M · released checkpoints,op,4,first_error:no steps,0.0,100
+ar-100m_rl-op17-20,AR-100M · released checkpoints,op,5,answer,0.63,100
+ar-100m_rl-op17-20,AR-100M · released checkpoints,op,5,process_perfect,0.63,100
+ar-100m_rl-op17-20,AR-100M · released checkpoints,op,5,right_answer_flawed,0.0,100
+ar-100m_rl-op17-20,AR-100M · released checkpoints,op,5,progress,0.63,100
+ar-100m_rl-op17-20,AR-100M · released checkpoints,op,5,first_error:invented step,0.0,100
+ar-100m_rl-op17-20,AR-100M · released checkpoints,op,5,first_error:wrong value,0.37,100
+ar-100m_rl-op17-20,AR-100M · released checkpoints,op,5,first_error:wrong dependencies,0.0,100
+ar-100m_rl-op17-20,AR-100M · released checkpoints,op,5,first_error:stopped early,0.0,100
+ar-100m_rl-op17-20,AR-100M · released checkpoints,op,5,first_error:no steps,0.0,100
+ar-100m_rl-op17-20,AR-100M · released checkpoints,op,6,answer,0.67,100
+ar-100m_rl-op17-20,AR-100M · released checkpoints,op,6,process_perfect,0.64,100
+ar-100m_rl-op17-20,AR-100M · released checkpoints,op,6,right_answer_flawed,0.03,100
+ar-100m_rl-op17-20,AR-100M · released checkpoints,op,6,progress,0.7411666666666666,100
+ar-100m_rl-op17-20,AR-100M · released checkpoints,op,6,first_error:invented step,0.03,100
+ar-100m_rl-op17-20,AR-100M · released checkpoints,op,6,first_error:wrong value,0.31,100
+ar-100m_rl-op17-20,AR-100M · released checkpoints,op,6,first_error:wrong dependencies,0.02,100
+ar-100m_rl-op17-20,AR-100M · released checkpoints,op,6,first_error:stopped early,0.0,100
+ar-100m_rl-op17-20,AR-100M · released checkpoints,op,6,first_error:no steps,0.0,100
+ar-100m_rl-op17-20,AR-100M · released checkpoints,op,7,answer,0.94,100
+ar-100m_rl-op17-20,AR-100M · released checkpoints,op,7,process_perfect,0.93,100
+ar-100m_rl-op17-20,AR-100M · released checkpoints,op,7,right_answer_flawed,0.01,100
+ar-100m_rl-op17-20,AR-100M · released checkpoints,op,7,progress,0.9470000000000001,100
+ar-100m_rl-op17-20,AR-100M · released checkpoints,op,7,first_error:invented step,0.05,100
+ar-100m_rl-op17-20,AR-100M · released checkpoints,op,7,first_error:wrong value,0.02,100
+ar-100m_rl-op17-20,AR-100M · released checkpoints,op,7,first_error:wrong dependencies,0.0,100
+ar-100m_rl-op17-20,AR-100M · released checkpoints,op,7,first_error:stopped early,0.0,100
+ar-100m_rl-op17-20,AR-100M · released checkpoints,op,7,first_error:no steps,0.0,100
+ar-100m_rl-op17-20,AR-100M · released checkpoints,op,8,answer,0.61,100
+ar-100m_rl-op17-20,AR-100M · released checkpoints,op,8,process_perfect,0.54,100
+ar-100m_rl-op17-20,AR-100M · released checkpoints,op,8,right_answer_flawed,0.07,100
+ar-100m_rl-op17-20,AR-100M · released checkpoints,op,8,progress,0.643,100
+ar-100m_rl-op17-20,AR-100M · released checkpoints,op,8,first_error:invented step,0.01,100
+ar-100m_rl-op17-20,AR-100M · released checkpoints,op,8,first_error:wrong value,0.38,100
+ar-100m_rl-op17-20,AR-100M · released checkpoints,op,8,first_error:wrong dependencies,0.07,100
+ar-100m_rl-op17-20,AR-100M · released checkpoints,op,8,first_error:stopped early,0.0,100
+ar-100m_rl-op17-20,AR-100M · released checkpoints,op,8,first_error:no steps,0.0,100
+ar-100m_rl-op17-20,AR-100M · released checkpoints,op,9,answer,0.57,100
+ar-100m_rl-op17-20,AR-100M · released checkpoints,op,9,process_perfect,0.32,100
+ar-100m_rl-op17-20,AR-100M · released checkpoints,op,9,right_answer_flawed,0.25,100
+ar-100m_rl-op17-20,AR-100M · released checkpoints,op,9,progress,0.5880000000000001,100
+ar-100m_rl-op17-20,AR-100M · released checkpoints,op,9,first_error:invented step,0.0,100
+ar-100m_rl-op17-20,AR-100M · released checkpoints,op,9,first_error:wrong value,0.43,100
+ar-100m_rl-op17-20,AR-100M · released checkpoints,op,9,first_error:wrong dependencies,0.25,100
+ar-100m_rl-op17-20,AR-100M · released checkpoints,op,9,first_error:stopped early,0.0,100
+ar-100m_rl-op17-20,AR-100M · released checkpoints,op,9,first_error:no steps,0.0,100
+ar-100m_rl-op17-20,AR-100M · released checkpoints,op,10,answer,0.86,100
+ar-100m_rl-op17-20,AR-100M · released checkpoints,op,10,process_perfect,0.84,100
+ar-100m_rl-op17-20,AR-100M · released checkpoints,op,10,right_answer_flawed,0.02,100
+ar-100m_rl-op17-20,AR-100M · released checkpoints,op,10,progress,0.9434126984126984,100
+ar-100m_rl-op17-20,AR-100M · released checkpoints,op,10,first_error:invented step,0.01,100
+ar-100m_rl-op17-20,AR-100M · released checkpoints,op,10,first_error:wrong value,0.13,100
+ar-100m_rl-op17-20,AR-100M · released checkpoints,op,10,first_error:wrong dependencies,0.02,100
+ar-100m_rl-op17-20,AR-100M · released checkpoints,op,10,first_error:stopped early,0.0,100
+ar-100m_rl-op17-20,AR-100M · released checkpoints,op,10,first_error:no steps,0.0,100
+ar-100m_rl-op17-20,AR-100M · released checkpoints,band,edge (11-14),answer,0.315,400
+ar-100m_rl-op17-20,AR-100M · released checkpoints,band,edge (11-14),process_perfect,0.2525,400
+ar-100m_rl-op17-20,AR-100M · released checkpoints,band,edge (11-14),right_answer_flawed,0.0625,400
+ar-100m_rl-op17-20,AR-100M · released checkpoints,band,edge (11-14),progress,0.7102972582972583,400
+ar-100m_rl-op17-20,AR-100M · released checkpoints,band,edge (11-14),first_error:invented step,0.02,400
+ar-100m_rl-op17-20,AR-100M · released checkpoints,band,edge (11-14),first_error:wrong value,0.6275,400
+ar-100m_rl-op17-20,AR-100M · released checkpoints,band,edge (11-14),first_error:wrong dependencies,0.075,400
+ar-100m_rl-op17-20,AR-100M · released checkpoints,band,edge (11-14),first_error:stopped early,0.025,400
+ar-100m_rl-op17-20,AR-100M · released checkpoints,band,edge (11-14),first_error:no steps,0.0,400
+ar-100m_rl-op17-20,AR-100M · released checkpoints,op,11,answer,0.73,100
+ar-100m_rl-op17-20,AR-100M · released checkpoints,op,11,process_perfect,0.64,100
+ar-100m_rl-op17-20,AR-100M · released checkpoints,op,11,right_answer_flawed,0.09,100
+ar-100m_rl-op17-20,AR-100M · released checkpoints,op,11,progress,0.8850396825396826,100
+ar-100m_rl-op17-20,AR-100M · released checkpoints,op,11,first_error:invented step,0.02,100
+ar-100m_rl-op17-20,AR-100M · released checkpoints,op,11,first_error:wrong value,0.25,100
+ar-100m_rl-op17-20,AR-100M · released checkpoints,op,11,first_error:wrong dependencies,0.09,100
+ar-100m_rl-op17-20,AR-100M · released checkpoints,op,11,first_error:stopped early,0.0,100
+ar-100m_rl-op17-20,AR-100M · released checkpoints,op,11,first_error:no steps,0.0,100
+ar-100m_rl-op17-20,AR-100M · released checkpoints,op,12,answer,0.35,100
+ar-100m_rl-op17-20,AR-100M · released checkpoints,op,12,process_perfect,0.29,100
+ar-100m_rl-op17-20,AR-100M · released checkpoints,op,12,right_answer_flawed,0.06,100
+ar-100m_rl-op17-20,AR-100M · released checkpoints,op,12,progress,0.7314960317460317,100
+ar-100m_rl-op17-20,AR-100M · released checkpoints,op,12,first_error:invented step,0.0,100
+ar-100m_rl-op17-20,AR-100M · released checkpoints,op,12,first_error:wrong value,0.63,100
+ar-100m_rl-op17-20,AR-100M · released checkpoints,op,12,first_error:wrong dependencies,0.06,100
+ar-100m_rl-op17-20,AR-100M · released checkpoints,op,12,first_error:stopped early,0.02,100
+ar-100m_rl-op17-20,AR-100M · released checkpoints,op,12,first_error:no steps,0.0,100
+ar-100m_rl-op17-20,AR-100M · released checkpoints,op,13,answer,0.12,100
+ar-100m_rl-op17-20,AR-100M · released checkpoints,op,13,process_perfect,0.08,100
+ar-100m_rl-op17-20,AR-100M · released checkpoints,op,13,right_answer_flawed,0.04,100
+ar-100m_rl-op17-20,AR-100M · released checkpoints,op,13,progress,0.6586785714285714,100
+ar-100m_rl-op17-20,AR-100M · released checkpoints,op,13,first_error:invented step,0.0,100
+ar-100m_rl-op17-20,AR-100M · released checkpoints,op,13,first_error:wrong value,0.85,100
+ar-100m_rl-op17-20,AR-100M · released checkpoints,op,13,first_error:wrong dependencies,0.05,100
+ar-100m_rl-op17-20,AR-100M · released checkpoints,op,13,first_error:stopped early,0.02,100
+ar-100m_rl-op17-20,AR-100M · released checkpoints,op,13,first_error:no steps,0.0,100
+ar-100m_rl-op17-20,AR-100M · released checkpoints,op,14,answer,0.06,100
+ar-100m_rl-op17-20,AR-100M · released checkpoints,op,14,process_perfect,0.0,100
+ar-100m_rl-op17-20,AR-100M · released checkpoints,op,14,right_answer_flawed,0.06,100
+ar-100m_rl-op17-20,AR-100M · released checkpoints,op,14,progress,0.5659747474747475,100
+ar-100m_rl-op17-20,AR-100M · released checkpoints,op,14,first_error:invented step,0.06,100
+ar-100m_rl-op17-20,AR-100M · released checkpoints,op,14,first_error:wrong value,0.78,100
+ar-100m_rl-op17-20,AR-100M · released checkpoints,op,14,first_error:wrong dependencies,0.1,100
+ar-100m_rl-op17-20,AR-100M · released checkpoints,op,14,first_error:stopped early,0.06,100
+ar-100m_rl-op17-20,AR-100M · released checkpoints,op,14,first_error:no steps,0.0,100
+ar-100m_rl-op17-20,AR-100M · released checkpoints,band,hard (15-20),answer,0.15166666666666667,600
+ar-100m_rl-op17-20,AR-100M · released checkpoints,band,hard (15-20),process_perfect,0.0,600
+ar-100m_rl-op17-20,AR-100M · released checkpoints,band,hard (15-20),right_answer_flawed,0.15166666666666667,600
+ar-100m_rl-op17-20,AR-100M · released checkpoints,band,hard (15-20),progress,0.38323256835756836,600
+ar-100m_rl-op17-20,AR-100M · released checkpoints,band,hard (15-20),first_error:invented step,0.021666666666666667,600
+ar-100m_rl-op17-20,AR-100M · released checkpoints,band,hard (15-20),first_error:wrong value,0.8966666666666666,600
+ar-100m_rl-op17-20,AR-100M · released checkpoints,band,hard (15-20),first_error:wrong dependencies,0.045,600
+ar-100m_rl-op17-20,AR-100M · released checkpoints,band,hard (15-20),first_error:stopped early,0.03666666666666667,600
+ar-100m_rl-op17-20,AR-100M · released checkpoints,band,hard (15-20),first_error:no steps,0.0,600
+ar-100m_rl-op17-20,AR-100M · released checkpoints,op,15,answer,0.41,100
+ar-100m_rl-op17-20,AR-100M · released checkpoints,op,15,process_perfect,0.0,100
+ar-100m_rl-op17-20,AR-100M · released checkpoints,op,15,right_answer_flawed,0.41,100
+ar-100m_rl-op17-20,AR-100M · released checkpoints,op,15,progress,0.2776948051948052,100
+ar-100m_rl-op17-20,AR-100M · released checkpoints,op,15,first_error:invented step,0.01,100
+ar-100m_rl-op17-20,AR-100M · released checkpoints,op,15,first_error:wrong value,0.92,100
+ar-100m_rl-op17-20,AR-100M · released checkpoints,op,15,first_error:wrong dependencies,0.07,100
+ar-100m_rl-op17-20,AR-100M · released checkpoints,op,15,first_error:stopped early,0.0,100
+ar-100m_rl-op17-20,AR-100M · released checkpoints,op,15,first_error:no steps,0.0,100
+ar-100m_rl-op17-20,AR-100M · released checkpoints,op,16,answer,0.0,100
+ar-100m_rl-op17-20,AR-100M · released checkpoints,op,16,process_perfect,0.0,100
+ar-100m_rl-op17-20,AR-100M · released checkpoints,op,16,right_answer_flawed,0.0,100
+ar-100m_rl-op17-20,AR-100M · released checkpoints,op,16,progress,0.4946089466089466,100
+ar-100m_rl-op17-20,AR-100M · released checkpoints,op,16,first_error:invented step,0.01,100
+ar-100m_rl-op17-20,AR-100M · released checkpoints,op,16,first_error:wrong value,0.92,100
+ar-100m_rl-op17-20,AR-100M · released checkpoints,op,16,first_error:wrong dependencies,0.01,100
+ar-100m_rl-op17-20,AR-100M · released checkpoints,op,16,first_error:stopped early,0.06,100
+ar-100m_rl-op17-20,AR-100M · released checkpoints,op,16,first_error:no steps,0.0,100
+ar-100m_rl-op17-20,AR-100M · released checkpoints,op,17,answer,0.48,100
+ar-100m_rl-op17-20,AR-100M · released checkpoints,op,17,process_perfect,0.0,100
+ar-100m_rl-op17-20,AR-100M · released checkpoints,op,17,right_answer_flawed,0.48,100
+ar-100m_rl-op17-20,AR-100M · released checkpoints,op,17,progress,0.28011075036075034,100
+ar-100m_rl-op17-20,AR-100M · released checkpoints,op,17,first_error:invented step,0.04,100
+ar-100m_rl-op17-20,AR-100M · released checkpoints,op,17,first_error:wrong value,0.86,100
+ar-100m_rl-op17-20,AR-100M · released checkpoints,op,17,first_error:wrong dependencies,0.1,100
+ar-100m_rl-op17-20,AR-100M · released checkpoints,op,17,first_error:stopped early,0.0,100
+ar-100m_rl-op17-20,AR-100M · released checkpoints,op,17,first_error:no steps,0.0,100
+ar-100m_rl-op17-20,AR-100M · released checkpoints,op,18,answer,0.02,100
+ar-100m_rl-op17-20,AR-100M · released checkpoints,op,18,process_perfect,0.0,100
+ar-100m_rl-op17-20,AR-100M · released checkpoints,op,18,right_answer_flawed,0.02,100
+ar-100m_rl-op17-20,AR-100M · released checkpoints,op,18,progress,0.44124242424242427,100
+ar-100m_rl-op17-20,AR-100M · released checkpoints,op,18,first_error:invented step,0.03,100
+ar-100m_rl-op17-20,AR-100M · released checkpoints,op,18,first_error:wrong value,0.85,100
+ar-100m_rl-op17-20,AR-100M · released checkpoints,op,18,first_error:wrong dependencies,0.04,100
+ar-100m_rl-op17-20,AR-100M · released checkpoints,op,18,first_error:stopped early,0.08,100
+ar-100m_rl-op17-20,AR-100M · released checkpoints,op,18,first_error:no steps,0.0,100
+ar-100m_rl-op17-20,AR-100M · released checkpoints,op,19,answer,0.0,100
+ar-100m_rl-op17-20,AR-100M · released checkpoints,op,19,process_perfect,0.0,100
+ar-100m_rl-op17-20,AR-100M · released checkpoints,op,19,right_answer_flawed,0.0,100
+ar-100m_rl-op17-20,AR-100M · released checkpoints,op,19,progress,0.4236294538794539,100
+ar-100m_rl-op17-20,AR-100M · released checkpoints,op,19,first_error:invented step,0.03,100
+ar-100m_rl-op17-20,AR-100M · released checkpoints,op,19,first_error:wrong value,0.91,100
+ar-100m_rl-op17-20,AR-100M · released checkpoints,op,19,first_error:wrong dependencies,0.03,100
+ar-100m_rl-op17-20,AR-100M · released checkpoints,op,19,first_error:stopped early,0.03,100
+ar-100m_rl-op17-20,AR-100M · released checkpoints,op,19,first_error:no steps,0.0,100
+ar-100m_rl-op17-20,AR-100M · released checkpoints,op,20,answer,0.0,100
+ar-100m_rl-op17-20,AR-100M · released checkpoints,op,20,process_perfect,0.0,100
+ar-100m_rl-op17-20,AR-100M · released checkpoints,op,20,right_answer_flawed,0.0,100
+ar-100m_rl-op17-20,AR-100M · released checkpoints,op,20,progress,0.38210902985902984,100
+ar-100m_rl-op17-20,AR-100M · released checkpoints,op,20,first_error:invented step,0.01,100
+ar-100m_rl-op17-20,AR-100M · released checkpoints,op,20,first_error:wrong value,0.92,100
+ar-100m_rl-op17-20,AR-100M · released checkpoints,op,20,first_error:wrong dependencies,0.02,100
+ar-100m_rl-op17-20,AR-100M · released checkpoints,op,20,first_error:stopped early,0.05,100
+ar-100m_rl-op17-20,AR-100M · released checkpoints,op,20,first_error:no steps,0.0,100
+ar-100m_rl-op7-10,AR-100M · released checkpoints,band,ID (2-10),answer,0.9766666666666667,900
+ar-100m_rl-op7-10,AR-100M · released checkpoints,band,ID (2-10),process_perfect,0.8911111111111111,900
+ar-100m_rl-op7-10,AR-100M · released checkpoints,band,ID (2-10),right_answer_flawed,0.08555555555555555,900
+ar-100m_rl-op7-10,AR-100M · released checkpoints,band,ID (2-10),progress,0.9636278659611993,900
+ar-100m_rl-op7-10,AR-100M · released checkpoints,band,ID (2-10),first_error:invented step,0.012222222222222223,900
+ar-100m_rl-op7-10,AR-100M · released checkpoints,band,ID (2-10),first_error:wrong value,0.015555555555555555,900
+ar-100m_rl-op7-10,AR-100M · released checkpoints,band,ID (2-10),first_error:wrong dependencies,0.08333333333333333,900
+ar-100m_rl-op7-10,AR-100M · released checkpoints,band,ID (2-10),first_error:stopped early,0.0,900
+ar-100m_rl-op7-10,AR-100M · released checkpoints,band,ID (2-10),first_error:no steps,0.0,900
+ar-100m_rl-op7-10,AR-100M · released checkpoints,op,2,answer,1.0,100
+ar-100m_rl-op7-10,AR-100M · released checkpoints,op,2,process_perfect,1.0,100
+ar-100m_rl-op7-10,AR-100M · released checkpoints,op,2,right_answer_flawed,0.0,100
+ar-100m_rl-op7-10,AR-100M · released checkpoints,op,2,progress,0.99,100
+ar-100m_rl-op7-10,AR-100M · released checkpoints,op,2,first_error:invented step,0.01,100
+ar-100m_rl-op7-10,AR-100M · released checkpoints,op,2,first_error:wrong value,0.0,100
+ar-100m_rl-op7-10,AR-100M · released checkpoints,op,2,first_error:wrong dependencies,0.0,100
+ar-100m_rl-op7-10,AR-100M · released checkpoints,op,2,first_error:stopped early,0.0,100
+ar-100m_rl-op7-10,AR-100M · released checkpoints,op,2,first_error:no steps,0.0,100
+ar-100m_rl-op7-10,AR-100M · released checkpoints,op,3,answer,1.0,100
+ar-100m_rl-op7-10,AR-100M · released checkpoints,op,3,process_perfect,1.0,100
+ar-100m_rl-op7-10,AR-100M · released checkpoints,op,3,right_answer_flawed,0.0,100
+ar-100m_rl-op7-10,AR-100M · released checkpoints,op,3,progress,0.9933333333333333,100
+ar-100m_rl-op7-10,AR-100M · released checkpoints,op,3,first_error:invented step,0.01,100
+ar-100m_rl-op7-10,AR-100M · released checkpoints,op,3,first_error:wrong value,0.0,100
+ar-100m_rl-op7-10,AR-100M · released checkpoints,op,3,first_error:wrong dependencies,0.0,100
+ar-100m_rl-op7-10,AR-100M · released checkpoints,op,3,first_error:stopped early,0.0,100
+ar-100m_rl-op7-10,AR-100M · released checkpoints,op,3,first_error:no steps,0.0,100
+ar-100m_rl-op7-10,AR-100M · released checkpoints,op,4,answer,0.99,100
+ar-100m_rl-op7-10,AR-100M · released checkpoints,op,4,process_perfect,0.96,100
+ar-100m_rl-op7-10,AR-100M · released checkpoints,op,4,right_answer_flawed,0.03,100
+ar-100m_rl-op7-10,AR-100M · released checkpoints,op,4,progress,0.9891666666666667,100
+ar-100m_rl-op7-10,AR-100M · released checkpoints,op,4,first_error:invented step,0.01,100
+ar-100m_rl-op7-10,AR-100M · released checkpoints,op,4,first_error:wrong value,0.0,100
+ar-100m_rl-op7-10,AR-100M · released checkpoints,op,4,first_error:wrong dependencies,0.03,100
+ar-100m_rl-op7-10,AR-100M · released checkpoints,op,4,first_error:stopped early,0.0,100
+ar-100m_rl-op7-10,AR-100M · released checkpoints,op,4,first_error:no steps,0.0,100
+ar-100m_rl-op7-10,AR-100M · released checkpoints,op,5,answer,0.98,100
+ar-100m_rl-op7-10,AR-100M · released checkpoints,op,5,process_perfect,0.98,100
+ar-100m_rl-op7-10,AR-100M · released checkpoints,op,5,right_answer_flawed,0.0,100
+ar-100m_rl-op7-10,AR-100M · released checkpoints,op,5,progress,0.98,100
+ar-100m_rl-op7-10,AR-100M · released checkpoints,op,5,first_error:invented step,0.01,100
+ar-100m_rl-op7-10,AR-100M · released checkpoints,op,5,first_error:wrong value,0.01,100
+ar-100m_rl-op7-10,AR-100M · released checkpoints,op,5,first_error:wrong dependencies,0.0,100
+ar-100m_rl-op7-10,AR-100M · released checkpoints,op,5,first_error:stopped early,0.0,100
+ar-100m_rl-op7-10,AR-100M · released checkpoints,op,5,first_error:no steps,0.0,100
+ar-100m_rl-op7-10,AR-100M · released checkpoints,op,6,answer,0.99,100
+ar-100m_rl-op7-10,AR-100M · released checkpoints,op,6,process_perfect,0.97,100
+ar-100m_rl-op7-10,AR-100M · released checkpoints,op,6,right_answer_flawed,0.02,100
+ar-100m_rl-op7-10,AR-100M · released checkpoints,op,6,progress,0.9926666666666667,100
+ar-100m_rl-op7-10,AR-100M · released checkpoints,op,6,first_error:invented step,0.01,100
+ar-100m_rl-op7-10,AR-100M · released checkpoints,op,6,first_error:wrong value,0.0,100
+ar-100m_rl-op7-10,AR-100M · released checkpoints,op,6,first_error:wrong dependencies,0.02,100
+ar-100m_rl-op7-10,AR-100M · released checkpoints,op,6,first_error:stopped early,0.0,100
+ar-100m_rl-op7-10,AR-100M · released checkpoints,op,6,first_error:no steps,0.0,100
+ar-100m_rl-op7-10,AR-100M · released checkpoints,op,7,answer,0.95,100
+ar-100m_rl-op7-10,AR-100M · released checkpoints,op,7,process_perfect,0.94,100
+ar-100m_rl-op7-10,AR-100M · released checkpoints,op,7,right_answer_flawed,0.01,100
+ar-100m_rl-op7-10,AR-100M · released checkpoints,op,7,progress,0.9490000000000001,100
+ar-100m_rl-op7-10,AR-100M · released checkpoints,op,7,first_error:invented step,0.04,100
+ar-100m_rl-op7-10,AR-100M · released checkpoints,op,7,first_error:wrong value,0.02,100
+ar-100m_rl-op7-10,AR-100M · released checkpoints,op,7,first_error:wrong dependencies,0.0,100
+ar-100m_rl-op7-10,AR-100M · released checkpoints,op,7,first_error:stopped early,0.0,100
+ar-100m_rl-op7-10,AR-100M · released checkpoints,op,7,first_error:no steps,0.0,100
+ar-100m_rl-op7-10,AR-100M · released checkpoints,op,8,answer,0.97,100
+ar-100m_rl-op7-10,AR-100M · released checkpoints,op,8,process_perfect,0.78,100
+ar-100m_rl-op7-10,AR-100M · released checkpoints,op,8,right_answer_flawed,0.19,100
+ar-100m_rl-op7-10,AR-100M · released checkpoints,op,8,progress,0.9230714285714287,100
+ar-100m_rl-op7-10,AR-100M · released checkpoints,op,8,first_error:invented step,0.02,100
+ar-100m_rl-op7-10,AR-100M · released checkpoints,op,8,first_error:wrong value,0.02,100
+ar-100m_rl-op7-10,AR-100M · released checkpoints,op,8,first_error:wrong dependencies,0.18,100
+ar-100m_rl-op7-10,AR-100M · released checkpoints,op,8,first_error:stopped early,0.0,100
+ar-100m_rl-op7-10,AR-100M · released checkpoints,op,8,first_error:no steps,0.0,100
+ar-100m_rl-op7-10,AR-100M · released checkpoints,op,9,answer,0.97,100
+ar-100m_rl-op7-10,AR-100M · released checkpoints,op,9,process_perfect,0.52,100
+ar-100m_rl-op7-10,AR-100M · released checkpoints,op,9,right_answer_flawed,0.45,100
+ar-100m_rl-op7-10,AR-100M · released checkpoints,op,9,progress,0.9021428571428572,100
+ar-100m_rl-op7-10,AR-100M · released checkpoints,op,9,first_error:invented step,0.0,100
+ar-100m_rl-op7-10,AR-100M · released checkpoints,op,9,first_error:wrong value,0.03,100
+ar-100m_rl-op7-10,AR-100M · released checkpoints,op,9,first_error:wrong dependencies,0.45,100
+ar-100m_rl-op7-10,AR-100M · released checkpoints,op,9,first_error:stopped early,0.0,100
+ar-100m_rl-op7-10,AR-100M · released checkpoints,op,9,first_error:no steps,0.0,100
+ar-100m_rl-op7-10,AR-100M · released checkpoints,op,10,answer,0.94,100
+ar-100m_rl-op7-10,AR-100M · released checkpoints,op,10,process_perfect,0.87,100
+ar-100m_rl-op7-10,AR-100M · released checkpoints,op,10,right_answer_flawed,0.07,100
+ar-100m_rl-op7-10,AR-100M · released checkpoints,op,10,progress,0.9532698412698413,100
+ar-100m_rl-op7-10,AR-100M · released checkpoints,op,10,first_error:invented step,0.0,100
+ar-100m_rl-op7-10,AR-100M · released checkpoints,op,10,first_error:wrong value,0.06,100
+ar-100m_rl-op7-10,AR-100M · released checkpoints,op,10,first_error:wrong dependencies,0.07,100
+ar-100m_rl-op7-10,AR-100M · released checkpoints,op,10,first_error:stopped early,0.0,100
+ar-100m_rl-op7-10,AR-100M · released checkpoints,op,10,first_error:no steps,0.0,100
+ar-100m_rl-op7-10,AR-100M · released checkpoints,band,edge (11-14),answer,0.255,400
+ar-100m_rl-op7-10,AR-100M · released checkpoints,band,edge (11-14),process_perfect,0.18,400
+ar-100m_rl-op7-10,AR-100M · released checkpoints,band,edge (11-14),right_answer_flawed,0.075,400
+ar-100m_rl-op7-10,AR-100M · released checkpoints,band,edge (11-14),progress,0.7107536075036074,400
+ar-100m_rl-op7-10,AR-100M · released checkpoints,band,edge (11-14),first_error:invented step,0.0175,400
+ar-100m_rl-op7-10,AR-100M · released checkpoints,band,edge (11-14),first_error:wrong value,0.5825,400
+ar-100m_rl-op7-10,AR-100M · released checkpoints,band,edge (11-14),first_error:wrong dependencies,0.0625,400
+ar-100m_rl-op7-10,AR-100M · released checkpoints,band,edge (11-14),first_error:stopped early,0.1575,400
+ar-100m_rl-op7-10,AR-100M · released checkpoints,band,edge (11-14),first_error:no steps,0.0,400
+ar-100m_rl-op7-10,AR-100M · released checkpoints,op,11,answer,0.74,100
+ar-100m_rl-op7-10,AR-100M · released checkpoints,op,11,process_perfect,0.6,100
+ar-100m_rl-op7-10,AR-100M · released checkpoints,op,11,right_answer_flawed,0.14,100
+ar-100m_rl-op7-10,AR-100M · released checkpoints,op,11,progress,0.8801706349206349,100
+ar-100m_rl-op7-10,AR-100M · released checkpoints,op,11,first_error:invented step,0.02,100
+ar-100m_rl-op7-10,AR-100M · released checkpoints,op,11,first_error:wrong value,0.24,100
+ar-100m_rl-op7-10,AR-100M · released checkpoints,op,11,first_error:wrong dependencies,0.06,100
+ar-100m_rl-op7-10,AR-100M · released checkpoints,op,11,first_error:stopped early,0.08,100
+ar-100m_rl-op7-10,AR-100M · released checkpoints,op,11,first_error:no steps,0.0,100
+ar-100m_rl-op7-10,AR-100M · released checkpoints,op,12,answer,0.21,100
+ar-100m_rl-op7-10,AR-100M · released checkpoints,op,12,process_perfect,0.12,100
+ar-100m_rl-op7-10,AR-100M · released checkpoints,op,12,right_answer_flawed,0.09,100
+ar-100m_rl-op7-10,AR-100M · released checkpoints,op,12,progress,0.7266746031746031,100
+ar-100m_rl-op7-10,AR-100M · released checkpoints,op,12,first_error:invented step,0.01,100
+ar-100m_rl-op7-10,AR-100M · released checkpoints,op,12,first_error:wrong value,0.66,100
+ar-100m_rl-op7-10,AR-100M · released checkpoints,op,12,first_error:wrong dependencies,0.05,100
+ar-100m_rl-op7-10,AR-100M · released checkpoints,op,12,first_error:stopped early,0.16,100
+ar-100m_rl-op7-10,AR-100M · released checkpoints,op,12,first_error:no steps,0.0,100
+ar-100m_rl-op7-10,AR-100M · released checkpoints,op,13,answer,0.03,100
+ar-100m_rl-op7-10,AR-100M · released checkpoints,op,13,process_perfect,0.0,100
+ar-100m_rl-op7-10,AR-100M · released checkpoints,op,13,right_answer_flawed,0.03,100
+ar-100m_rl-op7-10,AR-100M · released checkpoints,op,13,progress,0.6548055555555555,100
+ar-100m_rl-op7-10,AR-100M · released checkpoints,op,13,first_error:invented step,0.0,100
+ar-100m_rl-op7-10,AR-100M · released checkpoints,op,13,first_error:wrong value,0.79,100
+ar-100m_rl-op7-10,AR-100M · released checkpoints,op,13,first_error:wrong dependencies,0.04,100
+ar-100m_rl-op7-10,AR-100M · released checkpoints,op,13,first_error:stopped early,0.17,100
+ar-100m_rl-op7-10,AR-100M · released checkpoints,op,13,first_error:no steps,0.0,100
+ar-100m_rl-op7-10,AR-100M · released checkpoints,op,14,answer,0.04,100
+ar-100m_rl-op7-10,AR-100M · released checkpoints,op,14,process_perfect,0.0,100
+ar-100m_rl-op7-10,AR-100M · released checkpoints,op,14,right_answer_flawed,0.04,100
+ar-100m_rl-op7-10,AR-100M · released checkpoints,op,14,progress,0.5813636363636363,100
+ar-100m_rl-op7-10,AR-100M · released checkpoints,op,14,first_error:invented step,0.04,100
+ar-100m_rl-op7-10,AR-100M · released checkpoints,op,14,first_error:wrong value,0.64,100
+ar-100m_rl-op7-10,AR-100M · released checkpoints,op,14,first_error:wrong dependencies,0.1,100
+ar-100m_rl-op7-10,AR-100M · released checkpoints,op,14,first_error:stopped early,0.22,100
+ar-100m_rl-op7-10,AR-100M · released checkpoints,op,14,first_error:no steps,0.0,100
+ar-100m_rl-op7-10,AR-100M · released checkpoints,band,hard (15-20),answer,0.12833333333333333,600
+ar-100m_rl-op7-10,AR-100M · released checkpoints,band,hard (15-20),process_perfect,0.0,600
+ar-100m_rl-op7-10,AR-100M · released checkpoints,band,hard (15-20),right_answer_flawed,0.12833333333333333,600
+ar-100m_rl-op7-10,AR-100M · released checkpoints,band,hard (15-20),progress,0.39368450530950533,600
+ar-100m_rl-op7-10,AR-100M · released checkpoints,band,hard (15-20),first_error:invented step,0.023333333333333334,600
+ar-100m_rl-op7-10,AR-100M · released checkpoints,band,hard (15-20),first_error:wrong value,0.8633333333333333,600
+ar-100m_rl-op7-10,AR-100M · released checkpoints,band,hard (15-20),first_error:wrong dependencies,0.04833333333333333,600
+ar-100m_rl-op7-10,AR-100M · released checkpoints,band,hard (15-20),first_error:stopped early,0.065,600
+ar-100m_rl-op7-10,AR-100M · released checkpoints,band,hard (15-20),first_error:no steps,0.0,600
+ar-100m_rl-op7-10,AR-100M · released checkpoints,op,15,answer,0.38,100
+ar-100m_rl-op7-10,AR-100M · released checkpoints,op,15,process_perfect,0.0,100
+ar-100m_rl-op7-10,AR-100M · released checkpoints,op,15,right_answer_flawed,0.38,100
+ar-100m_rl-op7-10,AR-100M · released checkpoints,op,15,progress,0.30943831168831165,100
+ar-100m_rl-op7-10,AR-100M · released checkpoints,op,15,first_error:invented step,0.02,100
+ar-100m_rl-op7-10,AR-100M · released checkpoints,op,15,first_error:wrong value,0.9,100
+ar-100m_rl-op7-10,AR-100M · released checkpoints,op,15,first_error:wrong dependencies,0.08,100
+ar-100m_rl-op7-10,AR-100M · released checkpoints,op,15,first_error:stopped early,0.0,100
+ar-100m_rl-op7-10,AR-100M · released checkpoints,op,15,first_error:no steps,0.0,100
+ar-100m_rl-op7-10,AR-100M · released checkpoints,op,16,answer,0.0,100
+ar-100m_rl-op7-10,AR-100M · released checkpoints,op,16,process_perfect,0.0,100
+ar-100m_rl-op7-10,AR-100M · released checkpoints,op,16,right_answer_flawed,0.0,100
+ar-100m_rl-op7-10,AR-100M · released checkpoints,op,16,progress,0.5088232323232323,100
+ar-100m_rl-op7-10,AR-100M · released checkpoints,op,16,first_error:invented step,0.05,100
+ar-100m_rl-op7-10,AR-100M · released checkpoints,op,16,first_error:wrong value,0.79,100
+ar-100m_rl-op7-10,AR-100M · released checkpoints,op,16,first_error:wrong dependencies,0.07,100
+ar-100m_rl-op7-10,AR-100M · released checkpoints,op,16,first_error:stopped early,0.09,100
+ar-100m_rl-op7-10,AR-100M · released checkpoints,op,16,first_error:no steps,0.0,100
+ar-100m_rl-op7-10,AR-100M · released checkpoints,op,17,answer,0.38,100
+ar-100m_rl-op7-10,AR-100M · released checkpoints,op,17,process_perfect,0.0,100
+ar-100m_rl-op7-10,AR-100M · released checkpoints,op,17,right_answer_flawed,0.38,100
+ar-100m_rl-op7-10,AR-100M · released checkpoints,op,17,progress,0.25507792207792207,100
+ar-100m_rl-op7-10,AR-100M · released checkpoints,op,17,first_error:invented step,0.02,100
+ar-100m_rl-op7-10,AR-100M · released checkpoints,op,17,first_error:wrong value,0.94,100
+ar-100m_rl-op7-10,AR-100M · released checkpoints,op,17,first_error:wrong dependencies,0.04,100
+ar-100m_rl-op7-10,AR-100M · released checkpoints,op,17,first_error:stopped early,0.0,100
+ar-100m_rl-op7-10,AR-100M · released checkpoints,op,17,first_error:no steps,0.0,100
+ar-100m_rl-op7-10,AR-100M · released checkpoints,op,18,answer,0.01,100
+ar-100m_rl-op7-10,AR-100M · released checkpoints,op,18,process_perfect,0.0,100
+ar-100m_rl-op7-10,AR-100M · released checkpoints,op,18,right_answer_flawed,0.01,100
+ar-100m_rl-op7-10,AR-100M · released checkpoints,op,18,progress,0.4509408369408369,100
+ar-100m_rl-op7-10,AR-100M · released checkpoints,op,18,first_error:invented step,0.01,100
+ar-100m_rl-op7-10,AR-100M · released checkpoints,op,18,first_error:wrong value,0.86,100
+ar-100m_rl-op7-10,AR-100M · released checkpoints,op,18,first_error:wrong dependencies,0.03,100
+ar-100m_rl-op7-10,AR-100M · released checkpoints,op,18,first_error:stopped early,0.1,100
+ar-100m_rl-op7-10,AR-100M · released checkpoints,op,18,first_error:no steps,0.0,100
+ar-100m_rl-op7-10,AR-100M · released checkpoints,op,19,answer,0.0,100
+ar-100m_rl-op7-10,AR-100M · released checkpoints,op,19,process_perfect,0.0,100
+ar-100m_rl-op7-10,AR-100M · released checkpoints,op,19,right_answer_flawed,0.0,100
+ar-100m_rl-op7-10,AR-100M · released checkpoints,op,19,progress,0.44538908313908315,100
+ar-100m_rl-op7-10,AR-100M · released checkpoints,op,19,first_error:invented step,0.01,100
+ar-100m_rl-op7-10,AR-100M · released checkpoints,op,19,first_error:wrong value,0.81,100
+ar-100m_rl-op7-10,AR-100M · released checkpoints,op,19,first_error:wrong dependencies,0.03,100
+ar-100m_rl-op7-10,AR-100M · released checkpoints,op,19,first_error:stopped early,0.15,100
+ar-100m_rl-op7-10,AR-100M · released checkpoints,op,19,first_error:no steps,0.0,100
+ar-100m_rl-op7-10,AR-100M · released checkpoints,op,20,answer,0.0,100
+ar-100m_rl-op7-10,AR-100M · released checkpoints,op,20,process_perfect,0.0,100
+ar-100m_rl-op7-10,AR-100M · released checkpoints,op,20,right_answer_flawed,0.0,100
+ar-100m_rl-op7-10,AR-100M · released checkpoints,op,20,progress,0.39243764568764566,100
+ar-100m_rl-op7-10,AR-100M · released checkpoints,op,20,first_error:invented step,0.03,100
+ar-100m_rl-op7-10,AR-100M · released checkpoints,op,20,first_error:wrong value,0.88,100
+ar-100m_rl-op7-10,AR-100M · released checkpoints,op,20,first_error:wrong dependencies,0.04,100
+ar-100m_rl-op7-10,AR-100M · released checkpoints,op,20,first_error:stopped early,0.05,100
+ar-100m_rl-op7-10,AR-100M · released checkpoints,op,20,first_error:no steps,0.0,100
+ar-100m_rl-op9-12,AR-100M · released checkpoints,band,ID (2-10),answer,0.9844444444444445,900
+ar-100m_rl-op9-12,AR-100M · released checkpoints,band,ID (2-10),process_perfect,0.9111111111111111,900
+ar-100m_rl-op9-12,AR-100M · released checkpoints,band,ID (2-10),right_answer_flawed,0.07333333333333333,900
+ar-100m_rl-op9-12,AR-100M · released checkpoints,band,ID (2-10),progress,0.9691031746031746,900
+ar-100m_rl-op9-12,AR-100M · released checkpoints,band,ID (2-10),first_error:invented step,0.015555555555555555,900
+ar-100m_rl-op9-12,AR-100M · released checkpoints,band,ID (2-10),first_error:wrong value,0.01,900
+ar-100m_rl-op9-12,AR-100M · released checkpoints,band,ID (2-10),first_error:wrong dependencies,0.06777777777777778,900
+ar-100m_rl-op9-12,AR-100M · released checkpoints,band,ID (2-10),first_error:stopped early,0.0,900
+ar-100m_rl-op9-12,AR-100M · released checkpoints,band,ID (2-10),first_error:no steps,0.0,900
+ar-100m_rl-op9-12,AR-100M · released checkpoints,op,2,answer,1.0,100
+ar-100m_rl-op9-12,AR-100M · released checkpoints,op,2,process_perfect,1.0,100
+ar-100m_rl-op9-12,AR-100M · released checkpoints,op,2,right_answer_flawed,0.0,100
+ar-100m_rl-op9-12,AR-100M · released checkpoints,op,2,progress,0.98,100
+ar-100m_rl-op9-12,AR-100M · released checkpoints,op,2,first_error:invented step,0.02,100
+ar-100m_rl-op9-12,AR-100M · released checkpoints,op,2,first_error:wrong value,0.0,100
+ar-100m_rl-op9-12,AR-100M · released checkpoints,op,2,first_error:wrong dependencies,0.0,100
+ar-100m_rl-op9-12,AR-100M · released checkpoints,op,2,first_error:stopped early,0.0,100
+ar-100m_rl-op9-12,AR-100M · released checkpoints,op,2,first_error:no steps,0.0,100
+ar-100m_rl-op9-12,AR-100M · released checkpoints,op,3,answer,1.0,100
+ar-100m_rl-op9-12,AR-100M · released checkpoints,op,3,process_perfect,0.99,100
+ar-100m_rl-op9-12,AR-100M · released checkpoints,op,3,right_answer_flawed,0.01,100
+ar-100m_rl-op9-12,AR-100M · released checkpoints,op,3,progress,0.9866666666666667,100
+ar-100m_rl-op9-12,AR-100M · released checkpoints,op,3,first_error:invented step,0.02,100
+ar-100m_rl-op9-12,AR-100M · released checkpoints,op,3,first_error:wrong value,0.0,100
+ar-100m_rl-op9-12,AR-100M · released checkpoints,op,3,first_error:wrong dependencies,0.0,100
+ar-100m_rl-op9-12,AR-100M · released checkpoints,op,3,first_error:stopped early,0.0,100
+ar-100m_rl-op9-12,AR-100M · released checkpoints,op,3,first_error:no steps,0.0,100
+ar-100m_rl-op9-12,AR-100M · released checkpoints,op,4,answer,0.99,100
+ar-100m_rl-op9-12,AR-100M · released checkpoints,op,4,process_perfect,0.97,100
+ar-100m_rl-op9-12,AR-100M · released checkpoints,op,4,right_answer_flawed,0.02,100
+ar-100m_rl-op9-12,AR-100M · released checkpoints,op,4,progress,0.9866666666666667,100
+ar-100m_rl-op9-12,AR-100M · released checkpoints,op,4,first_error:invented step,0.03,100
+ar-100m_rl-op9-12,AR-100M · released checkpoints,op,4,first_error:wrong value,0.0,100
+ar-100m_rl-op9-12,AR-100M · released checkpoints,op,4,first_error:wrong dependencies,0.0,100
+ar-100m_rl-op9-12,AR-100M · released checkpoints,op,4,first_error:stopped early,0.0,100
+ar-100m_rl-op9-12,AR-100M · released checkpoints,op,4,first_error:no steps,0.0,100
+ar-100m_rl-op9-12,AR-100M · released checkpoints,op,5,answer,0.99,100
+ar-100m_rl-op9-12,AR-100M · released checkpoints,op,5,process_perfect,0.97,100
+ar-100m_rl-op9-12,AR-100M · released checkpoints,op,5,right_answer_flawed,0.02,100
+ar-100m_rl-op9-12,AR-100M · released checkpoints,op,5,progress,0.985,100
+ar-100m_rl-op9-12,AR-100M · released checkpoints,op,5,first_error:invented step,0.0,100
+ar-100m_rl-op9-12,AR-100M · released checkpoints,op,5,first_error:wrong value,0.01,100
+ar-100m_rl-op9-12,AR-100M · released checkpoints,op,5,first_error:wrong dependencies,0.02,100
+ar-100m_rl-op9-12,AR-100M · released checkpoints,op,5,first_error:stopped early,0.0,100
+ar-100m_rl-op9-12,AR-100M · released checkpoints,op,5,first_error:no steps,0.0,100
+ar-100m_rl-op9-12,AR-100M · released checkpoints,op,6,answer,0.98,100
+ar-100m_rl-op9-12,AR-100M · released checkpoints,op,6,process_perfect,0.97,100
+ar-100m_rl-op9-12,AR-100M · released checkpoints,op,6,right_answer_flawed,0.01,100
+ar-100m_rl-op9-12,AR-100M · released checkpoints,op,6,progress,0.9913333333333334,100
+ar-100m_rl-op9-12,AR-100M · released checkpoints,op,6,first_error:invented step,0.02,100
+ar-100m_rl-op9-12,AR-100M · released checkpoints,op,6,first_error:wrong value,0.0,100
+ar-100m_rl-op9-12,AR-100M · released checkpoints,op,6,first_error:wrong dependencies,0.01,100
+ar-100m_rl-op9-12,AR-100M · released checkpoints,op,6,first_error:stopped early,0.0,100
+ar-100m_rl-op9-12,AR-100M · released checkpoints,op,6,first_error:no steps,0.0,100
+ar-100m_rl-op9-12,AR-100M · released checkpoints,op,7,answer,0.95,100
+ar-100m_rl-op9-12,AR-100M · released checkpoints,op,7,process_perfect,0.93,100
+ar-100m_rl-op9-12,AR-100M · released checkpoints,op,7,right_answer_flawed,0.02,100
+ar-100m_rl-op9-12,AR-100M · released checkpoints,op,7,progress,0.9525,100
+ar-100m_rl-op9-12,AR-100M · released checkpoints,op,7,first_error:invented step,0.03,100
+ar-100m_rl-op9-12,AR-100M · released checkpoints,op,7,first_error:wrong value,0.03,100
+ar-100m_rl-op9-12,AR-100M · released checkpoints,op,7,first_error:wrong dependencies,0.01,100
+ar-100m_rl-op9-12,AR-100M · released checkpoints,op,7,first_error:stopped early,0.0,100
+ar-100m_rl-op9-12,AR-100M · released checkpoints,op,7,first_error:no steps,0.0,100
+ar-100m_rl-op9-12,AR-100M · released checkpoints,op,8,answer,0.98,100
+ar-100m_rl-op9-12,AR-100M · released checkpoints,op,8,process_perfect,0.85,100
+ar-100m_rl-op9-12,AR-100M · released checkpoints,op,8,right_answer_flawed,0.13,100
+ar-100m_rl-op9-12,AR-100M · released checkpoints,op,8,progress,0.9552380952380952,100
+ar-100m_rl-op9-12,AR-100M · released checkpoints,op,8,first_error:invented step,0.01,100
+ar-100m_rl-op9-12,AR-100M · released checkpoints,op,8,first_error:wrong value,0.01,100
+ar-100m_rl-op9-12,AR-100M · released checkpoints,op,8,first_error:wrong dependencies,0.13,100
+ar-100m_rl-op9-12,AR-100M · released checkpoints,op,8,first_error:stopped early,0.0,100
+ar-100m_rl-op9-12,AR-100M · released checkpoints,op,8,first_error:no steps,0.0,100
+ar-100m_rl-op9-12,AR-100M · released checkpoints,op,9,answer,0.99,100
+ar-100m_rl-op9-12,AR-100M · released checkpoints,op,9,process_perfect,0.57,100
+ar-100m_rl-op9-12,AR-100M · released checkpoints,op,9,right_answer_flawed,0.42,100
+ar-100m_rl-op9-12,AR-100M · released checkpoints,op,9,progress,0.8981428571428571,100
+ar-100m_rl-op9-12,AR-100M · released checkpoints,op,9,first_error:invented step,0.01,100
+ar-100m_rl-op9-12,AR-100M · released checkpoints,op,9,first_error:wrong value,0.02,100
+ar-100m_rl-op9-12,AR-100M · released checkpoints,op,9,first_error:wrong dependencies,0.41,100
+ar-100m_rl-op9-12,AR-100M · released checkpoints,op,9,first_error:stopped early,0.0,100
+ar-100m_rl-op9-12,AR-100M · released checkpoints,op,9,first_error:no steps,0.0,100
+ar-100m_rl-op9-12,AR-100M · released checkpoints,op,10,answer,0.98,100
+ar-100m_rl-op9-12,AR-100M · released checkpoints,op,10,process_perfect,0.95,100
+ar-100m_rl-op9-12,AR-100M · released checkpoints,op,10,right_answer_flawed,0.03,100
+ar-100m_rl-op9-12,AR-100M · released checkpoints,op,10,progress,0.9863809523809524,100
+ar-100m_rl-op9-12,AR-100M · released checkpoints,op,10,first_error:invented step,0.0,100
+ar-100m_rl-op9-12,AR-100M · released checkpoints,op,10,first_error:wrong value,0.02,100
+ar-100m_rl-op9-12,AR-100M · released checkpoints,op,10,first_error:wrong dependencies,0.03,100
+ar-100m_rl-op9-12,AR-100M · released checkpoints,op,10,first_error:stopped early,0.0,100
+ar-100m_rl-op9-12,AR-100M · released checkpoints,op,10,first_error:no steps,0.0,100
+ar-100m_rl-op9-12,AR-100M · released checkpoints,band,edge (11-14),answer,0.6375,400
+ar-100m_rl-op9-12,AR-100M · released checkpoints,band,edge (11-14),process_perfect,0.565,400
+ar-100m_rl-op9-12,AR-100M · released checkpoints,band,edge (11-14),right_answer_flawed,0.0725,400
+ar-100m_rl-op9-12,AR-100M · released checkpoints,band,edge (11-14),progress,0.862651424963925,400
+ar-100m_rl-op9-12,AR-100M · released checkpoints,band,edge (11-14),first_error:invented step,0.0075,400
+ar-100m_rl-op9-12,AR-100M · released checkpoints,band,edge (11-14),first_error:wrong value,0.305,400
+ar-100m_rl-op9-12,AR-100M · released checkpoints,band,edge (11-14),first_error:wrong dependencies,0.0575,400
+ar-100m_rl-op9-12,AR-100M · released checkpoints,band,edge (11-14),first_error:stopped early,0.065,400
+ar-100m_rl-op9-12,AR-100M · released checkpoints,band,edge (11-14),first_error:no steps,0.0,400
+ar-100m_rl-op9-12,AR-100M · released checkpoints,op,11,answer,0.92,100
+ar-100m_rl-op9-12,AR-100M · released checkpoints,op,11,process_perfect,0.86,100
+ar-100m_rl-op9-12,AR-100M · released checkpoints,op,11,right_answer_flawed,0.06,100
+ar-100m_rl-op9-12,AR-100M · released checkpoints,op,11,progress,0.9546111111111111,100
+ar-100m_rl-op9-12,AR-100M · released checkpoints,op,11,first_error:invented step,0.01,100
+ar-100m_rl-op9-12,AR-100M · released checkpoints,op,11,first_error:wrong value,0.08,100
+ar-100m_rl-op9-12,AR-100M · released checkpoints,op,11,first_error:wrong dependencies,0.05,100
+ar-100m_rl-op9-12,AR-100M · released checkpoints,op,11,first_error:stopped early,0.0,100
+ar-100m_rl-op9-12,AR-100M · released checkpoints,op,11,first_error:no steps,0.0,100
+ar-100m_rl-op9-12,AR-100M · released checkpoints,op,12,answer,0.85,100
+ar-100m_rl-op9-12,AR-100M · released checkpoints,op,12,process_perfect,0.82,100
+ar-100m_rl-op9-12,AR-100M · released checkpoints,op,12,right_answer_flawed,0.03,100
+ar-100m_rl-op9-12,AR-100M · released checkpoints,op,12,progress,0.929797619047619,100
+ar-100m_rl-op9-12,AR-100M · released checkpoints,op,12,first_error:invented step,0.0,100
+ar-100m_rl-op9-12,AR-100M · released checkpoints,op,12,first_error:wrong value,0.15,100
+ar-100m_rl-op9-12,AR-100M · released checkpoints,op,12,first_error:wrong dependencies,0.03,100
+ar-100m_rl-op9-12,AR-100M · released checkpoints,op,12,first_error:stopped early,0.0,100
+ar-100m_rl-op9-12,AR-100M · released checkpoints,op,12,first_error:no steps,0.0,100
+ar-100m_rl-op9-12,AR-100M · released checkpoints,op,13,answer,0.56,100
+ar-100m_rl-op9-12,AR-100M · released checkpoints,op,13,process_perfect,0.45,100
+ar-100m_rl-op9-12,AR-100M · released checkpoints,op,13,right_answer_flawed,0.11,100
+ar-100m_rl-op9-12,AR-100M · released checkpoints,op,13,progress,0.841047619047619,100
+ar-100m_rl-op9-12,AR-100M · released checkpoints,op,13,first_error:invented step,0.0,100
+ar-100m_rl-op9-12,AR-100M · released checkpoints,op,13,first_error:wrong value,0.41,100
+ar-100m_rl-op9-12,AR-100M · released checkpoints,op,13,first_error:wrong dependencies,0.07,100
+ar-100m_rl-op9-12,AR-100M · released checkpoints,op,13,first_error:stopped early,0.07,100
+ar-100m_rl-op9-12,AR-100M · released checkpoints,op,13,first_error:no steps,0.0,100
+ar-100m_rl-op9-12,AR-100M · released checkpoints,op,14,answer,0.22,100
+ar-100m_rl-op9-12,AR-100M · released checkpoints,op,14,process_perfect,0.13,100
+ar-100m_rl-op9-12,AR-100M · released checkpoints,op,14,right_answer_flawed,0.09,100
+ar-100m_rl-op9-12,AR-100M · released checkpoints,op,14,progress,0.7251493506493506,100
+ar-100m_rl-op9-12,AR-100M · released checkpoints,op,14,first_error:invented step,0.02,100
+ar-100m_rl-op9-12,AR-100M · released checkpoints,op,14,first_error:wrong value,0.58,100
+ar-100m_rl-op9-12,AR-100M · released checkpoints,op,14,first_error:wrong dependencies,0.08,100
+ar-100m_rl-op9-12,AR-100M · released checkpoints,op,14,first_error:stopped early,0.19,100
+ar-100m_rl-op9-12,AR-100M · released checkpoints,op,14,first_error:no steps,0.0,100
+ar-100m_rl-op9-12,AR-100M · released checkpoints,band,hard (15-20),answer,0.13,600
+ar-100m_rl-op9-12,AR-100M · released checkpoints,band,hard (15-20),process_perfect,0.0,600
+ar-100m_rl-op9-12,AR-100M · released checkpoints,band,hard (15-20),right_answer_flawed,0.13,600
+ar-100m_rl-op9-12,AR-100M · released checkpoints,band,hard (15-20),progress,0.47935120897620903,600
+ar-100m_rl-op9-12,AR-100M · released checkpoints,band,hard (15-20),first_error:invented step,0.011666666666666667,600
+ar-100m_rl-op9-12,AR-100M · released checkpoints,band,hard (15-20),first_error:wrong value,0.8216666666666667,600
+ar-100m_rl-op9-12,AR-100M · released checkpoints,band,hard (15-20),first_error:wrong dependencies,0.08,600
+ar-100m_rl-op9-12,AR-100M · released checkpoints,band,hard (15-20),first_error:stopped early,0.08666666666666667,600
+ar-100m_rl-op9-12,AR-100M · released checkpoints,band,hard (15-20),first_error:no steps,0.0,600
+ar-100m_rl-op9-12,AR-100M · released checkpoints,op,15,answer,0.45,100
+ar-100m_rl-op9-12,AR-100M · released checkpoints,op,15,process_perfect,0.0,100
+ar-100m_rl-op9-12,AR-100M · released checkpoints,op,15,right_answer_flawed,0.45,100
+ar-100m_rl-op9-12,AR-100M · released checkpoints,op,15,progress,0.46289538239538236,100
+ar-100m_rl-op9-12,AR-100M · released checkpoints,op,15,first_error:invented step,0.0,100
+ar-100m_rl-op9-12,AR-100M · released checkpoints,op,15,first_error:wrong value,0.8,100
+ar-100m_rl-op9-12,AR-100M · released checkpoints,op,15,first_error:wrong dependencies,0.2,100
+ar-100m_rl-op9-12,AR-100M · released checkpoints,op,15,first_error:stopped early,0.0,100
+ar-100m_rl-op9-12,AR-100M · released checkpoints,op,15,first_error:no steps,0.0,100
+ar-100m_rl-op9-12,AR-100M · released checkpoints,op,16,answer,0.02,100
+ar-100m_rl-op9-12,AR-100M · released checkpoints,op,16,process_perfect,0.0,100
+ar-100m_rl-op9-12,AR-100M · released checkpoints,op,16,right_answer_flawed,0.02,100
+ar-100m_rl-op9-12,AR-100M · released checkpoints,op,16,progress,0.6119585137085137,100
+ar-100m_rl-op9-12,AR-100M · released checkpoints,op,16,first_error:invented step,0.01,100
+ar-100m_rl-op9-12,AR-100M · released checkpoints,op,16,first_error:wrong value,0.75,100
+ar-100m_rl-op9-12,AR-100M · released checkpoints,op,16,first_error:wrong dependencies,0.07,100
+ar-100m_rl-op9-12,AR-100M · released checkpoints,op,16,first_error:stopped early,0.17,100
+ar-100m_rl-op9-12,AR-100M · released checkpoints,op,16,first_error:no steps,0.0,100
+ar-100m_rl-op9-12,AR-100M · released checkpoints,op,17,answer,0.3,100
+ar-100m_rl-op9-12,AR-100M · released checkpoints,op,17,process_perfect,0.0,100
+ar-100m_rl-op9-12,AR-100M · released checkpoints,op,17,right_answer_flawed,0.3,100
+ar-100m_rl-op9-12,AR-100M · released checkpoints,op,17,progress,0.2856367243867244,100
+ar-100m_rl-op9-12,AR-100M · released checkpoints,op,17,first_error:invented step,0.01,100
+ar-100m_rl-op9-12,AR-100M · released checkpoints,op,17,first_error:wrong value,0.94,100
+ar-100m_rl-op9-12,AR-100M · released checkpoints,op,17,first_error:wrong dependencies,0.04,100
+ar-100m_rl-op9-12,AR-100M · released checkpoints,op,17,first_error:stopped early,0.01,100
+ar-100m_rl-op9-12,AR-100M · released checkpoints,op,17,first_error:no steps,0.0,100
+ar-100m_rl-op9-12,AR-100M · released checkpoints,op,18,answer,0.01,100
+ar-100m_rl-op9-12,AR-100M · released checkpoints,op,18,process_perfect,0.0,100
+ar-100m_rl-op9-12,AR-100M · released checkpoints,op,18,right_answer_flawed,0.01,100
+ar-100m_rl-op9-12,AR-100M · released checkpoints,op,18,progress,0.5396259018759019,100
+ar-100m_rl-op9-12,AR-100M · released checkpoints,op,18,first_error:invented step,0.0,100
+ar-100m_rl-op9-12,AR-100M · released checkpoints,op,18,first_error:wrong value,0.81,100
+ar-100m_rl-op9-12,AR-100M · released checkpoints,op,18,first_error:wrong dependencies,0.07,100
+ar-100m_rl-op9-12,AR-100M · released checkpoints,op,18,first_error:stopped early,0.12,100
+ar-100m_rl-op9-12,AR-100M · released checkpoints,op,18,first_error:no steps,0.0,100
+ar-100m_rl-op9-12,AR-100M · released checkpoints,op,19,answer,0.0,100
+ar-100m_rl-op9-12,AR-100M · released checkpoints,op,19,process_perfect,0.0,100
+ar-100m_rl-op9-12,AR-100M · released checkpoints,op,19,right_answer_flawed,0.0,100
+ar-100m_rl-op9-12,AR-100M · released checkpoints,op,19,progress,0.5193154623154623,100
+ar-100m_rl-op9-12,AR-100M · released checkpoints,op,19,first_error:invented step,0.04,100
+ar-100m_rl-op9-12,AR-100M · released checkpoints,op,19,first_error:wrong value,0.85,100
+ar-100m_rl-op9-12,AR-100M · released checkpoints,op,19,first_error:wrong dependencies,0.03,100
+ar-100m_rl-op9-12,AR-100M · released checkpoints,op,19,first_error:stopped early,0.08,100
+ar-100m_rl-op9-12,AR-100M · released checkpoints,op,19,first_error:no steps,0.0,100
+ar-100m_rl-op9-12,AR-100M · released checkpoints,op,20,answer,0.0,100
+ar-100m_rl-op9-12,AR-100M · released checkpoints,op,20,process_perfect,0.0,100
+ar-100m_rl-op9-12,AR-100M · released checkpoints,op,20,right_answer_flawed,0.0,100
+ar-100m_rl-op9-12,AR-100M · released checkpoints,op,20,progress,0.4566752691752691,100
+ar-100m_rl-op9-12,AR-100M · released checkpoints,op,20,first_error:invented step,0.01,100
+ar-100m_rl-op9-12,AR-100M · released checkpoints,op,20,first_error:wrong value,0.78,100
+ar-100m_rl-op9-12,AR-100M · released checkpoints,op,20,first_error:wrong dependencies,0.07,100
+ar-100m_rl-op9-12,AR-100M · released checkpoints,op,20,first_error:stopped early,0.14,100
+ar-100m_rl-op9-12,AR-100M · released checkpoints,op,20,first_error:no steps,0.0,100
