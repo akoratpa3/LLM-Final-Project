@@ -1,9 +1,15 @@
-"""Build the pretraining data shared by the AR and MDLM runs (same blocks, same order).
+"""Build the pretraining and mid-training data shared by the AR and MDLM runs (same blocks, same order).
 
-Mixture: the paper's "id2-10_0.2easy_0.3medium_0.5hard" (ops 2-10; easy 2-4 = 20%, medium 5-7 = 30%,
+Mixtures (--mix):
+  pretrain   (default) the paper's "id2-10_0.2easy_0.3medium_0.5hard" (ops 2-10; easy 2-4 = 20%, medium 5-7 = 30%,
 hard 8-10 = 50% of tokens). Note: data/PRESET.json lists op 3 as 0.86, which is almost certainly a typo
 for 0.06: with 0.06 the weights sum to 1.0 and give exactly 20/30/50; with 0.86 they sum to 1.8.
 We use 0.06.
+  mid11-14   the paper's mid-training mix "cpt0.2-uniform_0.8-11-14" (data/PRESET.json, op_level_cpt):
+             80% ops 11-14 (20% each) + 20% replay spread evenly over ops 2-10. The paper mid-trains for
+             2.5B tokens after a 10B pretraining (25%), so with a 1B pretraining use --budget 250M.
+             Like the paper's loader, ops 2-10 are read from the start of the same files as pretraining,
+             so the 20% replay repeats pretraining examples; ops 11-14 are new.
 
 Format: exactly the paper's pretraining format (LLaMA-Factory "pt" stage with the physics_rl converter):
 each example -> compose_text(example) + "[EOS]", tokenized without special tokens; whole examples are
@@ -12,11 +18,15 @@ packed into 2048-token blocks and the rest of a block is filled with [PAD] (exam
 Two steps:
   1. download (LOGIN node, needs internet): fetches only the bytes needed from each op's first shard(s)
        python pretrain/prepare_data.py download --budget 1B
+       python pretrain/prepare_data.py download --mix mid11-14 --budget 250M
   2. build (CPU job, ~10-20 min for 1B tokens): tokenize, shuffle, pack
        python pretrain/prepare_data.py build --budget 1B
+       python pretrain/prepare_data.py build --mix mid11-14 --budget 250M
 
-Output: data/pretrain/composition_<budget>/blocks.u16.npy  (uint16 array [num_blocks, 2048])
-        data/pretrain/composition_<budget>/meta.json   (tokens per op, padding share, seed, ...)
+Output: data/pretrain/composition_<budget>/              (pretrain mix)
+        data/pretrain/composition_mid11-14_<budget>/     (mid-training mix)
+          blocks.u16.npy  uint16 array [num_blocks, 2048]
+          meta.json       tokens per op, padding share, seed, ...
 """
 import argparse
 import json
@@ -32,7 +42,10 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 from utils.text_preprocess import compose_text  # noqa: E402
 
-MIX = {2: 0.06, 3: 0.06, 4: 0.08, 5: 0.10, 6: 0.10, 7: 0.10, 8: 0.16, 9: 0.16, 10: 0.18}
+MIXES = {
+    "pretrain": {2: 0.06, 3: 0.06, 4: 0.08, 5: 0.10, 6: 0.10, 7: 0.10, 8: 0.16, 9: 0.16, 10: 0.18},
+    "mid11-14": {**{op: 0.0221 for op in range(2, 10)}, 10: 0.0232, 11: 0.2, 12: 0.2, 13: 0.2, 14: 0.2},
+}
 SEQ_LEN = 2048
 URL = "https://huggingface.co/datasets/Interplay-LM-Reasoning/composition/resolve/main/train/{op}/op{op}_shard{s}_1B.jsonl"
 SHARD_BYTES = 2_700_000_000  # each "1B" shard is ~2.7 GB; measured 2.68-2.83 bytes per token
@@ -49,9 +62,10 @@ def parse_budget(s):
     return int(float(s[:-1] if s[-1] in "KMB" else s) * mult)
 
 
-def dirs(budget_str):
+def dirs(args):
     raw = ROOT / "data" / "pretrain_raw"
-    out = ROOT / "data" / "pretrain" / f"composition_{budget_str.upper()}"
+    tag = "" if args.mix == "pretrain" else f"{args.mix}_"
+    out = ROOT / "data" / "pretrain" / f"composition_{tag}{args.budget.upper()}"
     return raw, out
 
 
@@ -59,9 +73,9 @@ def download(args):
     import requests
 
     budget = parse_budget(args.budget)
-    raw, _ = dirs(args.budget)
+    raw, _ = dirs(args)
     raw.mkdir(parents=True, exist_ok=True)
-    for op, share in MIX.items():
+    for op, share in MIXES[args.mix].items():
         want = int(budget * share * BYTES_PER_TOKEN * MARGIN)
         path = raw / f"op{op}.jsonl"
         if path.exists() and path.stat().st_size >= want * 0.99:
@@ -101,12 +115,12 @@ def _encode(lines):
 
 def build(args):
     budget = parse_budget(args.budget)
-    raw, out = dirs(args.budget)
+    raw, out = dirs(args)
     out.mkdir(parents=True, exist_ok=True)
     t0 = time.time()
     docs, per_op = [], {}
     with Pool(args.workers, initializer=_init_tok) as pool:
-        for op, share in MIX.items():
+        for op, share in MIXES[args.mix].items():
             target, have, n_docs, too_long = int(budget * share), 0, 0, 0
             with open(raw / f"op{op}.jsonl") as f:
                 def chunks():
@@ -158,7 +172,7 @@ def build(args):
     arr.flush()
     real = sum(v["tokens"] for v in per_op.values())
     meta = {"budget_tokens": budget, "real_tokens": real, "blocks": len(blocks), "seq_len": SEQ_LEN,
-            "pad_share": 1 - real / (len(blocks) * SEQ_LEN), "mix": MIX, "per_op": per_op, "seed": args.seed,
+            "pad_share": 1 - real / (len(blocks) * SEQ_LEN), "mix_name": args.mix, "mix": MIXES[args.mix], "per_op": per_op, "seed": args.seed,
             "pad_id": pad_id, "eos_id": 3, "format": "compose_text(example) + [EOS], whole examples packed"}
     (out / "meta.json").write_text(json.dumps(meta, indent=2))
     print(f"[build] {len(blocks):,} blocks of {SEQ_LEN}, padding {meta['pad_share']:.1%}, "
@@ -168,6 +182,7 @@ def build(args):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawTextHelpFormatter)
     ap.add_argument("step", choices=["download", "build"])
+    ap.add_argument("--mix", choices=sorted(MIXES), default="pretrain")
     ap.add_argument("--budget", default="1B", help="real (non-padding) training tokens, e.g. 500M, 1B, 2B")
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--workers", type=int, default=8)

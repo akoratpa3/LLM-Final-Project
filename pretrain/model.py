@@ -173,6 +173,9 @@ def save_pretrained(model, out_dir, extra=None):
     (out_dir / "config.json").write_text(json.dumps(cfg, indent=2))
     for name in TOKENIZER_FILES:
         shutil.copy(BASE_CONFIG / name, out_dir / name)
+    if model.style == "ar":  # same special-token ids as the released checkpoints' generation_config.json
+        gen_cfg = {"bos_token_id": cfg["bos_token_id"], "eos_token_id": cfg["eos_token_id"], "pad_token_id": 1}
+        (out_dir / "generation_config.json").write_text(json.dumps(gen_cfg, indent=2))
     style = {"style": model.style, "mask_token": MASK_TOKEN, **(extra or {})}
     (out_dir / STYLE_FILE).write_text(json.dumps(style, indent=2))
 

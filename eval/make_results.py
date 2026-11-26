@@ -28,6 +28,7 @@ import csv
 import json
 import math
 import re
+import textwrap
 from pathlib import Path
 
 from common import BANDS, CHECKPOINTS, ROOT, TEST_SETS, gold_answer, pred_answer
@@ -46,8 +47,14 @@ BASE_COLOR = "#7a7974"
 # dataviz reference palette; validated all-pairs, so they stay distinct even when lines cross).
 ARCH_COLORS = {"ar": "#2a78d6", "mdlm": "#eb6834", "mamba2": "#1baf7a"}
 ARCH_NAMES = {"ar": "AR", "mdlm": "MDLM", "mamba2": "Mamba-2"}
-PRETRAIN_GROUP = "Matched pretraining (ours)"
+PRETRAIN_GROUP = "Matched models: pretraining & mid-training (ours)"
+RL_GROUP = "Matched models: RL (ours)"
+# Training stage of a matched model (name suffix after "_"): line style + marker, so stage is never color-only.
+STAGES = {"base": ("Base", ":", "o"), "mid": ("Mid-train", "-", "s"),
+          "grpo": ("GRPO", "-", "^"), "grpo-small": ("GRPO (small)", "--", "v")}
 INK, INK_MUTED, GRID = "#0b0b0b", "#52514e", "#e4e3df"
+# Legends sit on a translucent surface so labels stay legible over lines and band shading.
+LEGEND = dict(frameon=True, framealpha=0.9, facecolor="#fcfcfb", edgecolor="none", borderpad=0.4)
 BAND_TINTS = {"ID (2-10)": "#ffffff", "edge (11-14)": "#f3f2ee", "hard (15-20)": "#e9e8e3"}
 
 
@@ -57,11 +64,15 @@ def describe(name):
     m = re.search(r"op(\d+-\d+)", name)
     rl_range = m.group(1) if m else None
     family = name.split("_")[0]  # e.g. "ar-100m", "mdlm-100m-pt1B"
-    pt = re.fullmatch(r"([a-z0-9]+)-(\d+m)-pt(\w+)", family)  # our pretraining runs: <arch>-<size>-pt<budget>
-    if pt and name.endswith("_base"):
+    pt = re.fullmatch(r"([a-z0-9]+)-(\d+m)-pt(\w+)", family)  # our matched runs: <arch>-<size>-pt<budget>_<stage>
+    stage = re.match(r"(base|mid|grpo-small|grpo)\b", name.split("_", 1)[1] if "_" in name else "")
+    if pt and stage:
         arch, size, budget = pt.groups()
-        return {"group": PRETRAIN_GROUP, "family": family, "arch": arch, "range": None, "is_base": True,
-                "label": f"{ARCH_NAMES.get(arch, arch.upper())} {size.upper()} · {budget} tokens"}
+        stage = stage.group(1)
+        label = f"{ARCH_NAMES.get(arch, arch.upper())} · {STAGES[stage][0]}"
+        label += f" op {rl_range.replace('-', '–')}" if rl_range else f" ({budget} tokens)"
+        return {"group": PRETRAIN_GROUP if stage in ("base", "mid") else RL_GROUP, "family": family,
+                "arch": arch, "stage": stage, "range": rl_range, "is_base": stage == "base", "label": label}
     if name in CHECKPOINTS:
         group = f"{family.upper()} · released checkpoints"
     elif "_grpo-" in name:
@@ -74,19 +85,19 @@ def describe(name):
         label = "Base (no RL)"
     else:
         label = name
-    return {"group": group, "family": family, "label": label, "range": rl_range, "arch": None,
+    return {"group": group, "family": family, "label": label, "range": rl_range, "arch": None, "stage": None,
             "is_base": name.endswith("_base")}
 
 
 def sort_key(name):
     d = describe(name)
-    group_rank = (0 if "released" in d["group"] else 1 if "GRPO" in d["group"]
-                  else 2 if d["group"] == PRETRAIN_GROUP else 3)
-    if d["group"] == PRETRAIN_GROUP:  # one panel/table section for all architectures
+    group_rank = (0 if "released" in d["group"] else 1 if "our GRPO" in d["group"]
+                  else 2 if d["group"] == PRETRAIN_GROUP else 3 if d["group"] == RL_GROUP else 4)
+    if d["stage"]:  # matched models: architectures side by side, stages in order
         arch_rank = list(ARCH_COLORS).index(d["arch"]) if d["arch"] in ARCH_COLORS else 99
-        return (group_rank, "", arch_rank, name)
+        return (group_rank, "", arch_rank, list(STAGES).index(d["stage"]), name)
     range_rank = -1 if d["is_base"] else RANGE_ORDER.index(d["range"]) if d["range"] in RANGE_ORDER else 99
-    return (group_rank, d["family"], range_rank, name)
+    return (group_rank, d["family"], 0, range_rank, name)
 
 
 # ----------------------------------------------------------------------------- loading
@@ -306,8 +317,9 @@ def style(plt):
 
 def line_style(name):
     d = describe(name)
-    if d["group"] == PRETRAIN_GROUP:
-        return dict(color=ARCH_COLORS.get(d["arch"], BASE_COLOR), linestyle="-", marker="o", zorder=3)
+    if d["stage"]:
+        _, ls, mk = STAGES[d["stage"]]
+        return dict(color=ARCH_COLORS.get(d["arch"], BASE_COLOR), linestyle=ls, marker=mk, zorder=3)
     if d["range"] in RANGE_COLORS:
         return dict(color=RANGE_COLORS[d["range"]], linestyle="-", marker="o", zorder=3)
     return dict(color=BASE_COLOR, linestyle="--", marker="s", zorder=2)
@@ -325,7 +337,8 @@ def fig_accuracy_by_op(plt, by_op):
     groups = {}
     for m in sorted(by_op, key=sort_key):
         groups.setdefault(describe(m)["group"], []).append(m)
-    fig, axes = plt.subplots(1, len(groups), figsize=(3.4 * len(groups), 2.6), sharey=True, squeeze=False)
+    fig, axes = plt.subplots(1, len(groups), figsize=(3.4 * len(groups), 3.9), sharey=True, squeeze=False,
+                             layout="constrained")
     for ax, (group, models) in zip(axes[0], groups.items()):
         ops = sorted({op for m in models for op in by_op[m]})
         shade_bands(ax, ops)
@@ -333,15 +346,14 @@ def fig_accuracy_by_op(plt, by_op):
             ys = [by_op[m][op][0] / by_op[m][op][1] for op in ops]
             ax.plot(ops, ys, label=describe(m)["label"], linewidth=1.5, markersize=3.2,
                     markeredgecolor="white", markeredgewidth=0.6, **line_style(m))
-        ax.set_title(group, loc="left", pad=12, fontweight="bold")
+        ax.set_title(textwrap.fill(group, 34, break_on_hyphens=False), loc="left", pad=12, fontweight="bold")  # long names wrap
         ax.set_xlabel("Number of operations (op)")
         ax.set_xticks(ops[::2] if len(ops) > 10 else ops)
         ax.set_xlim(min(ops) - 0.5, max(ops) + 0.5)
         ax.set_ylim(0, 1.02)
         ax.yaxis.set_major_formatter(plt.FuncFormatter(lambda v, _: f"{v:.0%}"))
-        ax.legend(frameon=False, loc="lower left", handlelength=2.2)
+        ax.legend(loc="upper left", bbox_to_anchor=(0, -0.22), frameon=False, handlelength=2.4)  # below: never covers data
     axes[0][0].set_ylabel("Greedy accuracy (pass@1)")
-    fig.tight_layout()
     return fig
 
 
@@ -364,7 +376,7 @@ def fig_passk(plt, passk):
             ax.yaxis.set_major_formatter(plt.FuncFormatter(lambda v, _: f"{v:.0%}"))
         row[0].set_ylabel(f"{group}\npass@k" if len(groups) > 1 else "pass@k")
         # ID curves sit near 100%, so the lower right of the ID panel is free for the legend.
-        row[0].legend(frameon=False, loc="lower right")
+        row[0].legend(loc="lower right", **LEGEND)
     for ax, b in zip(axes[0], BAND_NAMES):
         ax.set_title(BAND_SHORT[b], loc="left", fontweight="bold")
     for ax in axes[-1]:

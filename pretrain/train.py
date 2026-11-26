@@ -4,6 +4,12 @@ ONLY in --style (attention pattern + loss); data, order, budget, model size and 
     python pretrain/train.py --style ar   --data data/pretrain/composition_1B --out saves/pretrain/ar-100m-pt1B
     python pretrain/train.py --style mdlm --data data/pretrain/composition_1B --out saves/pretrain/mdlm-100m-pt1B
 
+Mid-training = the same script started from a pretrained checkpoint on the mid-training mix
+(scripts/pretrain/run_midtrain.sh sets the paper's mid-training settings: warmup 15%, 256k tokens per step):
+    python pretrain/train.py --style ar --init-from saves/pretrain/ar-100m-pt1B/final \
+        --data data/pretrain/composition_mid11-14_250M --out saves/pretrain/ar-100m-pt1B-mid11-14 \
+        --warmup-ratio 0.15 --batch-blocks 128
+
 Defaults are the paper's pretraining hyperparameters (scripts/composition/op-difficulty-10B/
 pt-diff2_10-tok10B-lr1e-4-bs512k-schedcos-minlr3e-5/*.yaml): AdamW, lr 1e-4, cosine to 3e-5, 5% warmup,
 weight decay 0.1, grad clip 1.0, bf16, 512k tokens per step (256 blocks of 2048), one pass over the data.
@@ -35,8 +41,8 @@ import torch.nn.functional as F
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
-from pretrain.model import (MASK_TOKEN, Transformer, cosine_with_min_lr, load_config, num_params,  # noqa: E402
-                            save_pretrained)
+from pretrain.model import (MASK_TOKEN, Transformer, cosine_with_min_lr, load_config, load_pretrained,  # noqa: E402
+                            num_params, save_pretrained)
 
 PAD_ID = 1
 
@@ -81,6 +87,7 @@ def main():
     ap.add_argument("--style", choices=["ar", "mdlm"], required=True)
     ap.add_argument("--data", required=True, help="folder written by pretrain/prepare_data.py build")
     ap.add_argument("--out", required=True)
+    ap.add_argument("--init-from", help="start from this checkpoint (a final/ folder) instead of random weights")
     ap.add_argument("--lr", type=float, default=1e-4)
     ap.add_argument("--min-lr", type=float, default=3e-5)
     ap.add_argument("--warmup-ratio", type=float, default=0.05)
@@ -115,7 +122,15 @@ def main():
     if args.tiny:
         cfg.update(num_hidden_layers=2, hidden_size=64, intermediate_size=128, num_attention_heads=4,
                    num_key_value_heads=2)
-    model = Transformer(cfg, args.style).to(device)
+    if args.init_from:
+        init = ROOT / args.init_from if not os.path.isabs(args.init_from) else Path(args.init_from)
+        model = load_pretrained(init, device=device)
+        if model.style != args.style:
+            sys.exit(f"--init-from {init} is a {model.style} checkpoint but --style is {args.style}")
+        cfg = model.cfg
+        print(f"[train] initialized from {init}")
+    else:
+        model = Transformer(cfg, args.style).to(device)
     model.gradient_checkpointing = args.grad_ckpt
     opt = build_optimizer(model, args)
     mask_id = mask_token_id()
@@ -177,7 +192,8 @@ def main():
             print(f"[train] stopping at step {step} (--stop-after); rerun to resume")
             return
     trained = int((blocks[: step * args.batch_blocks] != PAD_ID).sum())
-    save_pretrained(model, out / "final", extra={"trained_tokens": trained, "steps": step, "data": data_dir.name})
+    save_pretrained(model, out / "final", extra={"trained_tokens": trained, "steps": step, "data": data_dir.name,
+                                                 "init_from": str(args.init_from or "")})
     print(f"[train] done: {out / 'final'}")
 
 

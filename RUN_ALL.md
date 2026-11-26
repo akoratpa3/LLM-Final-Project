@@ -187,6 +187,63 @@ sbatch --job-name=passk-pt-mdlm --time=24:00:00 scripts/person_b/rl_gpu.sbatch \
   python eval/evaluate_mdlm.py mdlm-100m-pt1B_base=saves/pretrain/mdlm-100m-pt1B/final --n 16 --temperature 0.7
 ```
 
+## Part C: post-training the matched models (after Part B)
+
+Answers the proposal's research question (how architecture affects results *after post-training*) and its
+"mid-train vs. RL" variable. All runs start from Part B's models and target op 11–14 (the edge of competence).
+
+| Run | AR | MDLM | Settings |
+|---|---|---|---|
+| Mid-training | ✅ | ✅ | Paper's recipe: 80% op 11–14 + 20% replay of op 2–10, 25% of the pretraining budget (250M), lr 1e-4→3e-5, warmup 15% |
+| GRPO, paper size | ✅ | — | 1,024 problems × 6 samples per step, ~195 steps (too slow for diffusion sampling) |
+| GRPO, small | ✅ | ✅ (diffu-GRPO) | 64 problems × 6 samples per step, 200 steps, all shared settings equal: the fair AR-vs-MDLM RL comparison |
+
+**C1. Mid-training data (login node, then a CPU job).**
+```bash
+source .venv-rl/bin/activate
+python pretrain/prepare_data.py download --mix mid11-14 --budget 250M
+deactivate
+sbatch --job-name=mid-data scripts/pretrain/cpu.sbatch python pretrain/prepare_data.py build --mix mid11-14 --budget 250M
+```
+
+**C2. Mid-training, both models (1 GPU each, ~1/4 of a pretraining run).**
+```bash
+sbatch --job-name=mid-ar   scripts/person_b/rl_gpu.sbatch scripts/pretrain/run_midtrain.sh ar   1B 250M
+sbatch --job-name=mid-mdlm scripts/person_b/rl_gpu.sbatch scripts/pretrain/run_midtrain.sh mdlm 1B 250M
+```
+
+**C3. GRPO on the matched AR, both sizes** (same pipeline as step 5, started from our model).
+```bash
+sbatch --job-name=rl-ptar --export=ALL,MODEL_PATH=saves/pretrain/ar-100m-pt1B/final,RUN_NAME=ar-100m-pt1B_grpo-op11-14 \
+  scripts/person_b/rl_gpu.sbatch scripts/person_b/run_rl.sh op11-14
+sbatch --job-name=rl-ptar-small --export=ALL,MODEL_PATH=saves/pretrain/ar-100m-pt1B/final,RUN_NAME=ar-100m-pt1B_grpo-small-op11-14,SIZE=small \
+  scripts/person_b/rl_gpu.sbatch scripts/person_b/run_rl.sh op11-14
+```
+
+**C4. diffu-GRPO on the matched MDLM (small size).** Check first: 2 tiny steps print the time per step.
+```bash
+sbatch --job-name=rl-mdlm-check --time=01:00:00 scripts/person_b/rl_gpu.sbatch scripts/pretrain/run_diffu_grpo.sh op11-14 1B \
+  --steps 2 --out saves/grpo/check_mdlm
+# ✅ two "[diffu-grpo] step k/2 reward ..." lines. The full 200-step run takes about 200 × the seconds shown per step.
+rm -rf saves/grpo/check_mdlm
+sbatch --job-name=rl-mdlm scripts/person_b/rl_gpu.sbatch scripts/pretrain/run_diffu_grpo.sh op11-14 1B
+```
+Watch `reward` in the log: it should start near the MDLM model's edge accuracy and trend upward. Resubmit to resume.
+
+**C5. Evaluate all post-trained models (both test sets).**
+```bash
+for TS in first100 random; do
+  TEST_SET=$TS sbatch --job-name=eval-post-ar-$TS hpc/gpu.slurm eval/evaluate.py \
+    ar-100m-pt1B_mid-op11-14=saves/pretrain/ar-100m-pt1B-mid11-14/final \
+    ar-100m-pt1B_grpo-op11-14=saves/grpo/ar-100m-pt1B_grpo-op11-14/final \
+    ar-100m-pt1B_grpo-small-op11-14=saves/grpo/ar-100m-pt1B_grpo-small-op11-14/final
+  TEST_SET=$TS sbatch --job-name=eval-post-mdlm-$TS --time=12:00:00 scripts/person_b/rl_gpu.sbatch \
+    python eval/evaluate_mdlm.py mdlm-100m-pt1B_mid-op11-14=saves/pretrain/mdlm-100m-pt1B-mid11-14/final \
+    mdlm-100m-pt1B_grpo-small-op11-14=saves/grpo/mdlm-100m-pt1B_grpo-small-op11-14/final
+done
+```
+These names are what `eval/make_results.py` uses to group and label the models, so keep them exactly.
+
 ## 7. Share results
 
 Commit only the small files:
@@ -225,3 +282,8 @@ This rewrites `results/paper/` (original test set) and `results/paper_random/` (
 | B3 | pt-check | 1 | 1 h | B2 |
 | B4 | pt-ar, pt-mdlm | 1 each | 24 h (resubmit to resume) | B3 |
 | B5 | eval-pt-* (4 jobs), passk-pt-* (optional) | 1 each | 3–24 h | B4 |
+| C1 | mid-data (CPU only) | 0 | 3 h | login-node download |
+| C2 | mid-ar, mid-mdlm | 1 each | 24 h (resubmit to resume) | B4, C1 |
+| C3 | rl-ptar (paper size), rl-ptar-small | 1 each | 24 h (resubmit to resume) | B4, step 2 |
+| C4 | rl-mdlm-check, then rl-mdlm | 1 | 1 h / 24 h (resubmit to resume) | B4, step 2 |
+| C5 | eval-post-* (4 jobs) | 1 each | 3–12 h | C2–C4 |
