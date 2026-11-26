@@ -7,6 +7,10 @@ Everything runs from the repo root on the cluster. There are two environments:
 | `.venv` | `hpc/setup.sh` (already done) | Greedy pass@1 eval (`eval/evaluate.py`), via `hpc/gpu.slurm` |
 | `.venv-rl` | `scripts/person_b/setup_env.sh` (new) | GRPO training, checkpoint merging, pass@k eval, via `scripts/person_b/rl_gpu.sbatch` |
 
+**Where are we?** Run `python scripts/status.py` from the repo root at any time. It checks every job below
+and prints what is done, running, ready to submit (with the exact command) and still waiting.
+`--ready` lists only the commands that can be submitted now.
+
 Compute nodes are offline, so steps 1–2 run on the **login node** and download everything first.
 The repo plus downloads and checkpoints need about **60 GB**, so keep it on project or scratch storage, not in home.
 
@@ -269,6 +273,32 @@ Writes `results/paper*/reasoning_table.md/.tex`, `decoding_order_table.md`, `rea
 `fig_process_by_op` and `fig_decoding_order`. On the cluster it also scores the pass@k sample files
 (which stay there) and adds process pass@k.
 
+## Part E (optional): extrapolation sweep for the matched models
+
+Only if time allows (each job is roughly a GPU-day). Extends the proposal's extrapolation variable
+(op 7–10, 9–12, 11–14, 17–20) from AR to both matched models, at the small RL size used in C3/C4, plus the
+paper's other mid-training mix (op 9–12). Hidden from `scripts/status.py` unless `--optional` is given;
+`python scripts/status.py --part E` lists it with exact commands.
+
+**E1. op 9–12 mid-training data.**
+```bash
+source .venv-rl/bin/activate && python pretrain/prepare_data.py download --mix mid9-12 --budget 250M && deactivate
+sbatch --job-name=mid912-data scripts/pretrain/cpu.sbatch python pretrain/prepare_data.py build --mix mid9-12 --budget 250M
+```
+**E2. Mid-training on op 9–12, both models.**
+```bash
+for S in ar mdlm; do sbatch --job-name=mid912-$S scripts/person_b/rl_gpu.sbatch scripts/pretrain/run_midtrain.sh $S 1B 250M mid9-12; done
+```
+**E3. Small-size RL on the other three ranges, both models.**
+```bash
+for R in op7-10 op9-12 op17-20; do
+  sbatch --job-name=rl-ptar-small-$R --export=ALL,MODEL_PATH=saves/pretrain/ar-100m-pt1B/final,RUN_NAME=ar-100m-pt1B_grpo-small-$R,SIZE=small \
+    scripts/person_b/rl_gpu.sbatch scripts/person_b/run_rl.sh $R
+  sbatch --job-name=rl-mdlm-$R scripts/person_b/rl_gpu.sbatch scripts/pretrain/run_diffu_grpo.sh $R 1B
+done
+```
+**E4. Evaluate** (both test sets): `python scripts/status.py --part E` prints the four eval commands with every model name.
+
 ## 7. Share results
 
 Commit only the small files:
@@ -286,6 +316,7 @@ Leave checkpoints (`saves/`, `ckpt/`), data (`data/`) and per-sample pass@k file
 After pulling new results:
 ```bash
 python eval/make_results.py        # needs only Python + matplotlib; no GPU
+python eval/reasoning_style.py     # process correctness, first errors, MDLM decoding order
 ```
 This rewrites `results/paper/` (original test set) and `results/paper_random/` (random test set): `main_table.md/.tex`, `passk_table.md/.tex`, `results_long.csv`,
 `fig_accuracy_by_op.pdf/png` and `fig_passk.pdf/png`. New models are picked up automatically.
@@ -313,3 +344,4 @@ This rewrites `results/paper/` (original test set) and `results/paper_random/` (
 | C4 | rl-mdlm-check, then rl-mdlm | 1 | 1 h / 24 h (resubmit to resume) | B4, step 2 |
 | C5 | eval-post-* (4 jobs) | 1 each | 3–12 h | C2–C4 |
 | D1 | order-* (3 jobs) | 1 each | 12 h | B4, C2, C4 |
+| E1–E4 | optional sweep (14 jobs) | 1 each | 3–24 h | B4, C4 check |

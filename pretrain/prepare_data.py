@@ -10,6 +10,8 @@ We use 0.06.
              2.5B tokens after a 10B pretraining (25%), so with a 1B pretraining use --budget 250M.
              Like the paper's loader, ops 2-10 are read from the start of the same files as pretraining,
              so the 20% replay repeats pretraining examples; ops 11-14 are new.
+  mid9-12    the paper's "cpt0.2-uniform_0.8-9-12": ops 9-10 at 22.2% each, ops 11-12 at 20% each, the rest
+             spread over ops 2-8 (optional extrapolation sweep, RUN_ALL.md part E).
 
 Format: exactly the paper's pretraining format (LLaMA-Factory "pt" stage with the physics_rl converter):
 each example -> compose_text(example) + "[EOS]", tokenized without special tokens; whole examples are
@@ -45,6 +47,8 @@ from utils.text_preprocess import compose_text  # noqa: E402
 MIXES = {
     "pretrain": {2: 0.06, 3: 0.06, 4: 0.08, 5: 0.10, 6: 0.10, 7: 0.10, 8: 0.16, 9: 0.16, 10: 0.18},
     "mid11-14": {**{op: 0.0221 for op in range(2, 10)}, 10: 0.0232, 11: 0.2, 12: 0.2, 13: 0.2, 14: 0.2},
+    # the paper's other mid-training mix, "cpt0.2-uniform_0.8-9-12" (weights exactly as in data/PRESET.json)
+    "mid9-12": {**{op: 0.022222 for op in range(2, 9)}, 9: 0.222222, 10: 0.222222, 11: 0.2, 12: 0.2},
 }
 SEQ_LEN = 2048
 URL = "https://huggingface.co/datasets/Interplay-LM-Reasoning/composition/resolve/main/train/{op}/op{op}_shard{s}_1B.jsonl"

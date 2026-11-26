@@ -17,7 +17,9 @@ Reads
   results/passk*/<model>_summary.json     pass@k per band and op   (eval/passk.py)
 
 Writes to results/paper/
-  main_table.md / .tex        greedy pass@1 per band, 95% Wilson CI, change vs that family's base model
+  main_table.md / .tex        greedy pass@1 per band, 95% Wilson CI, change vs that family's base model,
+                              and a "best constant guess" reference row (see constant_guess)
+  answer_type_table.md        greedy accuracy split by answer type: small answers (1-4) vs. all others
   passk_table.md / .tex       pass@1 / pass@8 / pass@n per band     (when pass@k results exist)
   results_long.csv            every number above in one tidy table (model, metric, band/op, value, ...)
   fig_accuracy_by_op.pdf/png  greedy accuracy vs number of operations, one panel per model group
@@ -43,6 +45,7 @@ BAND_SHORT = {"ID (2-10)": "ID (op 2–10)", "edge (11-14)": "Edge (op 11–14)"
 RANGE_ORDER = ["7-10", "9-12", "11-14", "17-20"]
 RANGE_COLORS = {"7-10": "#86b6ef", "9-12": "#3987e5", "11-14": "#1c5cab", "17-20": "#0d366b"}
 BASE_COLOR = "#7a7974"
+FLOOR_COLOR = "#a8a7a1"  # reference floor: lighter than every series, dotted, no markers
 # Our matched-pretraining runs, one categorical color per architecture (first three slots of the
 # dataviz reference palette; validated all-pairs, so they stay distinct even when lines cross).
 ARCH_COLORS = {"ar": "#2a78d6", "mdlm": "#eb6834", "mamba2": "#1baf7a"}
@@ -142,8 +145,28 @@ def load_greedy(test_set):
     return greedy, sources
 
 
-def load_greedy_by_op(test_set, rows_expected):
-    """{model: {op: (correct, total)}} by re-scoring the greedy generation files (one line per problem)."""
+SMALL_ANSWERS = {"1", "2", "3", "4"}
+ANSWER_TYPES = ["small (1–4)", "other"]
+
+
+def answer_type(example):
+    return ANSWER_TYPES[0] if gold_answer(example["solution"]) in SMALL_ANSWERS else ANSWER_TYPES[1]
+
+
+def constant_guess(test_rows):
+    """Reference floor: accuracy of always answering the single most common answer of each op.
+    A model must beat this to show it computes anything; it is high where answers are mostly 1-4."""
+    by_op = {}
+    for e in test_rows:
+        by_op.setdefault(e["op"], []).append(gold_answer(e["solution"]))
+    ops = {op: (max(answers.count(a) for a in set(answers)), len(answers)) for op, answers in by_op.items()}
+    bands = {b: (sum(ops[o][0] for o in r if o in ops), sum(ops[o][1] for o in r if o in ops)) for b, r in BANDS.items()}
+    return {"op": ops, "band": bands}
+
+
+def load_greedy_by_op(test_set, rows_expected, by_type=None):
+    """{model: {op: (correct, total)}} by re-scoring the greedy generation files (one line per problem).
+    If by_type (a dict) is given, it is filled with {model: {(band, answer type): (correct, total)}}."""
     by_op = {}
     for path in result_files("generations*/*.jsonl", test_set):
         rows = [json.loads(line) for line in path.open()]
@@ -155,12 +178,18 @@ def load_greedy_by_op(test_set, rows_expected):
         if any(r["op"] != e["op"] for r, e in zip(rows, test_set_rows)):
             print(f"  skip {path.relative_to(ROOT)}: line order does not match {TEST_SETS[test_set]}")
             continue
-        counts = {}
+        counts, types = {}, {}
         for r, e in zip(rows, test_set_rows):
             ok = pred_answer(r["gen_solution_answer"]) == gold_answer(e["solution"])
             c, t = counts.get(e["op"], (0, 0))
             counts[e["op"]] = (c + ok, t + 1)
-        by_op[rows[0].get("model", path.stem)] = counts
+            key = (next(b for b, ops in BANDS.items() if e["op"] in ops), answer_type(e))
+            c, t = types.get(key, (0, 0))
+            types[key] = (c + ok, t + 1)
+        model = rows[0].get("model", path.stem)
+        by_op[model] = counts
+        if by_type is not None:
+            by_type[model] = types
     return by_op
 
 
@@ -188,7 +217,7 @@ def base_of(model, models):
     return None
 
 
-def greedy_table(greedy):
+def greedy_table(greedy, floor=None):
     models = sorted(greedy, key=sort_key)
     md = ["| Group | Model | " + " | ".join(BAND_SHORT[b] for b in BAND_NAMES) + " | Δ edge vs base |",
           "|---|---|" + "---|" * len(BAND_NAMES) + "---|"]
@@ -215,11 +244,16 @@ def greedy_table(greedy):
             last_group = d["group"]
         tex_rows.append(f"\\quad {tex_escape(d['label'])} & " + " & ".join(tex_cells)
                         + f" & {delta.replace('—', '--')} \\\\")
+    if floor:
+        cells = [pct(floor["band"][b][0] / floor["band"][b][1]) for b in BAND_NAMES]
+        md.append("| Reference | Best constant guess (most common answer per op) | " + " | ".join(cells) + " | — |")
+        tex_rows += ["\\midrule", "\\textit{Best constant guess} & " + " & ".join(cells) + " & -- \\\\"]
     n = {b: greedy[models[0]][b]["total"] for b in BAND_NAMES}
     note = (f"Greedy pass@1 (%) on {TEST_SETS[CURRENT_TEST_SET]} ({n[BAND_NAMES[0]] // 9} problems per op; "
             + ", ".join(f"{BAND_SHORT[b]}: {n[b]}" for b in BAND_NAMES)
             + "). Brackets: 95% Wilson interval. Bold: best in column. "
-              "Δ edge: change in edge accuracy vs. the same family's base model, in points.")
+              "Δ edge: change in edge accuracy vs. the same family's base model, in points. "
+              "Best constant guess: always answering each op's most common answer (a floor to beat).")
     tex = "\n".join([
         "% Generated by eval/make_results.py. Requires \\usepackage{booktabs}.",
         "\\begin{table}[t]", "\\centering", "\\small",
@@ -229,6 +263,29 @@ def greedy_table(greedy):
         f"\\caption{{{tex_escape(note).replace('Brackets: 95\\% Wilson interval', '$\\pm$: half-width of the 95\\% Wilson interval')}}}",
         f"\\label{{tab:main{label_suffix()}}}", "\\end{table}", ""])
     return "\n".join(md) + "\n\n" + note + "\n", tex
+
+
+def answer_type_table(by_type, test_rows):
+    models = sorted(by_type, key=sort_key)
+    share = {}
+    for e in test_rows:
+        b = next(b for b, ops in BANDS.items() if e["op"] in ops)
+        s, t = share.get(b, (0, 0))
+        share[b] = (s + (answer_type(e) == ANSWER_TYPES[0]), t + 1)
+    cols = [(b, ty) for b in BAND_NAMES for ty in ANSWER_TYPES]
+    md = ["| Group | Model | " + " | ".join(f"{BAND_SHORT[b]}: {ty}" for b, ty in cols) + " |",
+          "|---|---|" + "---|" * len(cols)]
+    for m in models:
+        d = describe(m)
+        cells = []
+        for key in cols:
+            c, t = by_type[m].get(key, (0, 0))
+            cells.append(f"{pct(c / t)} (n={t})" if t else "—")
+        md.append(f"| {d['group']} | {d['label']} | " + " | ".join(cells) + " |")
+    note = ("Greedy accuracy (%) split by the type of the correct answer. Small answers (1-4) are easy to hit by "
+            "chance. Share of problems with small answers: "
+            + ", ".join(f"{BAND_SHORT[b]} {pct(share[b][0] / share[b][1])}%" for b in BAND_NAMES if b in share) + ".")
+    return "\n".join(md) + "\n\n" + note + "\n"
 
 
 def passk_table(passk):
@@ -333,7 +390,7 @@ def shade_bands(ax, ops):
                 ha="center", va="bottom", fontsize=7, color=INK_MUTED)
 
 
-def fig_accuracy_by_op(plt, by_op):
+def fig_accuracy_by_op(plt, by_op, floor=None):
     groups = {}
     for m in sorted(by_op, key=sort_key):
         groups.setdefault(describe(m)["group"], []).append(m)
@@ -346,6 +403,9 @@ def fig_accuracy_by_op(plt, by_op):
             ys = [by_op[m][op][0] / by_op[m][op][1] for op in ops]
             ax.plot(ops, ys, label=describe(m)["label"], linewidth=1.5, markersize=3.2,
                     markeredgecolor="white", markeredgewidth=0.6, **line_style(m))
+        if floor:
+            ax.plot(ops, [floor["op"][op][0] / floor["op"][op][1] for op in ops], color=FLOOR_COLOR,
+                    linestyle=(0, (1, 1.5)), linewidth=1.1, zorder=1, label="Best constant guess")
         ax.set_title(textwrap.fill(group, 34, break_on_hyphens=False), loc="left", pad=12, fontweight="bold")  # long names wrap
         ax.set_xlabel("Number of operations (op)")
         ax.set_xticks(ops[::2] if len(ops) > 10 else ops)
@@ -405,7 +465,9 @@ def main():
 def build(args, test_set):
     test_set_rows = load_test_set(test_set)
     greedy, sources = load_greedy(test_set)
-    by_op = load_greedy_by_op(test_set, test_set_rows)
+    by_type = {}
+    by_op = load_greedy_by_op(test_set, test_set_rows, by_type)
+    floor = constant_guess(test_set_rows)
     passk = load_passk(test_set)
     print(f"greedy summaries: {len(greedy)} models | greedy generations: {len(by_op)} | pass@k: {len(passk)}")
     if not greedy and not passk:
@@ -413,7 +475,7 @@ def build(args, test_set):
         return
     OUT.mkdir(parents=True, exist_ok=True)
     # Clear this script's own outputs so a table or figure never outlives the results it came from.
-    stems = ["main_table", "passk_table", "results_long"]
+    stems = ["main_table", "passk_table", "results_long", "answer_type_table"]
     stems += [] if args.no_figures else ["fig_accuracy_by_op", "fig_passk"]
     for stem in stems:
         for old in OUT.glob(f"{stem}.*"):
@@ -428,7 +490,7 @@ def build(args, test_set):
                 print(f"  WARNING {m} {b}: summary says {greedy[m][b]['correct']} correct, re-scoring gives {c}")
 
     if greedy:
-        md, tex = greedy_table(greedy)
+        md, tex = greedy_table(greedy, floor)
         (OUT / "main_table.md").write_text(md)
         (OUT / "main_table.tex").write_text(tex)
         print("\n" + md)
@@ -437,6 +499,9 @@ def build(args, test_set):
         (OUT / "passk_table.md").write_text(md)
         (OUT / "passk_table.tex").write_text(tex)
         print(md)
+    if by_type:
+        (OUT / "answer_type_table.md").write_text(answer_type_table(by_type, test_set_rows))
+        print(answer_type_table(by_type, test_set_rows))
     print(f"results_long.csv: {write_long_csv(greedy, by_op, passk, sources)} rows")
 
     if args.no_figures:
@@ -451,7 +516,7 @@ def build(args, test_set):
     style(plt)
     figures = {}
     if by_op:
-        figures["fig_accuracy_by_op"] = fig_accuracy_by_op(plt, by_op)
+        figures["fig_accuracy_by_op"] = fig_accuracy_by_op(plt, by_op, floor)
     if passk:
         figures["fig_passk"] = fig_passk(plt, passk)
     for name, fig in figures.items():

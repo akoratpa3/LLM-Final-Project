@@ -12,8 +12,10 @@ Model & ID (op 2--10) & Edge (op 11--14) & Hard (op 15--20) & $\Delta$ edge \\
 \quad RL op 9--12 & \textbf{98.4}\,{\scriptsize$\pm$0.8} & 63.7\,{\scriptsize$\pm$4.7} & 13.0\,{\scriptsize$\pm$2.7} & +38.7 \\
 \quad RL op 11--14 & 97.2\,{\scriptsize$\pm$1.1} & \textbf{75.5}\,{\scriptsize$\pm$4.2} & \textbf{22.0}\,{\scriptsize$\pm$3.3} & +50.5 \\
 \quad RL op 17--20 & 74.8\,{\scriptsize$\pm$2.8} & 31.5\,{\scriptsize$\pm$4.5} & 15.2\,{\scriptsize$\pm$2.9} & +6.5 \\
+\midrule
+\textit{Best constant guess} & 24.9 & 6.5 & 13.0 & -- \\
 \bottomrule
 \end{tabular}
-\caption{Greedy pass@1 (\%) on test\_set\_final.jsonl (100 problems per op; ID (op 2--10): 900, Edge (op 11--14): 400, Hard (op 15--20): 600). $\pm$: half-width of the 95\% Wilson interval. Bold: best in column. $\Delta$ edge: change in edge accuracy vs. the same family's base model, in points.}
+\caption{Greedy pass@1 (\%) on test\_set\_final.jsonl (100 problems per op; ID (op 2--10): 900, Edge (op 11--14): 400, Hard (op 15--20): 600). $\pm$: half-width of the 95\% Wilson interval. Bold: best in column. $\Delta$ edge: change in edge accuracy vs. the same family's base model, in points. Best constant guess: always answering each op's most common answer (a floor to beat).}
 \label{tab:main}
 \end{table}
