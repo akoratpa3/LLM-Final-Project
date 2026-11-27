@@ -224,7 +224,7 @@ def main():
     for j in JOBS:  # deps always come earlier in JOBS, so one pass is enough
         states[j["id"]] = status(j, done, queue)
         done[j["id"]] = states[j["id"]] == "done"
-    icon = {"done": "✅", "running": "🔄", "pending": "⏸ ", "ready": "▶ ", "waiting": "⏳"}
+    icon = {"done": "[done]   ", "running": "[running]", "pending": "[queued] ", "ready": "[ready]  ", "waiting": "[waiting]"}
     shown = [j for j in JOBS if (args.optional or not j["optional"] or args.part == "E")
              and (not args.part or j["part"] == args.part.upper())]
     if queue is None:
@@ -237,12 +237,12 @@ def main():
         if j["part"] != part and not args.ready:
             part = j["part"]
             print(f"\n=== Part {part}{' (optional)' if part == 'E' else ''}")
-        print(f"{icon.get(s, '  ')} {j['id']:<18} {j['what']}  [{j['where']}]" + ("" if s != "waiting" else
+        print(f"{icon.get(s, '         ')} {j['id']:<18} {j['what']}  [{j['where']}]" + ("" if s != "waiting" else
               "  needs: " + ", ".join(d for d in j["deps"] if not done.get(d))))
         if s == "ready":
             print(f"     $ {j['cmd']}")
     counts = {k: sum(states[j['id']] == k for j in shown) for k in icon}
-    print("\n" + "  ".join(f"{icon[k]} {k}: {v}" for k, v in counts.items() if v))
+    print("\n" + "  ".join(f"{k}: {v}" for k, v in counts.items() if v))
     if not args.optional and args.part != "E":
         print("Optional extrapolation sweep (part E) hidden; add --optional to include it.")
 

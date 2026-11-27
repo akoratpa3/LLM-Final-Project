@@ -32,8 +32,8 @@ mkdir -p logs
 ```bash
 bash scripts/person_b/setup_env.sh
 ```
-✅ It ends with `All checks passed.` (GPU checks are skipped on the login node).
-❌ If flash-attn fails, see the troubleshooting table in [GRPO_README.md](GRPO_README.md).
+Success: It ends with `All checks passed.` (GPU checks are skipped on the login node).
+If flash-attn fails, see the troubleshooting table in [GRPO_README.md](GRPO_README.md).
 
 ## 2. Download RL data and the base checkpoint (login node, once, ~1.5 GB)
 
@@ -50,7 +50,7 @@ deactivate
 sbatch --job-name=smoke --time=01:00:00 scripts/person_b/rl_gpu.sbatch scripts/person_b/smoke_test.sh
 tail -f logs/smoke_<jobid>.out
 ```
-✅ Success:
+Success:
 - `All checks passed.` (now including the GPU)
 - 10 training steps finish; `critic/score/mean` starts near **0.25** and drifts up
 - `[merge] done`, then a short pass@k table, then `Smoke test passed.`
@@ -103,7 +103,7 @@ sbatch --job-name=passk-grpo --time=12:00:00 scripts/person_b/rl_gpu.sbatch \
   --out-dir results/passk_grpo
 ```
 
-✅ Sanity check: our op11-14 run should land near the released one on the edge band
+Sanity check: our op11-14 run should land near the released one on the edge band
 (released: **75.5%** greedy on op 11–14, up from 25% for the base model).
 
 ## 6b. Same evals on the second test set (random sample)
@@ -159,16 +159,16 @@ deactivate
 ```bash
 sbatch --job-name=pt-data scripts/pretrain/cpu.sbatch python pretrain/prepare_data.py build --budget 1B
 ```
-✅ The log ends with `[build] ... blocks of 2048, padding ~3%`.
+Success: The log ends with `[build] ... blocks of 2048, padding ~3%`.
 
 **B3. Check (1 GPU, ~30 min).** Self-tests, then 20 real steps of each model.
 ```bash
 sbatch --job-name=pt-check --time=01:00:00 scripts/person_b/rl_gpu.sbatch scripts/pretrain/check.sh 1B
 ```
-✅ `All checks passed.`, both styles reach step 20 without running out of memory (`mem` on each line is the peak
+Success: `All checks passed.`, both styles reach step 20 without running out of memory (`mem` on each line is the peak
 GPU memory), and the `ETA` on the step-20 lines is each full run's projected time. The last part times MDLM sampling
 and prints worst-case run times for the MDLM eval, RL and decoding-order jobs against their time limits. If a run would exceed 24 h, it just resumes when resubmitted.
-❌ Out of memory: add `--micro-batch 8` to the B4 commands (results are unchanged; it only splits the batch).
+If it runs out of memory: add `--micro-batch 8` to the B4 commands (results are unchanged; it only splits the batch).
 
 **B4. Full runs (1 GPU each, can be queued together).**
 ```bash
@@ -202,9 +202,9 @@ Answers the proposal's research question (how architecture affects results *afte
 
 | Run | AR | MDLM | Settings |
 |---|---|---|---|
-| Mid-training | ✅ | ✅ | Paper's recipe: 80% op 11–14 + 20% replay of op 2–10, 25% of the pretraining budget (250M), lr 1e-4→3e-5, warmup 15% |
-| GRPO, paper size | ✅ | — | 1,024 problems × 6 samples per step, ~195 steps (too slow for diffusion sampling) |
-| GRPO, small | ✅ | ✅ (diffu-GRPO) | 64 problems × 6 samples per step, 200 steps, all shared settings equal: the fair AR-vs-MDLM RL comparison |
+| Mid-training | yes | yes | Paper's recipe: 80% op 11–14 + 20% replay of op 2–10, 25% of the pretraining budget (250M), lr 1e-4→3e-5, warmup 15% |
+| GRPO, paper size | yes | — | 1,024 problems × 6 samples per step, ~195 steps (too slow for diffusion sampling) |
+| GRPO, small | yes | yes (diffu-GRPO) | 64 problems × 6 samples per step, 200 steps, all shared settings equal: the fair AR-vs-MDLM RL comparison |
 
 **C1. Mid-training data (login node, then a CPU job).**
 ```bash
@@ -225,7 +225,7 @@ First a 2-step check that verl and vLLM load **our** checkpoint (the released on
 ```bash
 sbatch --job-name=rl-ptar-check --time=01:00:00 --export=ALL,MODEL_PATH=saves/pretrain/ar-100m-pt1B/final,RUN_NAME=check_ptar,SIZE=small \
   scripts/person_b/rl_gpu.sbatch scripts/person_b/run_rl.sh op11-14 trainer.total_training_steps=2 trainer.val_before_train=False trainer.test_freq=-1
-# ✅ ends with "[merge] done". Then: rm -rf saves/grpo/check_ptar
+# Success: ends with "[merge] done". Then: rm -rf saves/grpo/check_ptar
 ```
 Then the two real runs:
 ```bash
@@ -239,7 +239,7 @@ sbatch --job-name=rl-ptar-small --export=ALL,MODEL_PATH=saves/pretrain/ar-100m-p
 ```bash
 sbatch --job-name=rl-mdlm-check --time=01:00:00 scripts/person_b/rl_gpu.sbatch scripts/pretrain/run_diffu_grpo.sh op11-14 1B \
   --steps 2 --out saves/grpo/check_mdlm
-# ✅ two "[diffu-grpo] step k/2 reward ..." lines. The full 200-step run takes about 200 × the seconds shown per step.
+# Success: two "[diffu-grpo] step k/2 reward ..." lines. The full 200-step run takes about 200 × the seconds shown per step.
 rm -rf saves/grpo/check_mdlm
 sbatch --job-name=rl-mdlm scripts/person_b/rl_gpu.sbatch scripts/pretrain/run_diffu_grpo.sh op11-14 1B
 ```
