@@ -4,8 +4,10 @@ Matches the AR GRPO run (scripts/person_b/configs/op*.yaml with SIZE=small) wher
 share a setting: same training prompts (data/composition/heldout/op*-50k.jsonl), 6 samples per prompt,
 64 prompts per step, 200 steps, one update per step, lr 1e-6 (AdamW, weight decay 0.01), KL to the
 starting model with coefficient 0.001 (k3 / "low_var_kl" estimator), clip 0.2, sampling temperature 1.0,
-max 1024 generated tokens, prompts over 1024 tokens skipped, reward 1 if the final answer is right else 0,
-advantages normalized within each group of 6 (GRPO), token-mean loss.
+max 1024 generated tokens, prompts over 1024 tokens skipped, advantages normalized within each group of 6
+(GRPO), token-mean loss, and the SAME reward: verl's compute_score (verl/dataset.py), i.e. 1 only if the
+answer inside <answer>...</answer> (or after "Answer:") equals the gold answer, judged on the completion
+decoded with special tokens kept. (Evaluation scoring, eval/common.py, is a separate and shared rule.)
 
 What is specific to diffusion (d1's recipe):
   - Rollouts use the MDLM sampler (pretrain/mdlm_sample.py), --steps-per-block 16 (2 tokens per step).
@@ -34,9 +36,38 @@ import torch.nn.functional as F
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "eval"))
-from common import gold_answer, make_prompt, pred_answer  # noqa: E402
+import re  # noqa: E402
+
+from common import make_prompt  # noqa: E402
 from pretrain.mdlm_sample import PAD_ID, generate  # noqa: E402
 from pretrain.model import MASK_TOKEN, load_pretrained, save_pretrained  # noqa: E402
+
+
+def verl_extract_answer(text):
+    """Verbatim copy of extract_answer_flexible in verl/dataset.py (the AR GRPO reward). Copied rather than
+    imported because importing verl pulls in its training stack; pretrain/selftest.py checks the copy
+    against verl's original whenever verl is importable (e.g. in the cluster check job)."""
+    m = re.search(r"<answer>(.*?)</answer>", text, flags=re.DOTALL | re.IGNORECASE)
+    if m:
+        return m.group(1).strip()
+    pos = text.lower().rfind("<answer>")
+    if pos != -1:
+        tail = text[pos + len("<answer>"):]
+        m2 = re.search(r"(.*?)(<|\n|$)", tail, flags=re.DOTALL)
+        if m2:
+            return m2.group(1).strip()
+    m3 = re.search(r"Answer:\s*(.*)", text, flags=re.IGNORECASE)
+    if m3:
+        answer_segment = m3.group(1).strip()
+        answer_segment = re.split(r"(?:\n|<)", answer_segment, maxsplit=1)[0].strip()
+        return answer_segment
+    return ""
+
+
+def verl_gold(example):
+    """Gold answer exactly as verl's compose_prompt derives it from the solution text."""
+    answer = verl_extract_answer((example.get("solution") or "").strip()).rstrip(".")
+    return answer or (example.get("answer") or "").strip().rstrip(".")
 
 
 def load_prompts(files, tok, max_prompt_len, seed):
@@ -49,12 +80,13 @@ def load_prompts(files, tok, max_prompt_len, seed):
     for e in rows:
         ids = tok(make_prompt(e), add_special_tokens=False)["input_ids"]
         if len(ids) <= max_prompt_len:
-            out.append((ids, gold_answer(e["solution"]), e["op"]))
+            out.append((ids, verl_gold(e), e["op"]))
     return out
 
 
 def answer_reward(completion_text, gold):
-    return float(pred_answer("<solution>" + completion_text) == gold)
+    """verl's compute_score: the completion's extracted answer must equal the gold answer (ignoring a trailing dot)."""
+    return float(verl_extract_answer(completion_text).strip().rstrip(".") == gold.strip().rstrip("."))
 
 
 def completion_logprobs(model, prompts, comps, mask_id, prompt_mask_prob, gen):

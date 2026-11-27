@@ -9,6 +9,8 @@
 4. Left padding + position ids do not change MDLM outputs (the sampler batches prompts this way).
 5. The MDLM sampler reproduces an oracle model's output exactly, for several steps-per-block settings,
    with problems finishing in different blocks.
+7. diffu-GRPO's reward is the AR GRPO reward: same answer extraction as verl (checked against verl's own
+   function, read from verl/dataset.py) and no credit for numbers outside the <answer> tag.
 6. The recorded decoding order is right: an oracle most confident about EARLIER positions commits left to
    right; one most confident about LATER positions commits right to left inside each block.
 """
@@ -110,8 +112,31 @@ def sampler_checks():
     check(all(len(o) == 64 for o in out), "MDLM sampler stops at gen_length without </answer>")
 
 
+def reward_checks():
+    from pretrain.diffu_grpo import answer_reward, verl_extract_answer, verl_gold
+
+    cases = [" The total is 7. <answer> 7 </answer>", " lots of numbers 3 4 5 <answer> 5 </answer>",
+             " no tag, last number is 7", " <answer> 7", " Answer: 7.", " <answer> 7. </answer>", "", " <answer></answer>"]
+    expected = [1.0, 0.0, 0.0, 1.0, 1.0, 1.0, 0.0, 0.0]
+    got = [answer_reward(c, "7") for c in cases]
+    check(got == expected, "diffu-GRPO reward = AR GRPO rule (only the tagged answer counts)", f"{got}")
+    check(verl_gold({"solution": "Define A = 3. ... Answer: 7."}) == "7", "diffu-GRPO gold answer = verl's")
+    # verl's own function, taken straight from verl/dataset.py (importing verl would need its training stack)
+    import ast
+    import re
+    src = (Path(__file__).resolve().parent.parent / "verl" / "dataset.py").read_text()
+    fn = next(n for n in ast.parse(src).body if isinstance(n, ast.FunctionDef) and n.name == "extract_answer_flexible")
+    scope = {"re": re}
+    exec(compile(ast.Module(body=[fn], type_ignores=[]), "verl/dataset.py", "exec"), scope)
+    extract_answer_flexible = scope["extract_answer_flexible"]
+    same = all(verl_extract_answer(c) == extract_answer_flexible(c) for c in cases + [
+        "x <answer>12\nmore", "ANSWER: 4 <x>", "<answer> -3.5 </answer> tail", "Answer:\n9", "a <ANSWER> 2 </ANSWER>"])
+    check(same, "diffu-GRPO answer extraction == verl's original")
+
+
 if __name__ == "__main__":
     model_checks()
     sampler_checks()
+    reward_checks()
     print("\nAll checks passed." if failures == 0 else f"\n{failures} check(s) failed.")
     sys.exit(1 if failures else 0)
