@@ -169,6 +169,9 @@ def main():
             loss_sum += loss.item()
             tokens += n
         gnorm = torch.nn.utils.clip_grad_norm_(model.parameters(), args.grad_clip).item()
+        if not math.isfinite(loss_sum) or not math.isfinite(gnorm):  # fail fast instead of training on NaNs
+            sys.exit(f"[train] non-finite loss ({loss_sum}) or grad norm ({gnorm}) at step {step + 1}; stopping. "
+                     f"The last checkpoint ({ckpt}) is untouched; try a lower --lr or --micro-batch.")
         opt.step()
         opt.zero_grad(set_to_none=True)
         step += 1
@@ -177,9 +180,11 @@ def main():
         if step % 10 == 0 or step == total_steps or step == 1:
             dt = time.time() - t_last
             rec = {"step": step, "loss": loss_sum / max(tokens, 1), "lr": lr, "grad_norm": gnorm,
-                   "tokens_per_s": tok_since / dt, "eta_h": (total_steps - step) * dt / steps_since / 3600}
+                   "tokens_per_s": tok_since / dt, "eta_h": (total_steps - step) * dt / steps_since / 3600,
+                   "peak_mem_gb": torch.cuda.max_memory_allocated() / 2**30 if device == "cuda" else 0.0}
+            mem = f" mem {rec['peak_mem_gb']:.1f}GB" if device == "cuda" else ""
             print(f"[train] step {step}/{total_steps} loss {rec['loss']:.4f} lr {lr:.2e} gnorm {gnorm:.2f} "
-                  f"{rec['tokens_per_s']:,.0f} tok/s ETA {rec['eta_h']:.1f}h", flush=True)
+                  f"{rec['tokens_per_s']:,.0f} tok/s{mem} ETA {rec['eta_h']:.1f}h", flush=True)
             log.write(json.dumps(rec) + "\n")
             log.flush()
             t_last, tok_since, steps_since = time.time(), 0, 0

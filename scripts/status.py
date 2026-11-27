@@ -17,7 +17,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SB = "scripts/person_b/rl_gpu.sbatch"
-PT = "1B"  # pretraining budget used throughout RUN_ALL.md
+PT = os.environ.get("PT_BUDGET", "1B")     # pretraining budget used throughout RUN_ALL.md
+MID = os.environ.get("MID_BUDGET", "250M")  # mid-training budget (scripts/rehearsal.py uses tiny ones)
 RANGES = ["op7-10", "op9-12", "op11-14", "op17-20"]
 RELEASED = ["ar-100m_base", "ar-100m_rl-op7-10", "ar-100m_rl-op9-12", "ar-100m_rl-op11-14", "ar-100m_rl-op17-20"]
 
@@ -100,16 +101,20 @@ JOBS = [
       for ts in ("first100", "random")],
     # ---------------------------------------------------------------- part C: post-training
     J("C1:download", "C", "login", "Download mid-training data", ["data/pretrain_raw/op14.jsonl"], ["1"],
-      cmd="source .venv-rl/bin/activate && python pretrain/prepare_data.py download --mix mid11-14 --budget 250M && deactivate"),
-    J("C1:build", "C", "cpu", "Build mid-training data", ["data/pretrain/composition_mid11-14_250M/meta.json"], ["C1:download"],
-      job="mid-data", cmd="sbatch --job-name=mid-data scripts/pretrain/cpu.sbatch python pretrain/prepare_data.py build --mix mid11-14 --budget 250M"),
+      cmd=f"source .venv-rl/bin/activate && python pretrain/prepare_data.py download --mix mid11-14 --budget {MID} && deactivate"),
+    J("C1:build", "C", "cpu", "Build mid-training data", [f"data/pretrain/composition_mid11-14_{MID}/meta.json"], ["C1:download"],
+      job="mid-data", cmd=f"sbatch --job-name=mid-data scripts/pretrain/cpu.sbatch python pretrain/prepare_data.py build --mix mid11-14 --budget {MID}"),
     *[J(f"C2:{s}", "C", "gpu", f"Mid-train {s.upper()} on op 11-14", [f"saves/pretrain/{s}-100m-pt{PT}-mid11-14/final/config.json"],
-        [f"B4:{s}", "C1:build"], job=f"mid-{s}", cmd=f"sbatch --job-name=mid-{s} {SB} scripts/pretrain/run_midtrain.sh {s} {PT} 250M")
+        [f"B4:{s}", "C1:build"], job=f"mid-{s}", cmd=f"sbatch --job-name=mid-{s} {SB} scripts/pretrain/run_midtrain.sh {s} {PT} {MID}")
       for s in ("ar", "mdlm")],
-    J("C3:paper", "C", "gpu", "GRPO on matched AR, paper size", [grpo_final(f"ar-100m-pt{PT}_grpo-op11-14")], ["B4:ar", "2"],
+    J("C3:check", "C", "gpu", "verl check on our own AR checkpoint (2 GRPO steps)", deps=["B4:ar", "2"], job="rl-ptar-check",
+      log_ok="[merge] done", cmd=f"sbatch --job-name=rl-ptar-check --time=01:00:00 --export=ALL,MODEL_PATH=saves/pretrain/ar-100m-pt{PT}/final,"
+                                 f"RUN_NAME=check_ptar,SIZE=small {SB} scripts/person_b/run_rl.sh op11-14 trainer.total_training_steps=2 "
+                                 f"trainer.val_before_train=False trainer.test_freq=-1"),
+    J("C3:paper", "C", "gpu", "GRPO on matched AR, paper size", [grpo_final(f"ar-100m-pt{PT}_grpo-op11-14")], ["C3:check"],
       job="rl-ptar", cmd=f"sbatch --job-name=rl-ptar --export=ALL,MODEL_PATH=saves/pretrain/ar-100m-pt{PT}/final,"
                          f"RUN_NAME=ar-100m-pt{PT}_grpo-op11-14 {SB} scripts/person_b/run_rl.sh op11-14"),
-    J("C3:small", "C", "gpu", "GRPO on matched AR, small size", [grpo_final(f"ar-100m-pt{PT}_grpo-small-op11-14")], ["B4:ar", "2"],
+    J("C3:small", "C", "gpu", "GRPO on matched AR, small size", [grpo_final(f"ar-100m-pt{PT}_grpo-small-op11-14")], ["C3:check"],
       job="rl-ptar-small", cmd=f"sbatch --job-name=rl-ptar-small --export=ALL,MODEL_PATH=saves/pretrain/ar-100m-pt{PT}/final,"
                                f"RUN_NAME=ar-100m-pt{PT}_grpo-small-op11-14,SIZE=small {SB} scripts/person_b/run_rl.sh op11-14"),
     J("C4:check", "C", "gpu", "diffu-GRPO check (2 steps)", deps=["B4:mdlm", "2"], job="rl-mdlm-check",
@@ -146,17 +151,17 @@ JOBS = [
 
 # ---------------------------------------------------------------- part E (optional): extrapolation sweep
 _E = [J("E1:download", "E", "login", "Download op 9-12 mid-training data", ["data/pretrain_raw/op12.jsonl"], ["1"],
-        cmd="source .venv-rl/bin/activate && python pretrain/prepare_data.py download --mix mid9-12 --budget 250M && deactivate"),
-      J("E1:build", "E", "cpu", "Build op 9-12 mid-training data", ["data/pretrain/composition_mid9-12_250M/meta.json"],
+        cmd=f"source .venv-rl/bin/activate && python pretrain/prepare_data.py download --mix mid9-12 --budget {MID} && deactivate"),
+      J("E1:build", "E", "cpu", "Build op 9-12 mid-training data", [f"data/pretrain/composition_mid9-12_{MID}/meta.json"],
         ["E1:download"], job="mid912-data",
-        cmd="sbatch --job-name=mid912-data scripts/pretrain/cpu.sbatch python pretrain/prepare_data.py build --mix mid9-12 --budget 250M")]
+        cmd=f"sbatch --job-name=mid912-data scripts/pretrain/cpu.sbatch python pretrain/prepare_data.py build --mix mid9-12 --budget {MID}")]
 for s in ("ar", "mdlm"):
     _E.append(J(f"E2:{s}", "E", "gpu", f"Mid-train {s.upper()} on op 9-12", [f"saves/pretrain/{s}-100m-pt{PT}-mid9-12/final/config.json"],
                 [f"B4:{s}", "E1:build"], job=f"mid912-{s}",
-                cmd=f"sbatch --job-name=mid912-{s} {SB} scripts/pretrain/run_midtrain.sh {s} {PT} 250M mid9-12"))
+                cmd=f"sbatch --job-name=mid912-{s} {SB} scripts/pretrain/run_midtrain.sh {s} {PT} {MID} mid9-12"))
 for r in [x for x in RANGES if x != "op11-14"]:
     _E.append(J(f"E3:ar-{r}", "E", "gpu", f"GRPO (small) on matched AR, {r}", [grpo_final(f"ar-100m-pt{PT}_grpo-small-{r}")],
-                ["B4:ar", "2"], job=f"rl-ptar-small-{r}",
+                ["C3:check"], job=f"rl-ptar-small-{r}",
                 cmd=f"sbatch --job-name=rl-ptar-small-{r} --export=ALL,MODEL_PATH=saves/pretrain/ar-100m-pt{PT}/final,"
                     f"RUN_NAME=ar-100m-pt{PT}_grpo-small-{r},SIZE=small {SB} scripts/person_b/run_rl.sh {r}"))
     _E.append(J(f"E3:mdlm-{r}", "E", "gpu", f"diffu-GRPO (small) on matched MDLM, {r}", [grpo_final(f"mdlm-100m-pt{PT}_grpo-small-{r}")],

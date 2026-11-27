@@ -11,6 +11,9 @@ Everything runs from the repo root on the cluster. There are two environments:
 and prints what is done, running, ready to submit (with the exact command) and still waiting.
 `--ready` lists only the commands that can be submitted now.
 
+**Changed any code?** Before pushing, run `python scripts/rehearsal.py` on a laptop (~10 min, CPU): it runs parts
+B → C → D end to end with tiny models through these same scripts and checks every hand-off between steps.
+
 Compute nodes are offline, so steps 1–2 run on the **login node** and download everything first.
 The repo plus downloads and checkpoints need about **60 GB**, so keep it on project or scratch storage, not in home.
 
@@ -162,8 +165,9 @@ sbatch --job-name=pt-data scripts/pretrain/cpu.sbatch python pretrain/prepare_da
 ```bash
 sbatch --job-name=pt-check --time=01:00:00 scripts/person_b/rl_gpu.sbatch scripts/pretrain/check.sh 1B
 ```
-✅ `All checks passed.`, both styles reach step 20 without running out of memory, and the `ETA` on the
-step-20 lines is each full run's projected time. If a run would exceed 24 h, it just resumes when resubmitted.
+✅ `All checks passed.`, both styles reach step 20 without running out of memory (`mem` on each line is the peak
+GPU memory), and the `ETA` on the step-20 lines is each full run's projected time. The last part times MDLM sampling
+and prints worst-case run times for the MDLM eval, RL and decoding-order jobs against their time limits. If a run would exceed 24 h, it just resumes when resubmitted.
 ❌ Out of memory: add `--micro-batch 8` to the B4 commands (results are unchanged; it only splits the batch).
 
 **B4. Full runs (1 GPU each, can be queued together).**
@@ -217,6 +221,13 @@ sbatch --job-name=mid-mdlm scripts/person_b/rl_gpu.sbatch scripts/pretrain/run_m
 ```
 
 **C3. GRPO on the matched AR, both sizes** (same pipeline as step 5, started from our model).
+First a 2-step check that verl and vLLM load **our** checkpoint (the released one is already proven by step 3):
+```bash
+sbatch --job-name=rl-ptar-check --time=01:00:00 --export=ALL,MODEL_PATH=saves/pretrain/ar-100m-pt1B/final,RUN_NAME=check_ptar,SIZE=small \
+  scripts/person_b/rl_gpu.sbatch scripts/person_b/run_rl.sh op11-14 trainer.total_training_steps=2 trainer.val_before_train=False trainer.test_freq=-1
+# ✅ ends with "[merge] done". Then: rm -rf saves/grpo/check_ptar
+```
+Then the two real runs:
 ```bash
 sbatch --job-name=rl-ptar --export=ALL,MODEL_PATH=saves/pretrain/ar-100m-pt1B/final,RUN_NAME=ar-100m-pt1B_grpo-op11-14 \
   scripts/person_b/rl_gpu.sbatch scripts/person_b/run_rl.sh op11-14
@@ -340,7 +351,7 @@ This rewrites `results/paper/` (original test set) and `results/paper_random/` (
 | B5 | eval-pt-* (4 jobs), passk-pt-* (optional) | 1 each | 3–24 h | B4 |
 | C1 | mid-data (CPU only) | 0 | 3 h | login-node download |
 | C2 | mid-ar, mid-mdlm | 1 each | 24 h (resubmit to resume) | B4, C1 |
-| C3 | rl-ptar (paper size), rl-ptar-small | 1 each | 24 h (resubmit to resume) | B4, step 2 |
+| C3 | rl-ptar-check, then rl-ptar (paper size), rl-ptar-small | 1 each | 1 h / 24 h (resubmit to resume) | B4, step 2 |
 | C4 | rl-mdlm-check, then rl-mdlm | 1 | 1 h / 24 h (resubmit to resume) | B4, step 2 |
 | C5 | eval-post-* (4 jobs) | 1 each | 3–12 h | C2–C4 |
 | D1 | order-* (3 jobs) | 1 each | 12 h | B4, C2, C4 |

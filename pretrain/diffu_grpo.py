@@ -198,6 +198,8 @@ def main(argv=None, reward_fn=answer_reward):
                 stats["kl"] += (kl * valid).sum().item() / total_tokens / args.inner_iters
                 stats["clipped"] += (((ratio - 1).abs() > args.clip) & valid).sum().item() / total_tokens / args.inner_iters
             gnorm = torch.nn.utils.clip_grad_norm_(policy.parameters(), args.grad_clip).item()
+            if not (gnorm == gnorm and abs(gnorm) != float("inf")):  # NaN/inf: stop before it spreads
+                sys.exit(f"[diffu-grpo] non-finite grad norm at step {step + 1}; stopping (last checkpoint untouched)")
             opt.step()
             opt.zero_grad(set_to_none=True)
         step += 1
@@ -206,9 +208,11 @@ def main(argv=None, reward_fn=answer_reward):
         rec = {"step": step, "reward": rewards.mean().item(), "solved_any_frac": (grouped.max(1).values > 0).float().mean().item(),
                "completion_len": total_tokens / len(comps), "grad_norm": gnorm, **stats,
                "reward_by_op": {str(o): sum(r for r, oo in zip(rewards.tolist(), ops) if oo == o) / ops.count(o) for o in sorted(set(ops))},
-               "time_gen_s": t_gen, "time_step_s": time.time() - t0}
+               "time_gen_s": t_gen, "time_step_s": time.time() - t0,
+               "peak_mem_gb": torch.cuda.max_memory_allocated() / 2**30 if device == "cuda" else 0.0}
         print(f"[diffu-grpo] step {step}/{args.steps} reward {rec['reward']:.3f} len {rec['completion_len']:.0f} "
-              f"kl {rec['kl']:.4f} gnorm {gnorm:.2f} ({rec['time_step_s']:.0f}s, ETA {(args.steps - step) * rec['time_step_s'] / 3600:.1f}h)",
+              f"kl {rec['kl']:.4f} gnorm {gnorm:.2f} mem {rec['peak_mem_gb']:.1f}GB "
+              f"(rollouts {t_gen:.0f}s of {rec['time_step_s']:.0f}s, ETA {(args.steps - step) * rec['time_step_s'] / 3600:.1f}h)",
               flush=True)
         log.write(json.dumps(rec) + "\n")
         log.flush()

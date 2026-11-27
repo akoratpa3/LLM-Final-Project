@@ -15,4 +15,6 @@ for STYLE in ar mdlm; do
     --stop-after 20 --save-every 1000000 "${@:2}"
   rm -rf "${OUT}"
 done
+echo "== MDLM sampling speed (worst-case run times for the MDLM eval / RL jobs)"
+python pretrain/bench_sampling.py ${BENCH_ARGS:-}   # BENCH_ARGS only used by scripts/rehearsal.py
 echo "== Pretraining check passed. The ETA on the step-20 lines is the projected time for each full run."

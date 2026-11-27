@@ -5,6 +5,7 @@
 """
 import gc
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -23,13 +24,17 @@ if __name__ == "__main__":
         print(f"\n===== {name} =====", flush=True)
         tok = AutoTokenizer.from_pretrained(path)
         # float32: bfloat16 lowered accuracy in early tests.
-        model = AutoModelForCausalLM.from_pretrained(path, torch_dtype=torch.float32).cuda().eval()
-        summary[name] = score(test_set, generate_ar(model, tok, test_set, name))
+        device = "cuda" if torch.cuda.is_available() else "cpu"  # CPU only for local rehearsals
+        model = AutoModelForCausalLM.from_pretrained(path, torch_dtype=torch.float32).to(device).eval()
+        # MAX_NEW_TOKENS only shortens local rehearsals; the default matches the evaluations so far
+        summary[name] = score(test_set, generate_ar(model, tok, test_set, name,
+                                                    max_new_tokens=int(os.environ.get("MAX_NEW_TOKENS", 1536))))
         for band, s in summary[name].items():
             print(f"{band}: {s['correct']}/{s['total']} = {s['accuracy']:.0%}")
         del model
         gc.collect()
-        torch.cuda.empty_cache()
+        if torch.cuda.is_available():
+            torch.cuda.empty_cache()
     tag = "_".join(s.partition("=")[0] for s in sys.argv[1:]) or "all"
     with open(GEN_DIR / f"summary_{tag}.json", "w") as f:
         json.dump(summary, f, indent=2)
