@@ -1,0 +1,99 @@
+# GRPO config for RL on op7-10, copied from
+#   scripts/composition/op-difficulty-10B/rl-200steps/op7-10_uniform.yaml
+# Same hyperparameters as the paper. Changes: base checkpoint path, console-only logging,
+# 1 GPU, our own checkpoint folder, and (op17-20 only) a fixed full-width-colon typo.
+# Run from the repo root (paths are relative to it).
+hydra:
+  searchpath:
+    - file://verl/trainer/config
+
+defaults:
+  - ppo_trainer
+  - _self_
+
+algorithm:
+  adv_estimator: grpo
+  use_kl_in_reward: false
+
+data:
+  train_files:
+    - data/composition/heldout/op7-50k.jsonl
+    - data/composition/heldout/op8-50k.jsonl
+    - data/composition/heldout/op9-50k.jsonl
+    - data/composition/heldout/op10-50k.jsonl
+  val_files:
+    - data/composition/val/op2-200.jsonl
+    - data/composition/val/op3-200.jsonl
+    - data/composition/val/op4-200.jsonl
+    - data/composition/val/op5-200.jsonl
+    - data/composition/val/op6-200.jsonl
+    - data/composition/val/op7-200.jsonl
+    - data/composition/val/op8-200.jsonl
+    - data/composition/val/op9-200.jsonl
+    - data/composition/val/op10-200.jsonl
+    - data/composition/val/op11-200.jsonl
+    - data/composition/val/op12-200.jsonl
+    - data/composition/val/op13-200.jsonl
+    - data/composition/val/op14-200.jsonl
+    - data/composition/val/op15-200.jsonl
+    - data/composition/val/op16-200.jsonl
+    - data/composition/val/op17-200.jsonl
+    - data/composition/val/op18-200.jsonl
+    - data/composition/val/op19-200.jsonl
+    - data/composition/val/op20-200.jsonl
+  tokenizer:
+  train_batch_size: 1024
+  max_prompt_length: 1024
+  max_response_length: 1024
+  id_max_op: 10
+  filter_overlong_prompts: true
+  truncation: error
+  custom_cls:
+    path: verl/dataset.py
+    name: CustomRLHFDataset
+
+custom_reward_function:
+  path: verl/dataset.py
+  name: compute_score
+
+actor_rollout_ref:
+  model:
+    path: ckpt/id2-10_0.2easy_0.3medium_0.5hard/base
+    enable_gradient_checkpointing: true
+    use_remove_padding: true
+  actor:
+    optim:
+      lr: 1e-6
+    ppo_mini_batch_size: 256
+    ppo_micro_batch_size_per_gpu: 16
+    use_kl_loss: true
+    kl_loss_coef: 0.001
+    kl_loss_type: low_var_kl
+    entropy_coeff: 0.0
+    fsdp_config:
+      param_offload: false
+      optimizer_offload: false
+  rollout:
+    name: vllm
+    gpu_memory_utilization: 0.6
+    n: 6
+    tensor_model_parallel_size: 1
+    log_prob_micro_batch_size_per_gpu: 16
+  ref:
+    log_prob_micro_batch_size_per_gpu: 16
+    fsdp_config:
+      param_offload: true
+
+trainer:
+  critic_warmup: 0
+  logger:
+    - console
+  project_name: team-ar-grpo
+  experiment_name: ar-100m_grpo-op7-10
+  default_local_dir: saves/grpo/ar-100m_grpo-op7-10
+  n_gpus_per_node: 1
+  nnodes: 1
+  save_freq: 20
+  test_freq: 20
+  log_val_generations: 100
+  total_epochs: 1

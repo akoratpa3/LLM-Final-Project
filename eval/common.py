@@ -1,5 +1,6 @@
 """Shared configuration, prompt construction, generation, and scoring."""
 import json
+import os
 import re
 import sys
 from pathlib import Path
@@ -11,8 +12,16 @@ sys.path.insert(0, str(ROOT))
 from utils.text_preprocess import _split_solution, compose_text  # noqa: E402
 
 CKPT_DIR = ROOT / "ckpt"
-GEN_DIR = ROOT / "results" / "generations"
-TEST_SET_PATH = ROOT / "test_set_final.jsonl"
+# Two test sets, chosen with the TEST_SET environment variable (default: the original one):
+#   TEST_SET=first100  test_set_final.jsonl   first 100 problems per op   -> results/generations/
+#   TEST_SET=random    test_set_random.jsonl  random 100 per op (seed 0)  -> results/generations_random/
+# See eval/build_random_test_set.py for why the second one exists. Results never mix between them.
+TEST_SETS = {"first100": "test_set_final.jsonl", "random": "test_set_random.jsonl"}
+TEST_SET_NAME = os.environ.get("TEST_SET", "first100")
+if TEST_SET_NAME not in TEST_SETS:
+    raise SystemExit(f"TEST_SET must be one of {sorted(TEST_SETS)}, got {TEST_SET_NAME!r}")
+TEST_SET_PATH = ROOT / TEST_SETS[TEST_SET_NAME]
+GEN_DIR = ROOT / "results" / ("generations" if TEST_SET_NAME == "first100" else f"generations_{TEST_SET_NAME}")
 
 PRETRAIN_REPO = "Interplay-LM-Reasoning/extrapolation_rl"
 PRETRAIN = "id2-10_0.2easy_0.3medium_0.5hard"
@@ -80,7 +89,8 @@ def load_model(path):
         from transformers import AutoModelForCausalLM as model_class
         decode = decode_ar
     model = model_class.from_pretrained(path, torch_dtype=torch.float32)
-    return model.cuda().eval(), decode
+    device = "cuda" if torch.cuda.is_available() else "cpu"  # CPU only for local rehearsals.
+    return model.to(device).eval(), decode
 
 
 def decode_ar(model, tok, enc, max_new_tokens=1536, temperature=0.0):

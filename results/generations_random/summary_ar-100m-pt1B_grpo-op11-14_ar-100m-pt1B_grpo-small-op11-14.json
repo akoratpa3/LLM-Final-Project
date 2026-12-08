@@ -1,0 +1,36 @@
+{
+  "ar-100m-pt1B_grpo-op11-14": {
+    "ID (2-10)": {
+      "correct": 267,
+      "total": 900,
+      "accuracy": 0.2966666666666667
+    },
+    "edge (11-14)": {
+      "correct": 102,
+      "total": 400,
+      "accuracy": 0.255
+    },
+    "hard (15-20)": {
+      "correct": 87,
+      "total": 600,
+      "accuracy": 0.145
+    }
+  },
+  "ar-100m-pt1B_grpo-small-op11-14": {
+    "ID (2-10)": {
+      "correct": 276,
+      "total": 900,
+      "accuracy": 0.30666666666666664
+    },
+    "edge (11-14)": {
+      "correct": 95,
+      "total": 400,
+      "accuracy": 0.2375
+    },
+    "hard (15-20)": {
+      "correct": 86,
+      "total": 600,
+      "accuracy": 0.14333333333333334
+    }
+  }
+}

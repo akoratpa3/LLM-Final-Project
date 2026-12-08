@@ -8,7 +8,9 @@ locally trained model. A verl run directory is resolved to the merged model of i
 """
 import gc
 import json
+import os
 import sys
+from functools import partial
 from pathlib import Path
 
 import torch
@@ -27,6 +29,8 @@ if __name__ == "__main__":
         print(f"\n===== {name} =====", flush=True)
         tok = AutoTokenizer.from_pretrained(path)
         model, decode = load_model(path)
+        if os.environ.get("MAX_NEW_TOKENS"):  # Shortens local rehearsals.
+            decode = partial(decode, max_new_tokens=int(os.environ["MAX_NEW_TOKENS"]))
         summary[name] = score(test_set, generate(model, decode, tok, test_set, name))
         for band, s in summary[name].items():
             print(f"{band}: {s['correct']}/{s['total']} = {s['accuracy']:.0%}")

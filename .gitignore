@@ -1,9 +1,22 @@
-.venv/
-ckpt/
-results/
-logs/
-temp/
-.venv-rl/
-saves
-wandb/
+# Environments
+.venv
+.venv-rl
+__pycache__/
+*.egg-info/
+.DS_Store
+
+# Large downloads and training outputs (rebuilt by hpc/setup.sh and scripts/person_b/prepare_data.py)
+ckpt
 data/composition
+data/pretrain/
+data/pretrain_raw/
+saves
+temp/
+logs/
+
+# Smoke-test outputs
+results/smoke_test/
+
+# pass@k sample files are ~200 MB per model; keep them on the cluster, commit only *_summary.json
+results/passk*/*.jsonl
+wandb/

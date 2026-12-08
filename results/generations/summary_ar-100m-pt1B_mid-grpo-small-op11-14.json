@@ -1,0 +1,19 @@
+{
+  "ar-100m-pt1B_mid-grpo-small-op11-14": {
+    "ID (2-10)": {
+      "correct": 312,
+      "total": 900,
+      "accuracy": 0.3466666666666667
+    },
+    "edge (11-14)": {
+      "correct": 45,
+      "total": 400,
+      "accuracy": 0.1125
+    },
+    "hard (15-20)": {
+      "correct": 74,
+      "total": 600,
+      "accuracy": 0.12333333333333334
+    }
+  }
+}

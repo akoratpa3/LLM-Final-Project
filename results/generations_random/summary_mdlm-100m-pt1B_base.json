@@ -1,0 +1,19 @@
+{
+  "mdlm-100m-pt1B_base": {
+    "ID (2-10)": {
+      "correct": 134,
+      "total": 900,
+      "accuracy": 0.14888888888888888
+    },
+    "edge (11-14)": {
+      "correct": 23,
+      "total": 400,
+      "accuracy": 0.0575
+    },
+    "hard (15-20)": {
+      "correct": 40,
+      "total": 600,
+      "accuracy": 0.06666666666666667
+    }
+  }
+}

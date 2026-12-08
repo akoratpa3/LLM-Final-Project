@@ -1,0 +1,70 @@
+{
+  "ar-100m_grpo-op7-10": {
+    "ID (2-10)": {
+      "correct": 882,
+      "total": 900,
+      "accuracy": 0.98
+    },
+    "edge (11-14)": {
+      "correct": 107,
+      "total": 400,
+      "accuracy": 0.2675
+    },
+    "hard (15-20)": {
+      "correct": 75,
+      "total": 600,
+      "accuracy": 0.125
+    }
+  },
+  "ar-100m_grpo-op9-12": {
+    "ID (2-10)": {
+      "correct": 881,
+      "total": 900,
+      "accuracy": 0.9788888888888889
+    },
+    "edge (11-14)": {
+      "correct": 222,
+      "total": 400,
+      "accuracy": 0.555
+    },
+    "hard (15-20)": {
+      "correct": 70,
+      "total": 600,
+      "accuracy": 0.11666666666666667
+    }
+  },
+  "ar-100m_grpo-op11-14": {
+    "ID (2-10)": {
+      "correct": 877,
+      "total": 900,
+      "accuracy": 0.9744444444444444
+    },
+    "edge (11-14)": {
+      "correct": 307,
+      "total": 400,
+      "accuracy": 0.7675
+    },
+    "hard (15-20)": {
+      "correct": 141,
+      "total": 600,
+      "accuracy": 0.235
+    }
+  },
+  "ar-100m_grpo-op17-20": {
+    "ID (2-10)": {
+      "correct": 720,
+      "total": 900,
+      "accuracy": 0.8
+    },
+    "edge (11-14)": {
+      "correct": 114,
+      "total": 400,
+      "accuracy": 0.285
+    },
+    "hard (15-20)": {
+      "correct": 79,
+      "total": 600,
+      "accuracy": 0.13166666666666665
+    }
+  }
+}
