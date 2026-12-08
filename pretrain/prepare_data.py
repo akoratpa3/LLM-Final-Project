@@ -127,7 +127,7 @@ def build(args):
         for op, share in MIXES[args.mix].items():
             target, have, n_docs, too_long = int(budget * share), 0, 0, 0
             with open(raw / f"op{op}.jsonl") as f:
-                def chunks():
+                def chunks(f=f):  # bind this op's file; an abandoned feeder must not read the next op's
                     while True:
                         lines = [line for _, line in zip(range(2000), f)]
                         if not lines:

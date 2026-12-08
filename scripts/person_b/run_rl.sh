@@ -26,6 +26,8 @@ source "$(dirname "${BASH_SOURCE[0]}")/lib.sh"
 RANGE="${1:?usage: run_rl.sh <op7-10|op9-12|op11-14|op17-20> [--dry-run] [hydra overrides]}"; shift
 [ -f "scripts/person_b/configs/${RANGE}.yaml" ] || { echo "Unknown range ${RANGE}"; exit 1; }
 RUN_DIR="saves/grpo/${RUN_NAME:-ar-100m_grpo-${RANGE}}"
+# A resubmitted job whose run already finished and merged has nothing left to do.
+[ -e "${RUN_DIR}/final" ] && { echo "== ${RUN_DIR}/final exists; nothing to do."; exit 0; }
 EXTRA=()
 if [ -n "${MODEL_PATH:-}" ]; then
   [ -f "${MODEL_PATH}/config.json" ] || { echo "MODEL_PATH ${MODEL_PATH} has no config.json"; exit 1; }

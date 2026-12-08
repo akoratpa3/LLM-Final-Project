@@ -15,9 +15,11 @@ export PYTHONPATH="${REPO_ROOT}:${PYTHONPATH:-}"
 # Compute nodes have no internet: everything must already be downloaded by prepare_data.py.
 export HF_HUB_OFFLINE=1 HF_DATASETS_OFFLINE=1 TRANSFORMERS_OFFLINE=1
 export WANDB_MODE=disabled PYTHONUNBUFFERED=1 TOKENIZERS_PARALLELISM=false
-# Ray keeps sockets in its temp dir; long paths break them, so use the node-local scratch disk.
-export RAY_TMPDIR="${SLURM_TMPDIR:-/tmp}/ray_${SLURM_JOB_ID:-local}"
+# Ray socket paths must stay under 107 bytes, so the temp dir sits directly under /tmp.
+export RAY_TMPDIR="/tmp/ray_${SLURM_JOB_ID:-local}"
 mkdir -p "${RAY_TMPDIR}" logs
+# Raylet startup can exceed Ray's default wait on a busy shared filesystem.
+export RAY_raylet_start_wait_time_s=300
 NUM_CPUS="${SLURM_CPUS_PER_TASK:-8}"
 
 # Run GRPO with a config from scripts/person_b/configs/. Extra arguments are Hydra overrides.

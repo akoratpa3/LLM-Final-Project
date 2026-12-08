@@ -1,0 +1,19 @@
+{
+  "ar-100m-pt1B_mid-op11-14": {
+    "ID (2-10)": {
+      "correct": 306,
+      "total": 900,
+      "accuracy": 0.34
+    },
+    "edge (11-14)": {
+      "correct": 115,
+      "total": 400,
+      "accuracy": 0.2875
+    },
+    "hard (15-20)": {
+      "correct": 109,
+      "total": 600,
+      "accuracy": 0.18166666666666667
+    }
+  }
+}

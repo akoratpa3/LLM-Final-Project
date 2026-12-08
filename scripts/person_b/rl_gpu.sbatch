@@ -18,6 +18,7 @@
 set -euo pipefail
 cd "${SLURM_SUBMIT_DIR}"
 source .venv-rl/bin/activate
+unset ROCR_VISIBLE_DEVICES  # Slurm sets it, and verl rejects it alongside CUDA_VISIBLE_DEVICES.
 export PYTHONPATH="${SLURM_SUBMIT_DIR}:${PYTHONPATH:-}"
 export HF_HUB_OFFLINE=1 HF_DATASETS_OFFLINE=1 TRANSFORMERS_OFFLINE=1 PYTHONUNBUFFERED=1
 echo "== Node: $(hostname) | Job: ${SLURM_JOB_ID} | $(date)"

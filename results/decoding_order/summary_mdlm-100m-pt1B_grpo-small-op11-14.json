@@ -1,0 +1,19 @@
+{
+  "mdlm-100m-pt1B_grpo-small-op11-14": {
+    "ID (2-10)": {
+      "correct": 44,
+      "total": 180,
+      "accuracy": 0.24444444444444444
+    },
+    "edge (11-14)": {
+      "correct": 2,
+      "total": 80,
+      "accuracy": 0.025
+    },
+    "hard (15-20)": {
+      "correct": 7,
+      "total": 120,
+      "accuracy": 0.058333333333333334
+    }
+  }
+}

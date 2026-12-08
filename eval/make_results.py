@@ -54,7 +54,8 @@ PRETRAIN_GROUP = "Matched models: pretraining & mid-training (ours)"
 RL_GROUP = "Matched models: RL (ours)"
 # Training stage of a matched model (name suffix after "_"): line style + marker, so stage is never color-only.
 STAGES = {"base": ("Base", ":", "o"), "mid": ("Mid-train", "-", "s"),
-          "grpo": ("GRPO", "-", "^"), "grpo-small": ("GRPO (small)", "--", "v")}
+          "grpo": ("GRPO", "-", "^"), "grpo-small": ("GRPO (small)", "--", "v"),
+          "mid-grpo-small": ("Mid-train + GRPO (small)", "-.", "D")}
 INK, INK_MUTED, GRID = "#0b0b0b", "#52514e", "#e4e3df"
 # Legends sit on a translucent surface so labels stay legible over lines and band shading.
 LEGEND = dict(frameon=True, framealpha=0.9, facecolor="#fcfcfb", edgecolor="none", borderpad=0.4)
@@ -68,7 +69,7 @@ def describe(name):
     rl_range = m.group(1) if m else None
     family = name.split("_")[0]  # e.g. "ar-100m", "mdlm-100m-pt1B"
     pt = re.fullmatch(r"([a-z0-9]+)-(\d+m)-pt(\w+)", family)  # our matched runs: <arch>-<size>-pt<budget>_<stage>
-    stage = re.match(r"(base|mid|grpo-small|grpo)\b", name.split("_", 1)[1] if "_" in name else "")
+    stage = re.match(r"(base|mid-grpo-small|mid|grpo-small|grpo)\b", name.split("_", 1)[1] if "_" in name else "")
     if pt and stage:
         arch, size, budget = pt.groups()
         stage = stage.group(1)
