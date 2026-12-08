@@ -42,7 +42,7 @@ data:
   max_response_length: 1024
   id_max_op: 10
   filter_overlong_prompts: true
-  filter_overlong_prompts_workers： 36
+  filter_overlong_prompts_workers: 36
   truncation: error
   custom_cls:
     path: verl/dataset.py

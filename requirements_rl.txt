@@ -1,11 +1,7 @@
-# exact versions for the repo's RL pipeline (verl + vLLM + LLaMA-Factory).
-# Use a SEPARATE environment from your usual one (these are older on purpose).
+# Exact versions for the pretraining and RL pipeline (verl, vLLM, LLaMA-Factory). They live in an
+# environment separate from the evaluation one, because several are older on purpose.
 #
-# Python 3.12. Install in this order, from the repo root:
-#   uv venv --python 3.12 .venv-rl && source .venv-rl/bin/activate
-#   uv pip install torch==2.7.1 --index-url https://download.pytorch.org/whl/cu128
-#   uv pip install -r scripts/person_b/requirements_rl.txt
-#   uv pip install transformers==4.55.0        # re-pin last in case anything upgraded it
+# Installed by hpc/setup_rl.sh, which adds the CUDA-specific torch, flash-attn, and Mamba-2 wheels.
 #
 # Why these versions:
 #   torch 2.7.1 + cu128 : what vLLM 0.10.1.1 is built against (a CUDA 13.x driver runs cu128 builds fine)
@@ -15,4 +11,8 @@
 vllm==0.10.1.1
 transformers==4.55.0
 -e ./LLaMA-Factory
--e ./verl[vllm]
+# verl[vllm] caps vllm at 0.9.1, so its tensordict constraint is stated here and the extra is skipped.
+tensordict>=0.8.0,<=0.10.0,!=0.9.0
+-e ./verl
+# Newer pyarrow builds require numpy 2, while LLaMA-Factory requires numpy 1.
+pyarrow<20

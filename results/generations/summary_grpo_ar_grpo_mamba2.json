@@ -1,0 +1,36 @@
+{
+  "grpo_ar": {
+    "ID (2-10)": {
+      "correct": 853,
+      "total": 900,
+      "accuracy": 0.9477777777777778
+    },
+    "edge (11-14)": {
+      "correct": 235,
+      "total": 400,
+      "accuracy": 0.5875
+    },
+    "hard (15-20)": {
+      "correct": 75,
+      "total": 600,
+      "accuracy": 0.125
+    }
+  },
+  "grpo_mamba2": {
+    "ID (2-10)": {
+      "correct": 768,
+      "total": 900,
+      "accuracy": 0.8533333333333334
+    },
+    "edge (11-14)": {
+      "correct": 144,
+      "total": 400,
+      "accuracy": 0.36
+    },
+    "hard (15-20)": {
+      "correct": 60,
+      "total": 600,
+      "accuracy": 0.1
+    }
+  }
+}

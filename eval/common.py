@@ -1,6 +1,5 @@
 """Shared configuration, prompt construction, generation, and scoring."""
 import json
-import os
 import re
 import sys
 from pathlib import Path
@@ -54,9 +53,95 @@ def pred_answer(text):
     return numbers[-1] if numbers else None
 
 
-def generate_ar(model, tok, test_set, run_name, batch_size=32, max_new_tokens=1536):
-    """Greedy-decode every problem and write one JSON line per generation."""
-    device = next(model.parameters()).device
+LLADA_CODE_DIR = ROOT / "model_configs" / "llada_100M"
+
+
+def resolve_checkpoint(path):
+    """Map a verl run directory to the merged model of its latest step; keep other paths."""
+    tracker = Path(path) / "latest_checkpointed_iteration.txt"
+    if not tracker.exists():
+        return Path(path)
+    return Path(path) / f"global_step_{tracker.read_text().strip()}" / "actor" / "huggingface"
+
+
+def load_model(path):
+    """Load a checkpoint in float32 and return it with the matching decoder.
+
+    float32 is used because bfloat16 lowered AR accuracy in early tests. LLaDA checkpoints are
+    loaded with the model code in LLADA_CODE_DIR, since a checkpoint may not carry that code.
+    """
+    config = json.loads((Path(path) / "config.json").read_text())
+    if config.get("model_type") == "llada":
+        from transformers.dynamic_module_utils import get_class_from_dynamic_module
+        model_class = get_class_from_dynamic_module("modeling_llada.LLaDAModelLM",
+                                                    str(LLADA_CODE_DIR))
+        decode = decode_diffusion
+    else:
+        from transformers import AutoModelForCausalLM as model_class
+        decode = decode_ar
+    model = model_class.from_pretrained(path, torch_dtype=torch.float32)
+    return model.cuda().eval(), decode
+
+
+def decode_ar(model, tok, enc, max_new_tokens=1536, temperature=0.0):
+    """Left-to-right decoding up to the closing answer tag; greedy when temperature is 0."""
+    sampling = {"do_sample": True, "temperature": temperature, "top_k": 0, "top_p": 1.0}
+    out = model.generate(**enc, max_new_tokens=max_new_tokens, use_cache=True,
+                         pad_token_id=tok.pad_token_id, stop_strings=["</answer>"], tokenizer=tok,
+                         **(sampling if temperature > 0 else {"do_sample": False}))
+    return out[:, enc["input_ids"].shape[1]:]
+
+
+def decode_diffusion(model, tok, enc, max_new_tokens=768, block_length=32, temperature=0.0,
+                     tokens_per_step=1, return_order=False):
+    """Masked-diffusion decoding with LLaDA's low-confidence remasking.
+
+    The response starts fully masked and is filled block by block from left to right
+    (semi-autoregressive); within a block, each step unmasks the tokens_per_step most confident
+    predictions. Predictions are greedy when temperature is 0 and Gumbel-max samples otherwise.
+    Decoding stops once every response contains the closing answer tag, and positions left
+    undecoded are returned as padding. The default 768-token budget covers the longest gold
+    response in the test set (560 tokens); unlike AR decoding, every step attends over the whole
+    budget, so a larger one slows all steps. With return_order, the step at which each response
+    position was unmasked (-1 if never) is returned as well.
+    Adapted from https://github.com/ML-GSAI/LLaDA/blob/main/generate.py
+    """
+    assert max_new_tokens % block_length == 0 and block_length % tokens_per_step == 0
+    mask_id = model.config.mask_token_id
+    (stop_id,) = tok("</answer>", add_special_tokens=False)["input_ids"]
+    batch_size, prompt_length = enc["input_ids"].shape
+    response = torch.full((batch_size, max_new_tokens), mask_id, device=enc["input_ids"].device)
+    tokens = torch.cat([enc["input_ids"], response], dim=1)
+    attention_mask = torch.cat([enc["attention_mask"], torch.ones_like(response)], dim=1)
+    order = torch.full_like(tokens, -1)
+    step = 0
+    for block_end in range(prompt_length + block_length, tokens.shape[1] + 1, block_length):
+        block = slice(block_end - block_length, block_end)
+        for _ in range(block_length // tokens_per_step):
+            # Only the current block can be unmasked, so only its logits are needed.
+            logits = model(input_ids=tokens, attention_mask=attention_mask).logits[:, block].float()
+            noisy = logits
+            if temperature > 0:
+                # The reference draws Gumbel noise in float64, since lower precision degrades samples.
+                uniform = torch.rand_like(logits, dtype=torch.float64)
+                noisy = logits.double() / temperature - torch.log(-torch.log(uniform))
+            prediction = noisy.argmax(dim=-1)
+            confidence = logits.softmax(dim=-1).gather(-1, prediction[..., None]).squeeze(-1)
+            confidence = confidence.masked_fill(tokens[:, block] != mask_id, -1.0)
+            position = confidence.topk(tokens_per_step, dim=1).indices
+            tokens[:, block].scatter_(1, position, prediction.gather(1, position))
+            order[:, block].scatter_(1, position, step)
+            step += 1
+        if (tokens[:, prompt_length:block_end] == stop_id).any(dim=1).all():
+            break
+    response = tokens[:, prompt_length:]
+    response = response.masked_fill(response == mask_id, tok.pad_token_id)
+    return (response, order[:, prompt_length:]) if return_order else response
+
+
+@torch.no_grad()
+def generate(model, decode, tok, test_set, run_name, batch_size=32):
+    """Decode every problem with the given decoder and write one JSON line per generation."""
     tok.padding_side = "left"
     if tok.pad_token is None:
         tok.pad_token = tok.eos_token
@@ -65,16 +150,9 @@ def generate_ar(model, tok, test_set, run_name, batch_size=32, max_new_tokens=15
     with open(out_path, "w") as f:
         for i in range(0, len(test_set), batch_size):
             batch = test_set[i : i + batch_size]
-            enc = tok([make_prompt(e) for e in batch], return_tensors="pt",
-                      padding=True, return_token_type_ids=False).to(device)
-            with torch.no_grad():
-                out = model.generate(
-                    **enc, max_new_tokens=max_new_tokens, do_sample=False,
-                    use_cache=True, pad_token_id=tok.pad_token_id,
-                    stop_strings=["</answer>"], tokenizer=tok,
-                )
-            texts = tok.batch_decode(out[:, enc["input_ids"].shape[1]:],
-                                     skip_special_tokens=False)
+            enc = tok([make_prompt(e) for e in batch], return_tensors="pt", padding=True,
+                      return_token_type_ids=False).to(model.device)
+            texts = tok.batch_decode(decode(model, tok, enc), skip_special_tokens=False)
             for e, text in zip(batch, texts):
                 f.write(json.dumps({"id": e["id"], "op": e["op"], "model": run_name,
                                     "sample_idx": 0,
@@ -84,14 +162,16 @@ def generate_ar(model, tok, test_set, run_name, batch_size=32, max_new_tokens=15
 
 
 def score(test_set, gen_path):
-    """Return accuracy per operation band."""
+    """Return accuracy per operation band, skipping bands with no problems."""
     with open(gen_path) as f:
         gens = [json.loads(line) for line in f]
+    assert len(gens) == len(test_set), f"{gen_path} has {len(gens)} of {len(test_set)} rows"
     rows = [(e["op"], pred_answer(g["gen_solution_answer"]) == gold_answer(e["solution"]))
             for e, g in zip(test_set, gens)]
     accuracy = {}
     for band, ops in BANDS.items():
         hits = [ok for op, ok in rows if op in ops]
-        accuracy[band] = {"correct": sum(hits), "total": len(hits),
-                          "accuracy": sum(hits) / len(hits)}
+        if hits:
+            accuracy[band] = {"correct": sum(hits), "total": len(hits),
+                              "accuracy": sum(hits) / len(hits)}
     return accuracy

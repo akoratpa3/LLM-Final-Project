@@ -1,0 +1,9 @@
+.venv/
+ckpt/
+results/
+logs/
+temp/
+.venv-rl/
+saves
+wandb/
+data/composition

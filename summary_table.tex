@@ -1,0 +1,42 @@
+\documentclass[border=6pt]{standalone}
+\usepackage{booktabs}
+\newsavebox{\tablebox}
+\begin{document}
+\sbox{\tablebox}{%
+\begin{tabular}{llrrrrrr}
+\toprule
+ & & \multicolumn{3}{c}{Answer-only} & \multicolumn{3}{c}{Strict} \\
+\cmidrule(lr){3-5}\cmidrule(lr){6-8}
+Model (pretraining tokens) & Post-training & ID & Edge & Hard & ID & Edge & Hard \\
+\midrule
+AR transformer (10B) & none & 95 & 14 & 10 & 86 & 10 & 0 \\
+ & GRPO ops 7-10 & 95 & 15 & 9 & 86 & 11 & 0 \\
+ & GRPO ops 9-12 & \textbf{96} & 42 & 11 & \textbf{87} & 35 & 0 \\
+ & GRPO ops 11-14 & 95 & \textbf{59} & \textit{12} & 85 & \textbf{50} & 0 \\
+ & GRPO ops 17-20 & 93 & 15 & \textit{12} & 85 & 11 & 0 \\
+\midrule
+Mamba-2 (10B) & none & 90 & 11 & 10 & 80 & 7 & 0 \\
+ & GRPO ops 7-10 & \textit{92} & 7 & \textbf{13} & 81 & 4 & 0 \\
+ & GRPO ops 9-12 & \textit{92} & 35 & 10 & \textit{82} & 28 & 0 \\
+ & GRPO ops 11-14 & 88 & \textit{43} & 12 & 78 & \textit{36} & 0 \\
+ & GRPO ops 17-20 & 89 & 8 & 12 & 79 & 5 & 0 \\
+\midrule
+LLaDA (10B) & none & \textit{27} & \textit{2} & \textit{11} & 3 & 0 & 0 \\
+ & diffu-GRPO ops 11-14 & 26 & 1 & 10 & \textit{4} & 0 & 0 \\
+\midrule
+AR transformer (1B) & none & \textit{38} & 2 & 6 & \textit{12} & 0 & 0 \\
+ & mid-training ops 11-14 & 36 & 10 & \textbf{13} & \textit{12} & 3 & 0 \\
+ & GRPO ops 11-14 & 27 & 6 & 11 & 5 & 0 & 0 \\
+ & GRPO ops 11-14, small & 26 & 4 & 10 & 5 & 0 & 0 \\
+ & mid-training, then GRPO small & 35 & \textit{11} & 12 & 11 & \textit{4} & 0 \\
+\midrule
+MDLM (1B) & none & 13 & \textit{2} & 4 & 0 & 0 & 0 \\
+ & mid-training ops 11-14 & 16 & \textit{2} & 6 & 0 & 0 & 0 \\
+ & diffu-GRPO ops 11-14, small & \textit{18} & 0 & \textit{7} & 0 & 0 & 0 \\
+\bottomrule
+\end{tabular}}
+\begin{minipage}{\wd\tablebox}
+\usebox{\tablebox}\par\smallskip
+{\footnotesize Table 1. Accuracy (\%) of the models trained in this study, greedy pass@1 on the original test set. Architectures share the same data within each token budget. Bold marks the best value in a column and italics the best within an architecture and budget.}
+\end{minipage}
+\end{document}
