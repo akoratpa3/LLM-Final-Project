@@ -1,0 +1,19 @@
+{
+  "mid_grpo_ar": {
+    "ID (2-10)": {
+      "correct": 873,
+      "total": 900,
+      "accuracy": 0.97
+    },
+    "edge (11-14)": {
+      "correct": 352,
+      "total": 400,
+      "accuracy": 0.88
+    },
+    "hard (15-20)": {
+      "correct": 119,
+      "total": 600,
+      "accuracy": 0.19833333333333333
+    }
+  }
+}

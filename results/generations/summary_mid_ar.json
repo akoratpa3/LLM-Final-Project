@@ -1,0 +1,19 @@
+{
+  "mid_ar": {
+    "ID (2-10)": {
+      "correct": 875,
+      "total": 900,
+      "accuracy": 0.9722222222222222
+    },
+    "edge (11-14)": {
+      "correct": 361,
+      "total": 400,
+      "accuracy": 0.9025
+    },
+    "hard (15-20)": {
+      "correct": 135,
+      "total": 600,
+      "accuracy": 0.225
+    }
+  }
+}

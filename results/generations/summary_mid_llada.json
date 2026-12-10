@@ -1,0 +1,19 @@
+{
+  "mid_llada": {
+    "ID (2-10)": {
+      "correct": 227,
+      "total": 900,
+      "accuracy": 0.25222222222222224
+    },
+    "edge (11-14)": {
+      "correct": 19,
+      "total": 400,
+      "accuracy": 0.0475
+    },
+    "hard (15-20)": {
+      "correct": 73,
+      "total": 600,
+      "accuracy": 0.12166666666666667
+    }
+  }
+}

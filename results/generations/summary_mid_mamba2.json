@@ -1,0 +1,19 @@
+{
+  "mid_mamba2": {
+    "ID (2-10)": {
+      "correct": 849,
+      "total": 900,
+      "accuracy": 0.9433333333333334
+    },
+    "edge (11-14)": {
+      "correct": 346,
+      "total": 400,
+      "accuracy": 0.865
+    },
+    "hard (15-20)": {
+      "correct": 126,
+      "total": 600,
+      "accuracy": 0.21
+    }
+  }
+}
