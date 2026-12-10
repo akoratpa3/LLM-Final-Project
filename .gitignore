@@ -20,3 +20,4 @@ results/smoke_test/
 # pass@k sample files are ~200 MB per model; keep them on the cluster, commit only *_summary.json
 results/passk*/*.jsonl
 wandb/
+temp_scripts/
